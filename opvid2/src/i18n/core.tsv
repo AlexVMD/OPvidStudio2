@@ -1,0 +1,651 @@
+Вход…	Signing in…
+Выход…	Signing out…
+Не проверено	Not checked
+Нет входа	Signed out
+Нет связи	Offline
+Дождитесь завершения очереди перед сменой аккаунта.	Wait for the queue to finish before switching accounts.
+Завершите вход в браузере…	Complete sign-in in your browser…
+Завершаю сеанс…	Signing out of this session…
+Проверяю вход и каталог моделей…	Checking sign-in and available models…
+Отдельный сеанс OPvid завершён.	Signed out of the separate OPvid session.
+Не удалось сохранить отключение профиля.	Could not save the profile disconnection.
+Запрос отменён.	Request canceled.
+Очередь или подключение изменились. Повторите настройку.	The queue or connection changed. Repeat setup.
+Вход выполнен. Выберите модель.	Signed in. Choose a model.
+Ключ проверен и сохранён. Выберите модель.	Key verified and saved. Choose a model.
+Список моделей обновлён.	Model list updated.
+Ключ и модель работают.	The key and model are working.
+Сначала удалите нечитаемый ключ DeepSeek.	Remove the unreadable DeepSeek key first.
+Дождитесь завершения очереди перед заменой ключа.	Wait for the queue to finish before replacing the key.
+Проверяю ключ DeepSeek…	Checking the DeepSeek key…
+Ключ сохранён на этом компьютере. Доступ ещё не проверен.	Key saved on this computer. Access not yet verified.
+Дождитесь завершения очереди перед удалением подключения.	Wait for the queue to finish before removing the connection.
+Подключение удалено. Не удалось обновить настройки профиля.	Connection removed. Could not update profile settings.
+Вход Qwen удалён из OPvid.	Qwen sign-in removed from OPvid.
+Ключ удалён.	Key removed.
+Сначала войдите в аккаунт Qwen.	Sign in to your Qwen account first.
+Сначала сохраните ключ API.	Save your API key first.
+Выберите модель из полученного списка.	Choose a model from the list.
+Некорректные параметры MCP.	Invalid MCP parameters.
+Сообщение больше 1 МиБ.	Message exceeds 1 MiB.
+Ошибка разбора JSON.	Could not parse JSON.
+Некорректный запрос JSON-RPC.	Invalid JSON-RPC request.
+Сначала завершите инициализацию MCP или передайте метаданные запроса.	Complete MCP initialization first or include request metadata.
+Ресурс MCP недоступен.	MCP resource unavailable.
+Метод MCP не поддерживается.	Unsupported MCP method.
+Повторите запрос через секунду.	Try again in one second.
+Состояние задачи OPvid	OPvid task status
+Фрагмент текстового результата	Text output excerpt
+Фрагмент TXT, SRT или VTT по URI из list_artifacts.	TXT, SRT, or VTT excerpt from a URI returned by list_artifacts.
+Состояние задачи #{id}	Task #{id} status
+Задача #{id} · фрагмент документа {index}	Task #{id} · Document excerpt {index}
+Версия OPvid, форматы файлов и языки перевода в приложении. Доступные команды перечислены в tools/list.	OPvid version, supported file formats, and translation languages. See tools/list for available commands.
+Разрешения текущего профиля для MCP. Без проверки аккаунтов и платных запросов.	MCP permissions for the current profile. No account checks or paid requests.
+Локальная диагностика OPvid. У необязательных компонентов отсутствие допустимо. Подробности в detail.	Local OPvid diagnostics. Missing optional components are fine. See detail for more information.
+Инструмент принимает только пустой объект аргументов.	This tool only accepts an empty object as its arguments.
+Инструмент недоступен. Проверьте разрешения MCP в OPvid и обновите список.	Tool unavailable. Check MCP permissions in OPvid and refresh the list.
+Сервис вернул пустой каталог.	The service returned an empty catalog.
+Без рассуждения	No reasoning
+Минимальное	Minimal
+Низкое	Low
+Среднее	Medium
+Высокое	High
+Очень высокое	Very high
+Максимальное	Maximum
+Ультра	Ultra
+Длительное (persistent)	Persistent
+Нет входа через ChatGPT. Проверьте подключение Codex в настройках.	You’re not signed in with ChatGPT. Check your Codex connection in Settings.
+Вход подтверждён, но каталог недоступен. Обновите список или укажите ID модели.	Signed in, but the catalog is unavailable. Refresh the list or enter a model ID.
+Не удалось запустить Codex CLI. Проверьте установку и версию.	Could not start Codex CLI. Check its installation and version.
+Операция отменена.	Operation canceled.
+Codex не ответил. Проверьте интернет, доступ к модели и лимиты аккаунта.	Codex didn’t respond. Check your internet connection, model access, and account limits.
+Не удалось проверить вход. Обновите Codex и повторите проверку.	Could not verify sign-in. Update Codex and try again.
+Время ожидания Codex истекло. Повторите задачу.	Codex timed out. Retry the task.
+Общим входом управляет приложение Codex.	The Codex app manages the shared sign-in.
+Не удалось завершить сеанс OPvid.	Could not end the OPvid session.
+Вход через браузер не завершён.	Browser sign-in incomplete.
+Выберите модель в настройках Codex.	Choose a model in Codex settings.
+Исчерпан лимит Codex. Готовые блоки сохранены.	Codex usage limit reached. Completed segments have been saved.
+Исходный	Original
+Без перекодирования	No re-encoding
+По необходимости	When needed
+Всегда	Always
+MKV без потерь	Lossless MKV
+Перекодировать MP4	Re-encode to MP4
+Совместимая	Compatible
+Максимальное качество	Best quality
+Проверьте настройки конвертации.	Check your conversion settings.
+Нужен скачанный файл MP4 или MKV с видеодорожкой.	Choose a downloaded MP4 or MKV file with a video track.
+Скачанный файл изменился. Проверьте исходник.	The downloaded file has changed. Check the source file.
+После конвертации изменились дорожки, их параметры или длительность. Исходник сохранён.	Conversion changed the tracks, their properties, or the duration. The original was kept.
+FFmpeg не смог преобразовать видео. Исходник сохранён.	FFmpeg could not convert the video. The original was kept.
+Для конвертации нужны FFmpeg и ffprobe.	Conversion requires FFmpeg and ffprobe.
+Файл уже существует. Выберите другое имя.	This file already exists. Choose another name.
+Проверьте доступ к папке и свободное место.	Check folder permissions and available disk space.
+Конвертация отменена.	Conversion canceled.
+Для преобразования в AAC или перекодирования в MP4 разрешите перекодирование.	Allow re-encoding to convert to AAC or re-encode to MP4.
+Есть дополнительные потоки. Оставьте исходный контейнер, чтобы сохранить их.	This file has additional streams. Keep the original container to preserve them.
+Потоки несовместимы с выбранным MP4. Исходник сохранён.	The streams are incompatible with the selected MP4 settings. The original was kept.
+Для MKV без потерь нельзя менять кодек звука. Выберите другой вариант.	Lossless MKV requires the original audio codec. Choose another option.
+MP4 не сохранит метку языка. Выберите MKV.	MP4 can’t preserve the language tag. Choose MKV.
+Для H.264 4:2:0 нужны чётные размеры кадра. Выберите MKV без перекодирования.	H.264 4:2:0 requires an even frame width and height. Choose MKV without re-encoding.
+H.264 и AAC	H.264 and AAC
+H.264, остальные потоки без изменений	H.264, other streams unchanged
+Видео без изменений, звук AAC	Original video, AAC audio
+Не удалось определить папки OPvid. Проверьте настройки или выберите отдельную папку.	Could not locate the OPvid folders. Check your settings or choose a separate folder.
+Разрешения сохранены.	Permissions saved.
+Выберите локальную папку без ссылок, отдельно от программы и профиля.	Choose a local folder outside the app and profile folders. Its path must not contain links.
+Не удалось открыть разрешённые папки. Проверьте, что они существуют на локальном диске, без ссылок и вне профиля OPvid.	Could not open the allowed folders. Check that they exist on a local drive outside the OPvid profile and their paths contain no links.
+Не удалось сохранить разрешения. Проверьте доступ к папке профиля.	Could not save permissions. Check access to the profile folder.
+Не удалось запустить файловую операцию.	Could not start the file operation.
+Файловая операция прервана.	File operation interrupted.
+Укажите путь к тексту или субтитрам.	Enter the path to a text or subtitle file.
+Не установлен · по выбору	Not installed · Optional
+Внешний путь · проверка пропущена	External path · Check skipped
+Нет сведений о свободном месте	Free space unknown
+Менее 1 ГиБ · освободите место	Less than 1 GiB · Free up space
+От 1 до 4 ГиБ свободно	1–4 GiB free
+От 4 до 16 ГиБ свободно	4–16 GiB free
+Свободно 16 ГиБ или больше	At least 16 GiB free
+Диск приложения	Application drive
+Найдены программы для CPU и CUDA	CPU and CUDA executables found
+Найдена программа для CPU	CPU executable found
+Найдена программа для CUDA	CUDA executable found
+Движок Whisper отсутствует · доступен TinyASR на CPU	Whisper engine missing · TinyASR available on CPU
+Telegram TinyASR и Silero VAD установлены	Telegram TinyASR and Silero VAD installed
+Есть модель Whisper и Silero VAD	Whisper model and Silero VAD found
+Для распознавания добавьте Silero VAD	Install Silero VAD for speech recognition
+Добавьте модель Whisper	Add a Whisper model
+Нет моделей · раздел «Локальные модели»	No models · See Local models
+Модели речи	Speech models
+Временная папка	Temporary folder
+Папка найдена	Folder found
+Проверьте путь и права доступа	Check the path and permissions
+Папка приложения	Application folder
+Загрузка · yt-dlp	Download · yt-dlp
+Программа найдена	Program found
+Конвертация · FFmpeg	Conversion · FFmpeg
+Анализ · ffprobe	Analysis · ffprobe
+Найдены файлы модели и движка	Model and engine files found
+Нет полного комплекта · по выбору	Incomplete installation · Optional
+Найдены Qwen Code и Node.js	Qwen Code and Node.js found
+Нужны Qwen Code и Node.js · по выбору	Requires Qwen Code and Node.js · Optional
+Профиль	Profile
+История	History
+Исходный файл	Source file
+Чтение текста	Reading text
+Анализ медиа	Media analysis
+Проверка ссылки	Checking link
+Следующий этап	Next step
+Восстановление	Recovery
+Список моделей	Model list
+Проверка модели	Model check
+Удаление модели	Model removal
+Проверка версий	Version check
+Обновление	Update
+Откат версий	Rollback
+Диагностика	Diagnostics
+Выберите непустой файл.	Choose a file that isn’t empty.
+В документе нет текста.	The document contains no text.
+Недостаточно места. Выберите другой диск.	Not enough space. Choose another drive.
+Нет доступа для записи. Выберите другую папку.	No write access. Choose another folder.
+Папка недоступна. Выберите другую папку.	Folder unavailable. Choose another folder.
+Профиль занят. Закройте другое окно OPvid 2 и запустите программу заново.	Profile in use. Close the other OPvid 2 window and restart the app.
+Операция отменена. Активные версии не изменены.	Operation canceled. Active versions remain unchanged.
+Профиль открыт	Profile opened
+Начало работы	Started
+Изменения применятся при перезапуске.	Changes will take effect after restart.
+Локальная проверка завершена.	Local check complete.
+Отменено	Canceled
+Этап не требуется	Step skipped
+Работа прервана. Проверьте историю.	Task interrupted. Check the history.
+Есть замечания. Проверьте компоненты.	Issues found. Check the components.
+Нет прав на запись. Выберите другую папку.	No permission to write here. Choose another folder.
+Папка недоступна. Проверьте путь.	Folder unavailable. Check the path.
+Нет ответа. Проверьте подключение к сети.	No response. Check your network connection.
+Проверьте подключение переводчика и ключ.	Check your translation service connection and key.
+Проверьте квоту и лимиты сервиса.	Check the service quota and limits.
+Файл пуст или не содержит текста.	The file is empty or contains no text.
+Формат файла не поддерживается.	Unsupported file format.
+Профиль занят. Закройте другое окно OPvid.	Profile in use. Close the other OPvid window.
+Проверьте доступ к профилю и свободное место.	Check profile access and free disk space.
+Проверьте ссылку, доступ и загрузчик.	Check the link, access permissions, and downloader.
+Проверьте формат текста и кодировку.	Check the text format and encoding.
+Проверьте дорожки, FFmpeg и ffprobe.	Check the tracks, FFmpeg, and ffprobe.
+Не удалось прочитать файл. Проверьте доступ.	Could not read the file. Check permissions.
+Проверьте аудиодорожку, движок и модель.	Check the audio track, engine, and model.
+Проверьте переводчик, авторизацию и модель.	Check the translation service, sign-in, and model.
+Проверьте файлы модели и место на диске.	Check the model files and free disk space.
+Проверьте раздел обновлений.	Check the Updates section.
+Не удалось завершить проверку.	Could not complete the check.
+Этап не запущен. Проверьте историю.	Step did not start. Check the history.
+Проверьте формат и папку для сохранения.	Check the format and output folder.
+Проверка компонентов	Component check
+Журнал · местное время · сначала новые	Log · Local time · Newest first
+Не удалось сохранить настройку консоли.	Could not save the console setting.
+Локальный профиль	Local profile
+Профиль открыт, журнал доступен	Profile open, log available
+Журнал доступен только в памяти	Log available in memory only
+Проверка прервана. Повторите попытку.	Check interrupted. Try again.
+Отчёт сохранён.	Report saved.
+Не удалось сохранить. Выберите новое имя TXT и доступную папку.	Could not save. Choose a new TXT filename and a writable folder.
+Журнал очищен. История задач сохранена.	Log cleared. Task history preserved.
+Не удалось очистить журнал.	Could not clear the log.
+Отчёт скопирован.	Report copied.
+Строка {number}. Нужен заголовок WEBVTT и пустая строка после него.	Line {number}. Add a WEBVTT header followed by a blank line.
+Строка {number}. Отделите служебный блок пустой строкой.	Line {number}. Separate the metadata block with a blank line.
+Строка {number}. Неверный номер реплики SRT.	Line {number}. Invalid SRT cue number.
+Строка {row}. Проверьте временной интервал реплики {}.	Line {row}. Check the timing of cue {}.
+Строка {row}. У реплики нет текста.	Line {row}. The cue contains no text.
+Строка {}. Разделите реплики пустой строкой.	Line {}. Separate cues with a blank line.
+В файле нет реплик с временными метками.	The file contains no timed cues.
+Реплика {} не содержит текста для SRT.	Cue {} has no text for SRT export.
+В документе нет текста для перевода.	The document contains no text to translate.
+Исходный документ изменился. Начните перевод заново.	The source document has changed. Restart the translation.
+Количество блоков перевода не совпадает с исходным.	The number of translated blocks differs from the original.
+План перевода не соответствует исходному документу.	The translation plan doesn’t match the source document.
+Количество фрагментов в ответе не совпадает с исходным.	The number of segments in the response differs from the original.
+Фрагмент {} пуст или содержит лишние пробелы по краям.	Segment {} is empty or has extra spaces at the beginning or end.
+Фрагмент {} содержит разметку, время или перенос строки.	Segment {} contains markup, a timestamp, or a line break.
+TXT с метками	TXT with timestamps
+Результат изменён.	Output modified.
+Нужен документ или файл субтитров.	Choose a document or subtitle file.
+Нет исходного текста.	No source text.
+Файл изменился. Откройте его заново.	The file has changed. Reopen it.
+Не удалось прочитать весь документ. Проверьте доступ к файлу.	Could not read the entire document. Check file access.
+Слишком большой файл.	File too large.
+Недостаточно памяти для документа.	Not enough memory to open the document.
+TXT с метками доступен только при экспорте.	TXT with timestamps is only available for export.
+В тексте нет временных меток.	The text contains no timestamps.
+Не удалось прочитать выбранные потоки. Проверьте качество и звуковую дорожку.	Could not read the selected streams. Check the quality and audio track.
+Проверка MP4 не пройдена. Дорожка отсутствует, повреждена или обрывается раньше времени.	MP4 validation failed. A track is missing, damaged, or ends too early.
+Не удалось собрать MP4 для монтажа. Проверьте выбранные дорожки и свободное место.	Could not create an MP4 for editing. Check the selected tracks and free disk space.
+Язык скачанного звука не совпадает с выбранной озвучкой.	The downloaded audio language doesn’t match the selected track.
+Основная дорожка	Main track
+автоматический дубляж	auto-dubbed
+дубляж	dubbed
+оригинал	original
+аудиоописание	audio description
+Украинский	Ukrainian
+Немецкий	German
+Французский	French
+Испанский	Spanish
+Итальянский	Italian
+Португальский	Portuguese
+Польский	Polish
+Турецкий	Turkish
+Японский	Japanese
+Арабский	Arabic
+Азербайджанский	Azerbaijani
+Белорусский	Belarusian
+Болгарский	Bulgarian
+Бенгальский	Bengali
+Чешский	Czech
+Датский	Danish
+Греческий	Greek
+Персидский	Persian
+Финский	Finnish
+Филиппинский	Filipino
+Иврит	Hebrew
+Хинди	Hindi
+Венгерский	Hungarian
+Индонезийский	Indonesian
+Грузинский	Georgian
+Казахский	Kazakh
+Корейский	Korean
+Малаялам	Malayalam
+Маратхи	Marathi
+Малайский	Malay
+Нидерландский	Dutch
+Норвежский	Norwegian
+Панджаби	Punjabi
+Румынский	Romanian
+Сербский	Serbian
+Шведский	Swedish
+Тамильский	Tamil
+Телугу	Telugu
+Тайский	Thai
+Узбекский	Uzbek
+Вьетнамский	Vietnamese
+Китайский	Chinese
+США	US
+Великобритания	UK
+Бразилия	Brazil
+Латинская Америка	Latin America
+упрощённый	Simplified
+традиционный	Traditional
+исходный	original
+Не найден автономный yt-dlp. Запустите scripts/setup-download.ps1.	Standalone yt-dlp not found. Run scripts/setup-download.ps1.
+Браузер не предоставил cookies. Проверьте профиль, закройте браузер или выберите файл.	The browser didn’t provide cookies. Check the profile, close the browser, or choose a file.
+Не найден браузер или профиль с cookies. Проверьте выбор браузера.	No browser or profile with cookies found. Check your browser selection.
+База cookies заблокирована или недоступна. Закройте браузер и повторите попытку.	The cookie database is locked or unavailable. Close the browser and try again.
+Защита браузера или Windows не позволила прочитать cookies.	Browser or Windows security prevented access to cookies.
+Выберите доступный файл cookies.txt в формате Netscape для YouTube.	Choose a readable YouTube cookies.txt file in Netscape format.
+Срок действия cookies YouTube истёк. Выберите свежий файл.	Your YouTube cookies have expired. Choose a newer file.
+Не удалось подключиться к источнику. Проверьте сеть и повторите попытку.	Could not connect to the source. Check your network and try again.
+Не удалось запустить или завершить процесс загрузки.	Could not start or finish the download process.
+Для загрузки требуются FFmpeg и ffprobe.	Downloads require FFmpeg and ffprobe.
+Для YouTube нужен Deno. Запустите scripts/setup-download.ps1.	YouTube requires Deno. Run scripts/setup-download.ps1.
+Без cookies	No cookies
+Не найден браузер или профиль с cookies. Без входа ролик недоступен.	No browser or profile with cookies found. This video requires sign-in.
+База cookies недоступна. Без входа ролик недоступен. Закройте браузер и повторите попытку.	The cookie database is unavailable. This video requires sign-in. Close the browser and try again.
+Защита браузера или Windows не позволила прочитать cookies. Без входа ролик недоступен.	Browser or Windows security prevented access to cookies. This video requires sign-in.
+Браузер не предоставил cookies. Без входа ролик недоступен.	The browser didn’t provide cookies. This video requires sign-in.
+Видео с ограниченным доступом. Проверьте, что автор открыл его вашему аккаунту.	This video is private. Check that the creator has granted your account access.
+Для этого видео нужна подходящая подписка на канал или сервис YouTube.	This video requires a channel membership or an eligible YouTube subscription.
+YouTube требует подтверждения возраста в аккаунте.	YouTube requires age verification on your account.
+Видео недоступно в вашем регионе.	This video is unavailable in your region.
+YouTube отклонил сохранённый сеанс. Проверьте вход и источник доступа.	YouTube rejected the saved session. Check your sign-in and access method.
+YouTube требует дополнительной проверки. Откройте видео в браузере. Доступ загрузчика не подтверждён.	YouTube requires additional verification. Open the video in your browser. Downloader access is unconfirmed.
+Ролик недоступен. Проверьте ссылку или доступ к видео.	Video unavailable. Check the link and your access to the video.
+Превышено время ожидания загрузки.	Download timed out.
+Загрузка не завершена. Проверьте доступ или заново получите список форматов.	Download incomplete. Check access or refresh the format list.
+Формат, разрешение или дорожки не совпали с выбором. Файл не сохранён.	The format, resolution, or tracks differed from your selection. The file was not saved.
+Подключение и загрузка	Connecting and downloading
+Проверка файла	Checking file
+FFmpeg не смог собрать выбранные потоки. Проверьте формат и доступность звука.	FFmpeg could not combine the selected streams. Check the format and audio availability.
+Не удалось открыть YouTube. Проверьте, установлен ли выбранный браузер.	Could not open YouTube. Check that the selected browser is installed.
+Без входа ролик недоступен	This video requires sign-in
+Вставьте ссылку на один ролик с адресом https:// или http://.	Paste an https:// or http:// link to a single video.
+Состав потоков изменился. Проверьте ссылку и выберите дорожки заново.	Available streams have changed. Check the link and select the tracks again.
+Источник не вернул доступных потоков. Проверьте ссылку и доступ.	The source returned no streams. Check the link and your access.
+Загрузка отменена.	Download canceled.
+Источник требует входа. Проверьте доступ к YouTube в настройках.	The source requires sign-in. Check YouTube access in Settings.
+автоматические	auto-generated
+авторские	creator-provided
+Нужна ссылка на одну завершённую запись.	Enter a link to a single completed recording.
+Нет папки для результата.	No output folder selected.
+Проверьте имя файла.	Check the filename.
+Нет следующих этапов.	No further steps.
+Нет контрольной суммы результата.	No checksum for the output file.
+Не удаётся открыть предыдущий результат.	Could not open the previous output file.
+Медиафайл изменился. Откройте его отдельно.	The media file has changed. Open it separately.
+В результате нет выбранной аудиодорожки.	The output file doesn’t contain the selected audio track.
+Нет настроек перевода.	No translation settings.
+Язык не определён. Откройте результат и укажите язык.	Language not detected. Open the result and select a language.
+Язык речи совпал с языком перевода. Расшифровка сохранена.	The spoken language matches the target language. Transcript saved.
+Текст изменился или недоступен. Проверьте файл.	The text has changed or is unavailable. Check the file.
+Подготовка этапа уже завершена.	Step preparation is already complete.
+Подготовка отменена.	Preparation canceled.
+Не удалось записать следующий этап в историю.	Could not add the next step to the history.
+Подключение изменилось или занято. Проверьте переводчик перед отправкой.	The connection has changed or is in use. Check your translation service before sending.
+Инструкция изменилась или недоступна. Откройте результат и проверьте перевод заново.	The instructions have changed or are unavailable. Open the result and review the translation again.
+Этап нельзя продолжить или очередь занята.	This step cannot resume or the queue is busy.
+Не удалось обновить историю.	Could not update the history.
+Не удалось записать историю.	Could not save the history.
+Проверьте доступ к папке результата.	Check access to the output folder.
+Выберите другую папку для результата.	Choose another output folder.
+Не удалось сохранить файл. {error}	Could not save the file. {error}
+Выберите аудио или видео.	Choose an audio or video file.
+Выбранная аудиодорожка недоступна.	Selected audio track unavailable.
+Профиль недоступен.	Profile unavailable.
+Не удалось перенести профиль. Закройте прежнюю версию OPvid и сервер MCP, проверьте доступ к папке и повторите запуск.	Could not migrate the profile. Close the previous OPvid version and MCP server, check folder permissions and restart.
+Не удалось добавить задачу в историю. Проверьте доступ к профилю и путь.	Could not add the task to the history. Check profile access and the path.
+Проверьте тип документа и этапы.	Check the document type and steps.
+Проверьте язык, модель и инструкцию перевода.	Check the language, model, and translation instructions.
+Проверьте тип медиафайла и звуковую дорожку.	Check the media type and audio track.
+Фразы	Phrases
+Выберите видео.	Choose a video.
+Выберите расширение итогового контейнера.	Choose the output container extension.
+Оставьте предложенное расширение файла.	Keep the suggested file extension.
+История не обновлена. Проверьте свободное место и перезапустите OPvid.	History was not updated. Check free disk space and restart OPvid.
+Экспорт отменён.	Export canceled.
+Выберите имя с расширением .{}.	Choose a filename ending in .{}.
+Не удалось запустить Gemma. Проверьте модель, CUDA и доступную память.	Could not start Gemma. Check the model, CUDA, and available memory.
+Локальный перевод отменён.	Local translation canceled.
+Gemma не успела ответить. Проверьте доступную память или выберите E4B.	Gemma timed out. Check available memory or choose E4B.
+Gemma не вернула полный перевод. Разделите длинный фрагмент и повторите задачу.	Gemma returned an incomplete translation. Split the long segment and retry the task.
+Не найден движок Argos или языковые пакеты. Проверьте установку.	Argos engine or language packs missing. Check your installation.
+Для Gemma нужны файл модели Q4_0 и движок llama.cpp с CUDA.	Gemma requires a Q4_0 model file and the llama.cpp engine with CUDA.
+Для NLLB нужны тестовая сборка, модель 600M и адаптер CTranslate2.	NLLB requires a test build, the 600M model, and the CTranslate2 adapter.
+Для Argos выберите перевод с русского на английский или обратно.	For Argos, choose Russian to English or English to Russian.
+Для Gemma выберите два разных языка из списка.	For Gemma, choose two different languages from the list.
+Для NLLB выберите два разных языка из списка.	For NLLB, choose two different languages from the list.
+Не удалось загрузить локальный переводчик. Проверьте модель и адаптер.	Could not load the local translator. Check the model and adapter.
+Локальный переводчик не смог перевести фрагмент полностью. Попробуйте разделить длинный текст.	The local translator returned an incomplete segment. Try splitting long passages.
+Слова	Words
+Проверьте параметры инструмента.	Check the tool parameters.
+Инструмент недоступен. Проверьте разрешения MCP.	Tool unavailable. Check MCP permissions.
+Локальные модели, состояние файлов и размер загрузки в байтах.	Local models, file status, and download size in bytes.
+Локальные модели и, при указании provider, актуальные модели этого сервиса без запроса перевода.	Local models and, if provider is specified, current models for that service. No translation request is sent.
+Скачать и проверить модель. Для Whisper добавляется Silero VAD. Для Argos (CTranslate2, пакеты RU ↔ EN) и Gemma (llama.cpp, CUDA 12.4) требуется agree=true после согласия пользователя на загрузку сторонних компонентов и их условия.	Download and verify a model. Includes Silero VAD for Whisper. For Argos (CTranslate2, RU ↔ EN packs) and Gemma (llama.cpp, CUDA 12.4), set agree=true only after the user agrees to download third-party components and accepts their terms.
+Для установки модели и стороннего движка требуется согласие пользователя (agree=true).	Installing the model and third-party engine requires user consent (agree=true).
+Удалить файлы выбранной модели и её незавершённую загрузку. Требуется confirm=true.	Remove the selected model files and any partial download. Requires confirm=true.
+Прочитать языки, формат и параметры распознавания по умолчанию.	Read the default languages, format, and speech recognition settings.
+Изменить один или несколько параметров по умолчанию для будущих задач.	Change one or more defaults for future tasks.
+Каталог недоступен. Проверьте подключение сервиса в OPvid.	Catalog unavailable. Check the service connection in OPvid.
+Модель занята задачей или очередью.	A task or the queue is using this model.
+Файлы модели отсутствуют или недоступны.	Model files are missing or inaccessible.
+Не удалось изменить файлы модели. Проверьте журнал OPvid.	Could not modify the model files. Check the OPvid log.
+Не удалось сохранить настройки.	Could not save settings.
+Подготовка	Preparing
+Повторите тот же ключ и параметры для получения исходного job_id без повторного запуска.	Reuse the same key and parameters to retrieve the original job_id without restarting the job.
+История доступных задач MCP от новых к старым. Для следующей страницы передайте before_id последней записи.	Available MCP jobs, newest first. For the next page, pass the last entry’s ID as before_id.
+Состояние задачи, текущий этап и прогресс в процентах.	Task status, current step, and progress as a percentage.
+Ожидать завершения до 10 секунд. Для уведомлений передайте progressToken в _meta.	Wait up to 10 seconds for completion. To receive notifications, include progressToken in _meta.
+Запросить остановку задания. Уже сохранённые файлы остаются.	Request cancellation of a job. Files already saved are kept.
+Продолжить прерванную локальную работу с последней проверенной точки без замены файлов.	Resume interrupted local processing from the last verified checkpoint without overwriting files.
+Опубликованные результаты с размерами и SHA-256 на момент сохранения.	Published outputs with sizes and SHA-256 checksums recorded when saved.
+Настройки облачного перевода изменились или не были сохранены. Проверьте подключение и модель.	Cloud translation settings changed or were not saved. Check the connection and model.
+Исходный файл или настройки изменились. Продолжение невозможно.	The source file or settings have changed. Unable to resume.
+Не удалось запустить фоновую обработку. Задание сохранено в очереди.	Could not start background processing. The job is still in the queue.
+Связь с владельцем профиля прервалась. Проверьте результаты перед продолжением.	Lost connection to the process managing the profile. Check the results before resuming.
+Не удалось открыть или записать журнал заданий MCP.	Could not open or write to the MCP job log.
+Задание недоступно в текущем профиле или права изменились.	The job is unavailable in this profile or permissions have changed.
+Проверьте параметры управления заданием.	Check the job control parameters.
+Результат отсутствует, изменён или недоступен.	The output is missing, modified, or inaccessible.
+Работа ещё выполняется.	Processing is still in progress.
+Операция остановлена.	Operation stopped.
+Ключ уже связан с другими параметрами или разрешениями.	This key is already associated with other parameters or permissions.
+Очередь MCP заполнена.	MCP queue full.
+Сначала сохраните настройки облачного перевода в OPvid.	Save your cloud translation settings in OPvid first.
+Продолжение недоступно. Завершённые и начатые облачные операции повторно не запускаются.	Cannot resume. Cloud operations that have started or finished will not run again.
+Задача отменена.	Task canceled.
+Предыдущий результат изменился или недоступен. Проверьте папку и историю.	The previous output has changed or is unavailable. Check the folder and history.
+Автоматическое повторение облачного перевода запрещено.	Automatic retries are disabled for cloud translation.
+Не удалось подготовить следующий этап. Предыдущий результат сохранён.	Could not prepare the next step. Previous output saved.
+Не удалось выполнить следующий этап. Предыдущий результат сохранён.	Could not perform the next step. Previous output saved.
+Метаданные файла input или ссылки url на видео YouTube. Укажите один источник. Индекс аудиопотока локального файла передаётся в stream.	Get metadata for a file (input) or YouTube video link (url). Specify one source. For local files, pass the audio stream index in stream.
+Скачать видео YouTube по HTTPS. Доступ из профиля используется только с разрешения владельца. Укажите kind и имя output с расширением. По умолчанию используйте default_video_extension из inspect_source. Для видео с аудио MP4 по умолчанию сохраняет совместимое видео, выбирает AAC и преобразует другой звук в AAC. Для исходных потоков используйте MKV, если они требуют этого контейнера. Для встроенного звука audio_id совпадает с video_id.	Download a YouTube video over HTTPS. Profile access requires the owner’s permission. Specify kind and an output filename with an extension. Use default_video_extension from inspect_source by default. For video with audio, MP4 keeps compatible video, prefers AAC, and converts other audio to AAC by default. Use MKV if the original streams require it. For embedded audio, audio_id equals video_id.
+Преобразовать MP4/MKV. Контейнер по расширению output. copy сохраняет кодеки, auto меняет несовместимые, always перекодирует.	Convert MP4 or MKV. The output extension sets the container. Use copy to preserve codecs, auto to convert incompatible streams, or always to re-encode.
+Экспорт TXT, SRT или VTT. Формат по расширению output, для текста с метками выберите timed.	Export TXT, SRT, or VTT. The output extension sets the format. Choose timed for text with timestamps.
+Перевести документ с language на target. По умолчанию Argos. Для разрешённой платной отправки через сохранённый переводчик OPvid нужны translator=profile и cloud=true.	Translate a document from language to target. Defaults to Argos. To authorize a paid request through the translator saved in OPvid, set translator=profile and cloud=true.
+tinyasr и tinyasr-fast работают на CPU и используют один пакет tinyasr. Для остальных моделей доступна также CUDA.	tinyasr and tinyasr-fast run on CPU and share the tinyasr package. Other models also support CUDA.
+Распознать файл на ПК. stream — индекс аудиопотока, language по умолчанию auto. Формат по расширению output.	Transcribe a local file. Set stream to the audio stream index. The default language is auto. The output extension sets the format.
+Для input сохраните расшифровку в output и укажите target для перевода. Для url сохраните загрузку в output, при необходимости задайте container, затем получите расшифровку (по умолчанию SRT) и при заданном target перевод. Для настроек OPvid укажите translator=profile, для облака также cloud=true.	For input, save the transcript to output and specify target for translation. For url, save the download to output, optionally set container, then transcribe (SRT by default) and translate if target is set. To use OPvid settings, set translator=profile. For cloud translation, also set cloud=true.
+Нужна HTTPS-ссылка YouTube на одно видео.	Enter an HTTPS YouTube link to a single video.
+Не удалось проверить доступность видео. Проверьте доступ YouTube в OPvid.	Could not verify video availability. Check YouTube access in OPvid.
+Выбранный поток недоступен.	Selected stream unavailable.
+Расширение output не соответствует контейнеру выбранных потоков.	The output extension doesn’t match the container for the selected streams.
+Проверьте источник, параметры и расширение результата.	Check the source, parameters, and output extension.
+Для этой операции нет разрешения.	You don’t have permission for this operation.
+Не удалось выполнить этап. Проверьте файл и установленные компоненты OPvid.	Could not complete this step. Check the file and installed OPvid components.
+Не удалось прочитать документ. Проверьте формат и кодировку.	Could not read the document. Check the format and encoding.
+Нужен обычный локальный аудио- или видеофайл.	Choose a regular local audio or video file.
+Выбранный локальный переводчик не установлен.	The selected local translator is not installed.
+Превышен лимит символов или запросов облачного перевода.	Cloud translation character or request limit exceeded.
+Выберите в OPvid облачного переводчика, модель и стандартный стиль.	Choose a cloud translation service, model, and standard style in OPvid.
+Для облака укажите cloud=true и разрешите облачный перевод. Для локальной модели проверьте установку.	For cloud translation, set cloud=true and enable cloud translation. For a local model, check the installation.
+Сохраните свою инструкцию в OPvid.	Save your custom instructions in OPvid.
+Переводчик не поддерживает эту языковую пару.	The translator doesn’t support this language pair.
+Превышен лимит символов облачного перевода.	Cloud translation character limit exceeded.
+В исходном тексте нет таймкодов. Выберите TXT.	The source text has no timestamps. Choose TXT.
+Выберите разные языки.	Choose two different languages.
+Для перевода расшифровки укажите target.	Specify target to translate the transcript.
+Очередь занята.	Queue busy.
+Не удалось подготовить конвертацию. Проверьте контейнер и кодеки.	Could not prepare the conversion. Check the container and codecs.
+Файл уже соответствует настройкам. Новый файл не создан.	The file already matches your settings. No new file was created.
+Не удалось открыть аудиодорожку.	Could not open the audio track.
+Профиль занят или владелец недоступен. Дождитесь завершения работы OPvid.	The profile is busy or its owner is unavailable. Wait for OPvid to finish.
+Операция не разрешена. Обновите список инструментов MCP.	Operation not allowed. Refresh the MCP tool list.
+Проверьте параметры по схеме инструмента MCP.	Check the parameters against the MCP tool schema.
+{} Возвращает job_id. Передайте idempotency_key для безопасного повтора. Следите за выполнением через wait_job, файлы доступны через list_artifacts.	{} Returns job_id. Pass idempotency_key for safe retries. Track progress with wait_job and retrieve files with list_artifacts.
+Не удалось подтвердить структуру результата. Проверьте историю перед повтором.	Could not verify the output structure. Check the history before retrying.
+Связь с OPvid прервана. Проверьте историю перед повтором.	Lost connection to OPvid. Check the history before retrying.
+Выберите локальную рабочую папку без ссылок, отдельно от профиля OPvid.	Choose a local working folder outside the OPvid profile. Its path must not contain links.
+Нужен обычный файл в разрешённой папке без ссылок и вложенных путей.	Choose a regular file directly in an allowed folder. Links and nested paths are not allowed.
+Результат уже существует или недоступен. Укажите новое имя.	The output file already exists or is unavailable. Enter a new name.
+В разных папках OPvid есть файлы с таким именем. Выберите уникальное имя.	Multiple OPvid folders contain files with this name. Choose a unique name.
+TinyASR, испанский, итальянский, португальский	TinyASR, Spanish, Italian, Portuguese
+TinyASR, французский, немецкий	TinyASR, French, German
+TinyASR, польский	TinyASR, Polish
+TinyASR, турецкий	TinyASR, Turkish
+TinyASR, японский	TinyASR, Japanese
+Проверьте свободное место и права на папку моделей.	Check free disk space and model folder permissions.
+Файлы заняты. Закройте другие операции с этой моделью.	Files in use. Stop other operations that use this model.
+Размер или SHA-256 не совпадает. Удалите повреждённые файлы и установите модель заново.	File size or SHA-256 mismatch. Delete the damaged files and reinstall the model.
+Ссылка или неподходящий тип файла. Изменения запрещены.	Link or unsupported file type. Changes are blocked.
+Недостаточно места для загрузки и установки.	Not enough space to download and install.
+Операция остановлена. Загруженные данные сохранены.	Operation stopped. Downloaded data saved.
+Архив не соответствует списку компонентов.	The archive doesn’t match the component list.
+Не найден адаптер Argos. Переустановите OPvid.	Argos adapter not found. Reinstall OPvid.
+Модель установлена не полностью.	Model installation incomplete.
+Внешняя папка OPVID2_SPEECH_DIR. Управление вручную.	External OPVID2_SPEECH_DIR folder. Manage manually.
+Только для исследовательской сборки.	Research build only.
+Загрузка модели отменена.	Model download canceled.
+Не удалось получить файл модели. Проверьте подключение и повторите загрузку.	Could not download the model file. Check your connection and retry.
+Сервер модели не отвечает. Повторите загрузку.	The model server is not responding. Retry the download.
+Недопустимый адрес загрузки модели или перенаправление.	Invalid model download URL or redirect.
+Сервер вернул неверный диапазон байтов файла модели.	The server returned an invalid byte range for the model file.
+Полученный размер файла модели не совпадает с ожидаемым.	The model file size differs from the expected size.
+Не удалось обновить файл модели. Проверьте доступ и свободное место.	Could not update the model file. Check permissions and free disk space.
+Сервер отказал в доступе к файлу модели.	The server denied access to the model file.
+Файл модели не найден на сервере.	Model file not found on the server.
+Сервер ограничил частоту запросов. Повторите загрузку позже.	Server rate limit reached. Retry the download later.
+Транскрибация отменена.	Transcription canceled.
+Установка завершена. Контрольные суммы совпали.	Installation complete. Checksums match.
+Проверка SHA-256 пройдена.	SHA-256 verified.
+Файлы модели удалены.	Model files removed.
+Загрузка остановлена. Можно продолжить.	Download paused. You can resume it.
+Проверка остановлена.	Verification stopped.
+Модель занята текущей задачей или очередью.	The current task or queue is using this model.
+Запрос к API отменён.	API request canceled.
+Истекло время ожидания ответа API. Проверьте подключение.	The API timed out. Check your connection.
+Не удалось подключиться к API. Проверьте интернет.	Could not connect to the API. Check your internet connection.
+Сервис вернул неполный или некорректный ответ.	The service returned an incomplete or invalid response.
+Ответ сервиса превышает допустимый размер.	The service response exceeds the size limit.
+Модель отказалась переводить этот фрагмент.	The model declined to translate this segment.
+Выберите текстовую модель с поддержкой JSON.	Choose a text model that supports JSON.
+Не удалось сохранить форматы моделей. Проверьте доступ к папке профиля.	Could not save model formats. Check access to the profile folder.
+Для каталога нужен ключ API.	An API key is required to load the catalog.
+Нет локального сервера для теста API.	No local server available to test the API.
+Для Qwen используйте вход через аккаунт.	Sign in with your account to use Qwen.
+Polza вернула некорректную нумерацию страниц каталога.	Polza returned invalid catalog page numbers.
+В каталоге нет доступных текстовых моделей с поддержкой JSON.	No available text models in the catalog support JSON.
+Неверный формат ключа API.	Invalid API key format.
+Сервис не принял API-ключ. Проверьте ключ в настройках.	The service rejected the API key. Check it in Settings.
+Недостаточно средств. Проверьте баланс в личном кабинете сервиса.	Insufficient funds. Check your account balance with the provider.
+Сервис запретил доступ. Проверьте права проекта и модели.	Access denied. Check project and model permissions.
+Сервис не нашёл выбранную модель. Обновите список моделей и проверьте доступ.	The service could not find the selected model. Refresh the model list and check access.
+Достигнут лимит запросов или квота API. Проверьте баланс и лимиты.	Rate limit or API quota reached. Check your balance and limits.
+Сервис временно недоступен. Попробуйте позже.	Service temporarily unavailable. Try again later.
+Сервис вернул перенаправление. Запрос остановлен.	The service returned a redirect. Request stopped.
+Сервис отклонил запрос. Проверьте выбранную модель и её поддержку JSON.	The service rejected the request. Check the selected model and its JSON support.
+Профиль недоступен. Проверьте доступ к папке и версию OPvid 2. Экспорт отключён.	Profile unavailable. Check folder access and the OPvid 2 version. Export disabled.
+Точный	Literal
+Литературный	Literary
+Требуются Qwen Code 0.34.0 в папке OPvid и Node.js 22 или новее.	Requires Qwen Code 0.34.0 in the OPvid folder and Node.js 22 or later.
+Не удалось прочитать вход Qwen. Удалите его из OPvid и войдите заново.	Could not read the Qwen session. Remove it from OPvid and sign in again.
+Qwen не ответил. Проверьте сеть, подписку, доступ к модели и квоту.	Qwen didn’t respond. Check your network, subscription, model access, and quota.
+Запрос к Qwen отменён.	Qwen request canceled.
+Не удалось открыть временную папку Qwen Code.	Could not open the Qwen Code temporary folder.
+Выберите доступную текстовую модель Qwen.	Choose an available Qwen text model.
+Сначала удалите прежний вход Qwen из OPvid.	Remove the previous Qwen sign-in from OPvid first.
+Qwen занят. Повторите запрос позже.	Qwen is busy. Try again later.
+Время ожидания Qwen истекло.	Qwen timed out.
+Не удалось открыть браузер для входа Qwen.	Could not open the browser to sign in to Qwen.
+Для аккаунта нужна подписка Qwen Plus или Pro.	This account requires a Qwen Plus or Pro subscription.
+Qwen вернул только кэш. Обновите список позже.	Qwen only returned cached results. Refresh the list later.
+Для сохранения инструкции нужен доступ к профилю Windows.	Saving instructions requires access to your Windows profile.
+TinyASR, детектор речи	TinyASR, speech detection
+TinyASR, язык речи	TinyASR, spoken language
+Инструкция удалена	Instructions removed
+Изменения отменены	Changes discarded
+Обработка файла не началась. Повторите попытку.	File processing did not start. Try again.
+Выберите кодировку.	Choose an encoding.
+Кодировка не совпадает с меткой файла. Выберите «Авто».	The encoding doesn’t match the file marker. Choose Auto.
+Слишком большой документ.	Document too large.
+Не удалось прочитать текст. Проверьте кодировку файла.	Could not read the text. Check the file encoding.
+Не удалось открыть файл. Проверьте путь и права доступа.	Could not open the file. Check the path and permissions.
+Не удалось получить сведения о файле.	Could not read file information.
+Не удалось прочитать документ.	Could not read the document.
+Превышено время обработки медиа.	Media processing timed out.
+TinyASR работает только на CPU. Выберите cpu.	TinyASR runs on CPU only. Choose cpu.
+Самая быстрая, для черновиков	Fastest, best for drafts
+Быстрая, для чёткой речи	Fast, for clear speech
+Баланс скорости и точности	Balanced speed and accuracy
+Компактная Small, возможна потеря точности	Compact Small model, may reduce accuracy
+Точнее Small, медленнее на CPU	More accurate than Small, slower on CPU
+Приоритет точности, самая медленная	Highest accuracy, slowest speed
+Сжатая Large-v3, возможна потеря точности	Compressed Large-v3, may reduce accuracy
+Быстрее Large-v3, высокая точность	Faster than Large-v3, high accuracy
+Быстрая Turbo, возможна потеря точности	Fast Turbo model, may reduce accuracy
+Только процессор, обычный и быстрый вариант. Русский, английский, украинский	CPU only, standard and fast modes. Russian, English, Ukrainian
+Дополнительные языки. Установятся при первом использовании	Additional languages installed on first use
+Для видеокарты от	Requires at least
+ГиБ свободной памяти	GiB of free GPU memory
+Проверка CUDA недоступна.	CUDA check unavailable.
+Не удалось прочитать подготовленную аудиодорожку.	Could not read the prepared audio track.
+Ошибка пакета TinyASR. Проверьте файлы в разделе «Локальные модели».	TinyASR package error. Check the files in Local models.
+Нет языкового пакета TinyASR. Установите его в разделе «Локальные модели» или разрешите загрузку.	Missing TinyASR language pack. Install it in Local models or allow downloads.
+Язык не поддерживается TinyASR. Выберите Whisper или укажите язык речи.	TinyASR doesn’t support this language. Choose Whisper or specify the spoken language.
+Не удалось прочитать потоки. Проверьте медиафайл и установку ffprobe.	Could not read the streams. Check the media file and ffprobe installation.
+Исходник изменился. Откройте его заново.	The source file has changed. Reopen it.
+Речь не обнаружена. Проверьте дорожку и язык.	No speech detected. Check the track and language.
+Не удалось прочитать текст или таймкоды распознавания.	Could not read the transcript or timestamps.
+Поток	Stream
+кан.	ch.
+Не найден FFmpeg. Укажите папку через OPVID2_FFMPEG_DIR.	FFmpeg not found. Set OPVID2_FFMPEG_DIR to its folder.
+TinyASR работает только на CPU.	TinyASR runs on CPU only.
+Движок не найден. Проверьте выбор CPU или CUDA и установку whisper.cpp.	Engine not found. Check the CPU or CUDA selection and whisper.cpp installation.
+Неизвестная модель речи. Выберите модель из списка.	Unknown speech model. Choose a model from the list.
+Во внешней папке OPVID2_SPEECH_DIR нет нужных моделей. Проверьте её содержимое.	Required models missing from the external OPVID2_SPEECH_DIR folder. Check its contents.
+Не установлен основной пакет TinyASR. Проверьте разрешение на установку моделей.	The TinyASR base package is missing. Check model installation permissions.
+Silero VAD не установлен. Проверьте разрешение на установку моделей.	Silero VAD is missing. Check model installation permissions.
+Выбранная модель Whisper не установлена. Проверьте разрешение на установку моделей.	The selected Whisper model is missing. Check model installation permissions.
+без метки	unlabeled
+аудио	audio
+Нет доступа к файлу. Возможно, его ещё записывают.	File inaccessible. It may still be recording.
+Не найден ffprobe. Укажите папку через OPVID2_FFMPEG_DIR.	ffprobe not found. Set OPVID2_FFMPEG_DIR to its folder.
+Неверный язык речи.	Invalid speech language.
+Не удалось создать временную папку для аудио.	Could not create a temporary audio folder.
+Не найден FFmpeg.	FFmpeg not found.
+FFmpeg не смог извлечь дорожку. Проверьте файл и место на диске.	FFmpeg could not extract the track. Check the file and free disk space.
+Whisper не завершил распознавание. Проверьте модель или выберите CPU.	Whisper did not finish transcribing. Check the model or choose CPU.
+Whisper не смог использовать CUDA. Выберите CPU или проверьте драйвер NVIDIA.	Whisper could not use CUDA. Choose CPU or check the NVIDIA driver.
+Модель не предложила подходящее имя файла. Введите название вручную.	The model didn’t suggest a usable filename. Enter a title manually.
+Перевод имени отменён.	Filename translation canceled.
+Не удалось определить название исходного файла.	Could not determine the original filename.
+Выберите разные языки для перевода имени.	Choose different languages for filename translation.
+Модель вернула ответ в неподходящем формате.	The model returned an unsupported response format.
+Неверная структура ответа переводчика. Повторите задачу.	Invalid translation response structure. Retry the task.
+Модель нарушила порядок фрагментов. Повторите задачу.	The model changed the segment order. Retry the task.
+Введите инструкцию для перевода.	Enter translation instructions.
+Для восстановления нужен локальный профиль.	Recovery requires a local profile.
+Не удалось сохранить промежуточный перевод. Проверьте доступ к папке профиля.	Could not save the partial translation. Check access to the profile folder.
+Отменено.	Canceled.
+Блок {} из {count}. {msg}	Block {} of {count}. {msg}
+Проверка обновлений отменена.	Update check canceled.
+Недопустимый адрес каталога обновлений.	Invalid update catalog URL.
+Не удалось получить сведения об обновлениях.	Could not retrieve update information.
+Размер ответа превышает 2 МиБ.	Response exceeds 2 MiB.
+Каталог обновлений повреждён или несовместим с этой сборкой.	The update catalog is damaged or incompatible with this build.
+Не удалось подтвердить подпись обновления OPvid.	Could not verify the OPvid update signature.
+Срок действия каталога истёк. Повторите проверку.	The catalog has expired. Check again.
+Не удалось сохранить обновление. Проверьте место и доступ к папке OPvid.	Could not save the update. Check free space and OPvid folder access.
+Размер или SHA-256 обновления не совпадает. Версии не изменены.	Update size or SHA-256 mismatch. Versions unchanged.
+Новый компонент не прошёл пробный запуск. Прежний набор сохранён.	The new component failed its test run. Previous versions kept.
+Загрузка обновления не удалась. Проверьте сеть и свободное место.	Update download failed. Check your network and free disk space.
+В другом окне уже выполняется обновление.	An update is already running in another window.
+Набор версий изменился. Повторите проверку.	Component versions have changed. Check again.
+Недостаточно места для обновления.	Not enough space for the update.
+Компонент управляется вне OPvid.	Managed outside OPvid.
+Понижение версии доступно только через откат.	To install an earlier version, use Rollback.
+Возврат к исходной	Restore original
+Подготовлено · {v}	Ready · {v}
+Внешняя папка	External folder
+По запросу	On demand
+Установлен	Installed
+Другая сборка	Different build
+Нет пары	Incomplete pair
+В сборке	Bundled
+Из PATH	From PATH
+Проверка ещё не запускалась.	No checks yet.
+Каталог выпусков OPvid пока не подключён. Версии yt-dlp и Deno сверяются с GitHub.	The OPvid release catalog is not connected yet. yt-dlp and Deno versions are checked against GitHub.
+Проверка завершена.	Check complete.
+GitHub ответил не по всем компонентам.	GitHub returned data for only some components.
+Сборка 01.06.2022	Build from June 1, 2022
+Установите новую версию OPvid вручную.	Install the new version of OPvid manually.
+Канал OPvid ещё не опубликован или временно недоступен.	The OPvid update channel is not yet published or is temporarily unavailable.
+Не удалось установить обновление. Проверьте свободное место, закройте MCP и повторите попытку.	Could not install the update. Check free disk space, close MCP, and try again.
+Не удалось сохранить выбор. Проверьте доступ к профилю.	Could not save your choice. Check profile access.
+Установщик проверен.	Installer verified.
+Загружаю установщик…	Downloading the installer…
+Проверяю установщик…	Verifying the installer…
+Запущен резервный набор. Проверьте предыдущую версию перед откатом.	Backup versions are in use. Check the previous version before rolling back.
+Вручную	Manual
+Заменить на {}	Replace with {}
+GitHub недоступен	GitHub unavailable
+На GitHub · {tag}	On GitHub · {tag}
+Нет новых версий	No updates available
+Версия закреплена	Version pinned
+Проверяю предыдущие версии…	Checking previous versions…
+Готовлю обновление…	Preparing update…
+Обновление подготовлено.	Update ready.
+Прежний набор сохранён.	Previous versions kept.
+Откат подготовлен.	Rollback ready.
+Проверяю файлы и запуск…	Checking files and startup…
+Не удалось сохранить настройку проверки.	Could not save the update check setting.
+Дождитесь завершения очереди, загрузок и проверок.	Wait for the queue, downloads, and checks to finish.
+Введите ключ API из 20–512 печатных символов ASCII без пробелов.	Enter an API key with 20–512 printable ASCII characters and no spaces.
+Не удалось прочитать ключ API. Введите его заново в своём профиле Windows.	Could not read the API key. Enter it again in your Windows profile.
+Ключ API изменён или удалён. Проверьте настройки перевода.	The API key has changed or was deleted. Check your translation settings.
+Не удалось сохранить ключ API. Проверьте доступ к папке профиля.	Could not save the API key. Check access to the profile folder.
+Windows не удалось прочитать инструкцию. Введите её заново или удалите.	Windows could not read your instructions. Enter them again or remove them.
+Не удалось сохранить инструкцию. Проверьте доступ к профилю Windows.	Could not save instructions. Check access to your Windows profile.
+В инструкции допускается до 3 000 символов. Сократите текст.	Shorten your instructions to 3,000 characters or fewer.
+Удалите нулевой символ из инструкции.	Remove the null character from your instructions.
+Не удалось удалить инструкцию. Проверьте доступ к профилю.	Could not remove instructions. Check profile access.
+Не удалось удалить ключ API. Проверьте доступ к папке профиля.	Could not delete the API key. Check access to the profile folder.
+Windows не удалось защитить ключ API. Проверьте профиль пользователя.	Windows could not protect the API key. Check your user profile.
+Для хранения ключа API требуется Windows DPAPI.	Storing the API key requires Windows DPAPI.

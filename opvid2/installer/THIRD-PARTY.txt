@@ -1,0 +1,39 @@
+OPvid Studio 2 uses programs and libraries made by others. Setup downloads most
+of them from the official pages of their developers and checks them by SHA-256.
+Each one keeps its own license.
+See THIRD-PARTY-LICENSES.txt for the bundled license texts and Rust notices.
+The yt-dlp standalone Windows distribution includes third-party code.
+See its release notices at https://github.com/yt-dlp/yt-dlp#licensing.
+The upstream LLVM OpenMP notice is included for reference. Intel and NVIDIA
+runtime distributions and Microsoft redistributables have separate terms.
+
+FFmpeg and ffprobe, build 2022-06-01-git-c6364b711b-full_build from www.gyan.dev
+  License: GNU GPL version 3, full text in ffmpeg\LICENSE.txt
+  Source code: https://github.com/FFmpeg/FFmpeg/commit/c6364b711b
+
+yt-dlp 2026.12.12
+  https://github.com/yt-dlp/yt-dlp
+
+Deno 2.9.10
+  https://github.com/denoland/deno
+
+whisper.cpp b5907, with ggml, llama.cpp, parakeet and SDL2 libraries from the same official archive
+  https://github.com/ggml-org/whisper.cpp
+
+NVIDIA CUDA 12.4 runtime libraries, from the official whisper.cpp archive (optional component)
+  https://docs.nvidia.com/cuda/eula/
+
+Optional download only: CTranslate2 4.8.1 with Intel OpenMP (Windows x64 wheel from PyPI)
+  https://github.com/OpenNMT/CTranslate2
+
+Microsoft Visual C++ runtime libraries, signed by Microsoft
+
+TinyASR and Silero VAD: see TinyASR-LICENSE.txt and TinyASR-NOTICE.txt
+
+Speech models are downloaded on request or first use. Translation models and
+their engines require a separate confirmation. OPvid verifies SHA-256 digests.
+Argos packages 1.9 (English and Russian): https://argos-net.com/v1/
+  https://github.com/argosopentech/argospm-index
+Gemma 4 Q4_0 models: https://huggingface.co/ggml-org
+llama.cpp b13810 and CUDA: https://github.com/ggml-org/llama.cpp/releases/tag/b13810
+Review upstream terms for the selected model, packages and runtime before use.

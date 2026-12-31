@@ -1,0 +1,20 @@
+WEBVTT OPvid
+
+STYLE
+::cue { color: white; }
+
+REGION
+id:interview
+width:70%
+
+NOTE Добавлено при монтаже
+Эта строка не относится к речи.
+
+speaker-a
+00:01.250 --> 00:03.600 align:start position:10%
+<v Léa>Bonjour &amp; bienvenue !
+<i>Tout le monde est là ?</i>
+
+speaker-b
+00:00:04.000 --> 00:00:06.750
+<v Marc>Oui, on peut commencer.

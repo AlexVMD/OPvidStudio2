@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "platform": "windows-x86_64",
+  "cargo": {
+    "source": "Cargo.lock",
+    "publishedPackages": 461,
+    "packagesSha256": "7af3c27bed0a4b68d4baf0c041bd35e7e57287d00b1420fb3492d294aac173a9"
+  },
+  "fileSpecsSha256": "76eea0fef9c1d58c36de09005b818e07551e1820206929a0e2b79defa20950d7",
+  "downloads": [
+    {
+      "id": "yt",
+      "delivery": "main",
+      "version": "2026.12.12",
+      "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe",
+      "size": 23676803,
+      "sha256": "4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6"
+    },
+    {
+      "id": "deno",
+      "delivery": "main",
+      "version": "2.9.10",
+      "url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-pc-windows-msvc.zip",
+      "size": 44231544,
+      "sha256": "a450f28de01bcad49005eb4a1963883e871c19a0a1f642292882e5d079f3482d"
+    },
+    {
+      "id": "ffmpeg",
+      "delivery": "main",
+      "version": "5.1.0-dev.20220601.c6364b711b",
+      "url": "https://github.com/GyanD/codexffmpeg/releases/download/2022-06-01-git-c6364b711b/ffmpeg-2022-06-01-git-c6364b711b-full_build.7z",
+      "size": 46271376,
+      "sha256": "fc7fd1375dd3c71a1da80e5b476d602bae510846f1ab78ac775f2c1c6481265d"
+    },
+    {
+      "id": "cpu",
+      "delivery": "main",
+      "version": "5907.0.0",
+      "url": "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip",
+      "size": 9168428,
+      "sha256": "ecca07b277d943e9b9f4712856a144b857271a6b333104e511e1988e80db582b"
+    },
+    {
+      "id": "cuda",
+      "delivery": "gpu",
+      "version": "5907.0.0",
+      "url": "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-win-cuda-12.4.0-x64.zip",
+      "size": 735571214,
+      "sha256": "34f872ce724ca1ff0a4afca481853e5ee74250f8cb22153e499f953562846039"
+    },
+    {
+      "id": "ct2",
+      "delivery": "on-demand",
+      "version": "4.8.1",
+      "url": "https://files.pythonhosted.org/packages/cb/e7/37da1a7500b57496a5269318c4f57962ea0c26dcac06b85222d7831acf00/ctranslate2-4.8.1-cp313-cp313-win_amd64.whl",
+      "size": 19220784,
+      "sha256": "d52499f05a60a791aeadee28d609efa130142f376d1ea76b2b1c593bb01f8827"
+    },
+    {
+      "id": "llama",
+      "delivery": "on-demand",
+      "version": "13810.0.0",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13810/cudart-llama-bin-win-cuda-12.4-x64.zip",
+      "size": 391443627,
+      "sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6"
+    },
+    {
+      "id": "llama",
+      "delivery": "on-demand",
+      "version": "13810.0.0",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13810/llama-b13810-bin-win-cuda-12.4-x64.zip",
+      "size": 393076277,
+      "sha256": "a86ca76b4547d140fbd43d5410149126d15260302edc144d4f76548700269f32"
+    }
+  ],
+  "models": [
+    {
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/en-ru-uk.tzf.gz",
+      "size": 33400935,
+      "sha256": "5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53"
+    },
+    {
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/silero_vad.onnx.gz",
+      "size": 1936861,
+      "sha256": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13"
+    },
+    {
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/tinylid.bin.gz",
+      "size": 3877996,
+      "sha256": "40237963d6012b31ac8a62a3efe887f0a1a1a07ed6dd99bf0b3e48b739029876"
+    },
+    {
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/en-es-it-pt.tzf.gz",
+      "size": 32201841,
+      "sha256": "7f2dcfcf16abd076769291aff538afa48ae08697c1ec69b90c7b9896f28b2e20"
+    },
+    {
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/fr-de.tzf.gz",
+      "size": 32274593,
+      "sha256": "bad824503ae2250abab9004e36e863746e540209e01200a2294314e185a6b226"
+    },
+    {
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/pl-cs-sk.tzf.gz",
+      "size": 31813763,
+      "sha256": "66ecf9a7b787e9dc77e8b1eb56357e38f309101ea8c531825b34961f8da891fd"
+    },
+    {
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/tr-az.tzf.gz",
+      "size": 31313496,
+      "sha256": "8c24de3262e4615cb0734a32be7ebf9e48eaddf60d9a9bfd4f95d16bb0691a78"
+    },
+    {
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/ja.tzf.gz",
+      "size": 38764152,
+      "sha256": "a45ae9ceefd835f445129186d305162ee40a2c7603b2c8bd762e4a51cbb303d7"
+    },
+    {
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small.bin",
+      "size": 487601967,
+      "sha256": "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b"
+    },
+    {
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.bin",
+      "size": 147951465,
+      "sha256": "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe"
+    },
+    {
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small-q5_1.bin",
+      "size": 190085487,
+      "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb"
+    },
+    {
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.bin",
+      "size": 77691713,
+      "sha256": "be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21"
+    },
+    {
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-medium.bin",
+      "size": 1533763059,
+      "sha256": "6c14d5adee5f86394037b4e4e8b59f1673b6cee10e3cf0b11bbdbee79c156208"
+    },
+    {
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3.bin",
+      "size": 3095033483,
+      "sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2"
+    },
+    {
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-q5_0.bin",
+      "size": 1081140203,
+      "sha256": "d75795ecff3f83b5faa89d1900604ad8c780abd5739fae406de19f23ecd98ad1"
+    },
+    {
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo.bin",
+      "size": 1624555275,
+      "sha256": "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69"
+    },
+    {
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo-q5_0.bin",
+      "size": 574041195,
+      "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2"
+    },
+    {
+      "url": "https://huggingface.co/ggml-org/whisper-vad/resolve/9ffd54a1e1ee413ddf265af9913beaf518d1639b/ggml-silero-v6.2.0.bin",
+      "size": 885098,
+      "sha256": "2aa269b785eeb53a82983a20501ddf7c1d9c48e33ab63a41391ac6c9f7fb6987"
+    },
+    {
+      "url": "https://argos-net.com/v1/translate-en_ru-1_9.argosmodel",
+      "size": 195746693,
+      "sha256": "591d743ae103752b88ffc38785c50421320f4eff93c8967e0d3d2e14d4e27811"
+    },
+    {
+      "url": "https://argos-net.com/v1/translate-ru_en-1_9.argosmodel",
+      "size": 156239112,
+      "sha256": "e9ba8bf722d10a4a4c39f74289d5938fd47eac08dbe4ed0afd22d89445a5c3ac"
+    },
+    {
+      "url": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/8903cb408c7df39cde2ed15fac397e6d7be92951/gemma-4-E4B-it-Q4_0.gguf",
+      "size": 4590807392,
+      "sha256": "a555b900214b477d8880e7832e0b8925e139b0159640036b09fe472b6f2097f2"
+    },
+    {
+      "url": "https://huggingface.co/ggml-org/gemma-4-26B-A4B-it-GGUF/resolve/1ca99aae748b4b01f609fa51eb23682ee5f00b85/gemma-4-26B-A4B-it-Q4_0.gguf",
+      "size": 14618145824,
+      "sha256": "d208665ab1cd3a69f7a9a4bc59430e8448c8093d9b06334f566ac59d6d504a03"
+    }
+  ],
+  "tinyasr": {
+    "url": "https://github.com/dkaraush/tinyasr",
+    "revision": "c2e03f26442ab2e4b9e14c3919a85eede2f86d84",
+    "version": "0.1.0",
+    "sourceTreeSha256": "a14f4adffa260f3c51d260178de04670242c7ecf084ae081a70d6ddd22643e96"
+  },
+  "cli": {
+    "qwen": {
+      "version": "0.34.0",
+      "url": "https://registry.npmjs.org/@qwen-code/qwen-code/-/qwen-code-0.34.0.tgz",
+      "sha256": "fc933bb3ccbcdc6fcb1a50fe7ba4eca37d75f2e39a13e0af0f0b6828e39f7d78"
+    },
+    "node": {
+      "minimum": "22",
+      "url": "https://nodejs.org/dist/index.json"
+    },
+    "codex": {
+      "url": "https://github.com/openai/codex",
+      "policy": "external"
+    }
+  },
+  "bridge": {
+    "url": "https://codeload.github.com/OpenNMT/CTranslate2/zip/refs/tags/v4.8.1",
+    "sha256": "616678877abdee5ae07049a653566ee6b614f2803868829860cb49b292fadf55"
+  },
+  "visualCpp": {
+    "version": "14.51.36247.0",
+    "url": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
+    "policy": "app-local",
+    "pins": "installer/runtime.sha256"
+  },
+  "runtimeListSha256": "990b90b0a0116f530bc985198154fa3e4842a743373183e154c764164882d041"
+}

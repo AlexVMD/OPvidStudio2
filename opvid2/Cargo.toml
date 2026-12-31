@@ -1,0 +1,61 @@
+[package]
+name = "opvid2"
+version = "2.0.6"
+default-run = "opvid2"
+edition = "2024"
+publish = false
+
+[features]
+default = ["desktop"]
+desktop = ["windows-sys/Win32_UI_Shell", "windows-sys/Win32_UI_HiDpi", "windows-sys/Win32_UI_WindowsAndMessaging", "dep:iced", "dep:iced_runtime", "dep:rfd", "dep:futures-timer"]
+# Test input for checks of the window. Never part of a release.
+qa = ["desktop"]
+
+[[bin]]
+name = "opvid2"
+path = "src/main.rs"
+required-features = ["desktop"]
+
+[[bin]]
+name = "opvid2-mcp"
+path = "src/bin/opvid2-mcp.rs"
+
+[dependencies]
+tinyasr = { path = "vendor/tinyasr" }
+flate2 = "1.2"
+ring = "0.17.14"
+semver = "1.0"
+zip = { version = "4.6", default-features = false, features = ["deflate-flate2"] }
+getrandom = "0.3"
+sentencepiece-rs = "0.2.2"
+futures-timer = { version = "3", optional = true }
+encoding_rs = "0.8"
+iced = { optional = true, version = "0.14", default-features = false, features = ["tiny-skia", "thread-pool", "crisp", "advanced-shaping", "canvas", "svg", "image-without-codecs", "advanced"] }
+rfd = { version = "0.15", optional = true }
+tempfile = "3"
+rusqlite = { version = "0.38", features = ["bundled"] }
+sha2 = "0.10"
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["png","jpeg"] }
+url = "2.5"
+zeroize = "1.8"
+reqwest = { version = "0.12.24", default-features = false, features = ["rustls-tls"] }
+tokio = { version = "1", features = ["rt", "time", "net"] }
+windows-sys = { version = "0.61", features = ["Win32_Security_Cryptography", "Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_Pipes","Win32_System_IO","Win32_System_JobObjects","Win32_Security","Win32_System_Threading","Win32_System_SystemInformation"] }
+
+iced_runtime = { version = "0.14", optional = true }
+
+[build-dependencies]
+embed-resource = "3.0"
+
+[profile.dev]
+debug = 0
+
+[profile.dev.package.tinyasr]
+opt-level = 3
+
+# Iced reads every installed font twice at each start. These copies read only the ones they need.
+[patch.crates-io]
+iced_graphics = { path = "vendor/iced_graphics" }
+iced_tiny_skia = { path = "vendor/iced_tiny_skia" }

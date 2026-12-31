@@ -1,0 +1,645 @@
+Ссылка YouTube, TikTok, Instagram, TMZ или X	YouTube, TikTok, Instagram, TMZ or X link
+Очистить поле	Clear field
+Вставить	Paste
+Открыть файл, Ctrl+O	Open file, Ctrl+O
+Открыть файл	Open file
+Настройки, есть обновления	Settings, updates available
+Настройки	Settings
+Скрыть список материалов, Ctrl+B	Hide items, Ctrl+B
+Показать список материалов, Ctrl+B	Show items, Ctrl+B
+Сочетания клавиш, F1	Keyboard shortcuts, F1
+Открываю профиль…	Opening profile…
+Вернуть	Undo
+Отпустите файл, OPvid сам поймёт, что с ним делать	Drop a file here and OPvid will choose how to handle it
+Завершаю начатую запись	Finishing the current write
+Окно закроется само, когда файлы будут в порядке.	This window will close once the files are saved.
+Вставить ссылку из буфера	Paste link from clipboard
+Запустить выбранный материал	Run selected item
+Сохранить результат как	Save result as
+Найти материал	Find an item
+Скрыть или показать список	Show or hide items
+Назад или закрыть	Go back or close
+Этот список	Show this list
+Сочетания клавиш	Keyboard shortcuts
+Закрыть	Close
+Перевод	Translation
+Исходный текст	Original text
+Сохранить как	Save as
+Имя файла	File name
+Папка: {}. Если имя занято, OPvid добавит номер.	Folder: {}. OPvid will add a number if the name is taken.
+Что сохранить	Save
+Формат	Format
+Сохранить	Save
+Отмена	Cancel
+Подбираю имя…	Choosing a name…
+Вернуть предложенное имя	Restore suggested name
+Источник	Source
+Файл	File
+Папка	Folder
+Обработка	Processing
+{}, {}, звук: {}	{}, {}, audio: {}
+Распознавание	Transcription
+Текст	Text
+Файл перевода	Translation file
+Параметры и пути	Details and paths
+И ещё {}	And {} more
+Файлы удалятся навсегда, мимо корзины Windows, вместе с записью в списке. Копии, сделанные через «Сохранить как», останутся.	These files and their list entry will be permanently deleted, bypassing the Windows Recycle Bin. Copies made with “Save as” will be kept.
+ Ваш исходный файл тоже останется.	 Your original file will also be kept.
+Удалить с компьютера?	Delete from computer?
+Удалить навсегда	Delete permanently
+Только из списка	Remove from list only
+Очистить журнал?	Clear log?
+Удалятся записи о событиях. Материалы и файлы останутся.	Event records will be deleted. Your items and files will be kept.
+Очистить журнал	Clear log
+Найти исходный файл	Locate source file
+Если вы переместили файл, укажите новое место. OPvid сверит его содержимое и продолжит с того же этапа.	If you moved the file, select its new location. OPvid will verify the contents and resume where you left off.
+Указать файл	Locate file
+Контейнер	Container
+Перекодирование	Transcoding
+Если MP4 не получается без потерь	If lossless MP4 conversion is unavailable
+Звук	Audio
+Видеокарта (CUDA)	GPU (CUDA)
+Процессор	CPU
+Авто	Auto
+Только процессор. Русский, английский, украинский	CPU only. Russian, English and Ukrainian
+Только процессор, быстрый вариант	CPU only, fast mode
+Модель	Model
+Где считать	Device
+Потоки процессора	CPU threads
+Модель ещё не установлена. Она скачается перед первым запуском. 	This model will download before its first use. 
+Открыть модели	View models
+Выберите язык	Select language
+С какого языка	From
+На какой язык	To
+Кодировка файла	File encoding
+Стиль перевода	Translation style
+Этот переводчик не меняет стиль	This translator does not support styles
+Пока пусто	Empty
+Сохраняю…	Saving…
+Сохранено в профиле Windows	Saved in your Windows profile
+Ваша инструкция переводчику, до {} знаков{}	Translation instructions, up to {} characters{}
+, сейчас {}	, currently {}
+Например: переводи разговорно, названия мест не переводи	For example, use a conversational tone and keep place names unchanged
+Удалить инструкцию	Delete instructions
+Удалить с компьютера	Delete from computer
+Все	All
+В работе {}	Active {}
+Готовые	Completed
+Ошибки {}	Errors {}
+Здесь появятся ваши материалы.	Your items will appear here.
+Ничего не найдено. Измените запрос или фильтр.	No matches. Try another search or filter.
+Показать ещё 25	Show 25 more
+Папки	Folders
+Выберите	Select
+Доступ к YouTube	YouTube access
+Обработка видео	Video processing
+Модели	Models
+Обновления	Updates
+Журнал и проверка	Logs and diagnostics
+Внешние программы	External apps
+Работа	Workflow
+Система	System
+Сохранено	Saved
+Отменить	Cancel
+Готово	Done
+Скачанные видео	Downloaded videos
+Распознанные тексты	Transcripts
+Переводы	Translations
+Экспорт документов	Document exports
+Рядом с исходным файлом	Next to the source file
+Папка не выбрана	No folder selected
+Выбрать папку	Choose folder
+По умолчанию	Default
+Если файл с таким именем уже есть, OPvid добавит номер.	OPvid will add a number if a file with this name already exists.
+Без входа	Signed out
+Только открытый доступ	Public videos only
+Автоматически	Automatic
+Вход берётся, если без него не вышло	Use your session only when required
+Через браузер	Browser
+Всегда со входом из браузера	Always use your browser session
+Файл cookies	Cookies file
+Экспортированный вход	Exported session
+Большинство видео скачивается без входа. Вход нужен для роликов с ограничениями и некоторых вариантов качества.	Most videos can be downloaded without signing in. Restricted videos and some quality options require a signed-in account.
+Рекомендуется	Recommended
+Из какого браузера взять вход. OPvid не спрашивает пароль Google.	Choose the browser with your active session. OPvid does not ask for your Google password.
+Файл не выбран	No file selected
+Изменён {d}. 	Modified {d}. 
+{when}После перезапуска файл нужно выбрать снова.	{when}Select the file again after restarting.
+Текстовый файл cookies в формате Netscape	Netscape cookies text file
+Заменить файл	Replace file
+Выбрать файл	Choose file
+Отключить	Disconnect
+Проверяю доступ…	Checking access…
+Обычно это занимает несколько секунд	This usually takes a few seconds
+Доступ работает	Access confirmed
+Проверено только что на текущей ссылке	Just checked using the current link
+Связь с YouTube есть	Connected to YouTube
+Для проверки входа откройте материал с YouTube	Open a YouTube item to check your session
+Доступа нет	Access denied
+Доступ ещё не проверен	Access not checked yet
+Проверка использует текущую ссылку, а без неё только связь с YouTube	Checks the current link if available, otherwise only tests the connection to YouTube
+Остановить	Stop
+Проверить	Check
+Открыть YouTube	Open YouTube
+Вернуться к форматам	Back to formats
+Эти значения подставляются в каждый новый материал. В карточке их можно изменить для одного файла.	These defaults apply to new items. You can override them for individual files.
+Файлы с диска перед распознаванием не перекодируются.	Local files are not transcoded before transcription.
+Язык речи в видео	Spoken language in video
+Язык речи в аудио	Spoken language in audio
+Метки времени	Timestamps
+Эти значения подставляются в каждый новый материал.	These defaults apply to new items.
+Управлять моделями	Manage models
+Папка для текстов	Transcript folder
+Открыть	Open
+Показать в папке	Show in folder
+YouTube просит войти в аккаунт	YouTube requires sign-in
+Без входа это видео не отдаёт форматы. OPvid может взять вход из браузера, пароль ему не нужен.	Sign in to see available formats. OPvid can use your browser session without your password.
+Взять вход из {browser}	Use {browser} session
+Повторить без входа	Retry signed out
+Другие способы	More options
+Ответ сайта: {reason}	Site response: {reason}
+Повторить	Retry
+Не удалось скачать	Download failed
+Файл недоступен	File unavailable
+Скачивание	Download
+Сборка	Merging
+Проверка	Verifying
+Сохранение	Saving
+Проверяю ссылку и доступные форматы	Checking the link and available formats
+Читаю файл	Reading file
+Можно вставлять следующие ссылки, ждать не нужно.	You can paste more links while you wait.
+Отменить проверку	Cancel check
+Файл остаётся на своём месте, OPvid его не меняет.	Your file stays where it is. OPvid leaves it unchanged.
+Параметры зафиксированы на время загрузки: {}	Settings locked during download: {}
+Скачать в другом виде	Download another format
+Скачивание выключено	Download is off
+Включите его переключателем на вкладке «Видео».	Turn it on in the Video tab.
+Видео со звуком	Video with audio
+Без звука	Video only
+Только аудио	Audio only
+Субтитры	Subtitles
+Обложка	Thumbnail
+Форматы этой ссылки ещё не прочитаны.	Formats for this link have not been loaded yet.
+Проверить ссылку	Check link
+Качество	Quality
+Звуковая дорожка	Audio track
+Язык и источник	Language and source
+Скачается обложка в наибольшем доступном размере.	The largest available thumbnail will be downloaded.
+Добавить ещё дорожки	Add more tracks
+ (основная)	 (main)
+Обработка файла: {}, {}	File processing: {}, {}
+Сменить	Change
+Читаю текст…	Reading text…
+В файле нет текста.	This file has no text.
+Показать ещё, осталось {}	Show more, {} left
+Копировать	Copy
+Перевести иначе	Translate again
+Распознать заново	Transcribe again
+Распознать не удалось	Transcription failed
+Перевести не удалось	Translation failed
+{}, язык: {}, формат {}.	{}, language: {}, format: {}.
+Субтитры уже содержат текст, распознавать речь не нужно. Их можно сразу перевести.	Subtitles already contain text. You can translate them directly.
+В этом материале нет речи.	This item contains no speech.
+Распознавание выключено	Transcription is off
+Включите его переключателем на вкладке «Текст». Получится текст или субтитры с метками времени, всё считается на этом компьютере.	Turn it on in the Text tab to create a transcript or timestamped subtitles on this computer.
+Распознаётся на {}, {shown}%	Transcribing on the {}, {shown}%
+видеокарте	GPU
+процессоре	CPU
+{} Текст появится здесь, когда этап закончится.	{} Text will appear here when this step is complete.
+Распознавание начнётся само после скачивания.	Transcription will start automatically after download.
+{} Чтобы изменить параметры, остановите задачу.	{} Stop the task to change settings.
+Как распознавать речь	Transcription settings
+Запомнить для следующих файлов	Remember for future files
+Подобрать по языку	Match language
+Язык речи	Spoken language
+Дорожка {}	Track {}
+{}, на этом компьютере.	{}, on this computer.
+ Текст никуда не отправляется. 	 Your text stays on this computer. 
+не подключён	disconnected
+подключён	connected
+модель выбрана	model selected
+ Текст и ваша инструкция уйдут этому сервису. 	 Your text and instructions will be sent to this service. 
+ Текст уйдёт этому сервису. 	 Your text will be sent to this service. 
+Настроить	Configure
+Потом начнётся перевод: {} → {}	Translation will follow: {} → {}
+{}, стиль: {}, формат {}. Чтобы изменить параметры, остановите задачу.	{}, style: {}, format: {}. Stop the task to change settings.
+Здесь нечего переводить.	There is nothing to translate.
+Перевод выключен	Translation is off
+Включите его переключателем на вкладке «Перевод». Распознавание включится вместе с ним.	Turn it on in the Translation tab. This will also enable transcription.
+Включите его переключателем на вкладке «Перевод». Перевод сохранится отдельным файлом.	Turn it on in the Translation tab. The translation will be saved separately.
+{} → {}, стиль: {}. Готовые блоки сохраняются, после остановки можно продолжить.	{} → {}, style: {}. Completed blocks are saved so you can stop and resume.
+Переведено {done} из {total} блоков.	Translated {done} of {total} blocks.
+ Готовая часть сохранена, продолжение начнётся с блока {}. Смена языка или стиля потребует начать заново.	 Progress saved. Translation will resume at block {}. Changing the language or style will restart it.
+Перевести название файла на компьютере	Translate file name locally
+Отправить название переводчику для перевода имени файла	Send title to the translator to translate the file name
+ChatGPT через Codex	ChatGPT via Codex
+{bytes} Б	{bytes} B
+{} КБ	{} KB
+{:.1} МБ	{:.1} MB
+{:.0} ГБ	{:.0} GB
+{:.2} ГБ	{:.2} GB
+скачивает видео	is downloading video
+Конвертация	Conversion
+обрабатывает видео	is processing video
+Распознавание речи	Speech recognition
+распознаёт речь	is transcribing speech
+переводит текст	is translating text
+Экспорт	Export
+сохраняет документ	is saving a document
+Установка модели	Model installation
+устанавливает модель	is installing a model
+готовит задачу	is preparing a task
+Останавливаю внешнюю задачу	Stopping external task
+Внешняя программа {action}, {}%	An external app {action}, {}%
+Ваши задачи продолжатся после неё. Настраивать материалы можно уже сейчас.	Your tasks will resume afterwards. You can edit settings in the meantime.
+Находит речь в записи	Detects speech in recordings
+Только русский и английский, быстрый	Russian and English only, fast
+Некоммерческая лицензия	Non-commercial license
+Стили и своя инструкция, видеокарта	Styles and custom instructions, GPU
+Стили и своя инструкция, нужна мощная видеокарта	Styles and custom instructions, high-end GPU required
+{}, {} из {}	{}, {} of {}
+Загрузка	Downloading
+Проверка файлов	Verifying files
+Распаковка	Extracting
+Удаляю…	Removing…
+Готовлю…	Preparing…
+Останавливаю…	Stopping…
+Удалить {}? Чтобы вернуть модель, её нужно будет скачать снова.	Remove {}? You will need to download it again to restore it.
+Удалить	Remove
+В работе	In progress
+Файлы повреждены	Damaged files
+Установлена	Installed
+Остановлено	Stopped
+Нужно {} свободного места	Requires {} of free space
+Продолжить	Resume
+Установить	Install
+Свободно на диске {}	Free disk space: {}
+Обновить	Update
+На соседней вкладке сейчас загружается или проверяется {}.	{} is downloading or being verified in another tab.
+Идёт работа с компонентами	Working on components
+Обновление готово	Update ready
+Есть обновления: {found}	Updates available: {found}
+Проверить не удалось	Check failed
+Новых версий нет	Up to date
+Изменения вступят в силу при следующем запуске OPvid.	Changes will take effect the next time you start OPvid.
+Загрузка {}	Downloading {}
+{} из {}	{} of {}
+Проверить сейчас	Check now
+Откатить	Roll back
+Обновить компоненты	Update components
+Обновить всё	Update all
+Обновить OPvid	Update OPvid
+Установлена версия {}	Installed version {}
+Установка не завершена	Installation incomplete
+Компоненты актуальны	Components up to date
+Проверены доступные источники	Available sources checked
+Доступна новая версия	New version available
+Обновление OPvid Studio	Updating OPvid Studio
+Настройки изменятся	Your settings will change
+Что нового	What’s new
+Позже	Later
+Проверка обновлений	Update check
+Отменить обновление и выйти?	Cancel the update and quit?
+Если закрыть OPvid, текущие задачи остановятся. Новую версию можно будет установить позже.	Closing OPvid will stop the current tasks. You can install the new version later.
+Остаться	Stay
+Отменить и выйти	Cancel and quit
+Пропустить версию	Skip this version
+Обновить после очереди	Update after current tasks
+Подтвердить обновление	Confirm update
+Когда задачи завершатся, OPvid закроется для обновления.	OPvid will close to install the update once all tasks finish.
+Новая версия несовместима с частью настроек. После установки потребуется снова войти в аккаунты и настроить приложение. Продолжить?	The new version is incompatible with some settings. You’ll need to sign in again and set up the app after installation. Continue?
+После обновления потребуется повторный вход и настройка приложения.	You’ll need to sign in again and set up the app after updating.
+OPvid закроется для установки. Ваши настройки сохранятся.	OPvid will close to install the update. Your settings will be kept.
+OPvid дождётся завершения задач и закроется для установки.	OPvid will wait for all tasks to finish before closing to install the update.
+Для установки OPvid закроется.	OPvid will close to install the update.
+Проверять при запуске	Check on startup
+Только проверка, без установки	Check only, no automatic installation
+Скачивание с сайтов	Website downloads
+Помогает читать страницы YouTube	Helps read YouTube pages
+FFmpeg и ffprobe	FFmpeg and ffprobe
+Собирает видео и звук	Combines video and audio
+Распознавание на процессоре	CPU transcription
+Распознавание на видеокарте	GPU transcription
+Перевод моделями Gemma	Gemma translation
+Перевод моделью NLLB	NLLB translation
+Вход в Qwen	Qwen sign-in
+Версия {version}	Version {version}
+Актуально	Up to date
+Отсутствует	Missing
+Недоступен	Unavailable
+Входит в сборку	Bundled
+Компоненты	Components
+, задача 	, task 
+События	Events
+Требуют внимания	Needs attention
+Скопировать отчёт	Copy report
+Журнал хранится только до закрытия программы.	The log is cleared when you close the app.
+В порядке	OK
+Требует внимания	Needs attention
+Проверяю компоненты…	Checking components…
+Замечаний нет.	No issues found.
+Событий пока нет.	No events yet.
+Показать ещё	Show more
+Проверяю…	Checking…
+Проверить снова	Check again
+Окно консоли	Console window
+В отчёт не попадают имена файлов, ссылки, ключи и тексты.	The report excludes file names, links, keys and texts.
+Очередь свободна	Queue empty
+Консоль OPvid	OPvid console
+Читаю разрешения…	Reading permissions…
+Разрешения не прочитаны, проверьте доступ к профилю	Cannot read permissions. Check profile access.
+Включён	On
+Выключен	Off
+Другие программы могут поручать OPvid работу по протоколу MCP. Разрешите только то, что нужно.	External apps can use OPvid through MCP. Allow only the actions you need.
+Доступ внешних программ	External app access
+Путь для подключения	Connection path
+Рядом с OPvid нет файла opvid2-mcp.exe	opvid2-mcp.exe is missing from the OPvid folder
+Путь скопирован	Path copied
+Копировать путь	Copy path
+Файлы	Files
+Сеть и облако	Network and cloud
+Модели и настройки	Models and settings
+Папки OPvid	OPvid folders
+Отдельная папка	Custom folder
+Сбросить	Reset
+Выберите папку, после этого можно разрешить действия с файлами.	Choose a folder to enable file permissions.
+Не удалось определить папки OPvid. Проверьте раздел «Папки».	Could not locate OPvid folders. Check Folders in settings.
+Папки OPvid изменились. Внешним программам пока открыты прежние.	OPvid folders have changed. External apps still have access to the old folders.
+Обновить разрешение	Update permission
+Смотреть сведения о файлах	View file details
+Читать результаты	Read results
+Экспортировать	Export
+Конвертировать	Convert
+Распознавать речь	Transcribe
+Переводить	Translate
+Скачивать по ссылке	Download by URL
+Своя инструкция	Custom instructions
+Выход в сеть	Network access
+Облачные переводчики	Cloud translators
+Смотреть модели	View models
+Обновлять каталоги	Refresh catalogs
+Устанавливать модели	Install models
+Удалять модели	Remove models
+Читать настройки	Read settings
+Менять настройки	Change settings
+Проверять компоненты	Check components
+Не больше знаков в облако за раз	Maximum characters per cloud request
+От 1 до 50 000	1 to 50,000
+Облачный перевод расходует ваши лимиты и деньги. Для него нужны выход в сеть и право «Переводить».	Cloud translation uses your quota and may incur charges. It requires Network access and Translate permissions.
+Сохранить права	Save permissions
+Отменить изменения	Discard changes
+Укажите предел от 1 до 50 000 знаков на вкладке «Сеть и облако».	Enter a limit of 1 to 50,000 characters under Network and cloud.
+Права меняются только этой кнопкой. Остальные настройки сохраняются сразу.	Use this button to save permissions. Other settings are saved automatically.
+Сначала разрешите действие, которое создаёт результаты	First enable an action that creates results
+Нужны «Папки OPvid» и право «Скачивать по ссылке»	Requires OPvid folders and Download by URL
+Нужны «Папки OPvid» и право «Переводить»	Requires OPvid folders and Translate
+Нужны «Выход в сеть» и право «Переводить»	Requires Network access and Translate
+Нужны «Смотреть модели» и «Выход в сеть»	Requires View models and Network access
+Нужно право «Смотреть модели»	Requires View models
+Нужно право «Читать настройки»	Requires Read settings
+Сначала выберите папку	Choose a folder first
+На этом компьютере	On this computer
+Текст никуда не отправляется	Your text stays on this computer
+Подключён	Connected
+Расходует лимиты ChatGPT	Uses ChatGPT quota
+Вход сохранён	Signed in
+Ключ сохранён	Key saved
+Вход через браузер	Browser sign-in
+Свой ключ	API key
+Для новых материалов	For new items
+, не установлена	, not installed
+Argos быстрее, Gemma точнее	Argos is faster, Gemma is more accurate
+Argos переводит только с русского на английский и обратно.	Argos translates between Russian and English only.
+NLLB-200 можно использовать только некоммерчески.	NLLB-200 is for non-commercial use only.
+Общий с Codex	Shared with Codex
+Отдельный	Separate
+Подключить	Connect
+Используется вход, который уже есть в Codex	Uses your existing Codex session
+Отдельный вход только для OPvid	Separate sign-in for OPvid only
+Обновить список	Refresh list
+ID модели	Model ID
+Загружаю список…	Loading models…
+Сначала войдите	Sign in first
+Выбрать из списка	Choose from list
+Ввести ID	Enter ID
+В ID не должно быть пробелов и параметров команд	The ID cannot contain spaces or command options
+Модель вне списка проверится при переводе	Unlisted models will be checked during translation
+Этой модели нет в списке, выберите другую	Model not listed. Choose another one.
+Список не обновился, показан прежний	Update failed. Showing the previous list.
+Список обновляется раз в минуту	List refreshes every minute
+Аккаунт ChatGPT	ChatGPT account
+Усилие рассуждения	Reasoning effort
+Больше усилие, дольше ответ	Higher effort takes longer
+Войдите в приложении Codex через ChatGPT и обновите список.	Sign in to Codex with ChatGPT and refresh the list.
+Нажмите «Подключить», вход откроется в браузере.	Click Connect to sign in through your browser.
+Вход не читается, удалите его и войдите снова	Cannot read session. Remove it and sign in again.
+Нужны Qwen Code 0.34.0 и Node.js 22 или новее	Requires Qwen Code 0.34.0 and Node.js 22 or later
+Доступ проверен	Access verified
+Вход сохранён и защищён Windows	Session saved and protected by Windows
+Откроется страница в браузере. Нужна подписка Qwen Plus или Pro	Opens in your browser. Requires Qwen Plus or Pro.
+Ключ не читается, удалите его и сохраните снова	Cannot read key. Remove it and save it again.
+Ключ и модель работают	Key and model verified
+Сохранён и защищён Windows	Saved and protected by Windows
+Хранится в защищённом хранилище Windows	Stored in Windows secure storage
+Ключ API	API key
+Удалить вход	Remove session
+Удалить ключ	Remove key
+Заменить	Replace
+Войти через браузер	Sign in with browser
+Вставьте ключ	Paste your key
+Сохранить ключ	Save key
+Найти модель	Find a model
+Нет совпадений	No matches
+Полный список появится после подключения	Connect to see the full list
+Моделей в списке: {}	Models listed: {}
+Вход удалится только из OPvid, общий профиль Qwen Code останется.	This removes the session from OPvid only. Your shared Qwen Code profile will be kept.
+Ключ удалится с этого компьютера. Чтобы подключиться снова, его нужно будет ввести.	This removes the key from this computer. To reconnect, enter it again.
+Подключение можно изменить, когда закончится очередь.	You can change the connection once the queue is empty.
+Проверка переведёт слово «Hello» и израсходует часть подписки.	The test translates “Hello” and uses some subscription quota.
+Проверка переведёт слово «Hello», запрос может быть платным.	The test translates “Hello” and may incur a charge.
+Видео	Video
+MP4, звук	MP4, audio
+MP4, звук, обложка	MP4, audio, thumbnail
+11 языков	11 languages
+Вставьте ссылку или\nперетащите файл	Paste a link or\ndrop a file
+Видео скачается, речь станет текстом, текст можно перевести. Включайте только нужные этапы.	Download video, transcribe speech and translate text. Enable only the steps you need.
+Вставить ссылку	Paste link
+Этап включён	Step enabled
+Этап выключен	Step disabled
+Следом	Next
+Проверить форматы снова	Check formats again
+Скачать обложку	Download thumbnail
+Скачать субтитры	Download subtitles
+Убрать из списка	Remove from list
+. Скачивание 	. Download 
+Сначала OPvid пробует открытый доступ	OPvid tries public access first
+К списку материалов	Back to items
+Ещё	More
+Скачать, распознать и перевести	Download, transcribe and translate
+скачать	download
+скачать аудио	download audio
+скачать субтитры	download subtitles
+скачать обложку	download thumbnail
+распознать	transcribe
+перевести	translate
+Завершаю начатый шаг	Finishing current step
+Последний этап	Final step
+Следом: {}	Next: {}
+Не скачано	Download incomplete
+Исправьте доступ или повторите попытку	Check access or try again
+Причина указана выше	See details above
+В очереди	Queued
+Начнётся после внешней задачи	Starts after the external task
+Начнётся, когда закончится текущая задача	Starts after the current task
+Убрать из очереди	Remove from queue
+Перевод остановлен	Translation paused
+Готово {done} из {all} блоков	Completed {done} of {all} blocks
+Начать заново	Start over
+Продолжить перевод	Resume translation
+Встанет в очередь	Will be queued
+Сохранится в {place}	Will save to {place}
+Все этапы выключены	All steps are off
+Включите нужные на вкладках	Enable steps in their tabs
+Перевести	Translate
+Распознать речь	Transcribe speech
+Текст можно перевести	Ready to translate
+Можно распознать речь	Ready to transcribe
+Все этапы выполнены	All steps complete
+Проверяю ссылку…	Checking link…
+Читаю файл…	Reading file…
+Перевод остановлен, {}%	Translation paused, {}%
+Готово к запуску	Ready to start
+Этапы выключены	Steps off
+Сегодня	Today
+Вчера	Yesterday
+января	January
+февраля	February
+марта	March
+апреля	April
+мая	May
+июня	June
+июля	July
+августа	August
+сентября	September
+октября	October
+ноября	November
+декабря	December
+Раньше	Earlier
+Нужен вход в YouTube	YouTube sign-in required
+Загрузка не завершилась, её адрес не сохранился. Вставьте ссылку ещё раз.	Download interrupted. Paste the link again to retry.
+Задача не завершилась. Повторите запуск.	Task interrupted. Please retry.
+Прежняя загрузка	Previous download
+Файл с диска	Local file
+Файл результата сейчас недоступен.	Result file currently unavailable.
+Не удалось прочитать список материалов. Проверьте доступ к профилю.	Could not read items. Check profile access.
+Сайт	Website
+Список материалов не сохраняется. Проверьте свободное место на диске.	Cannot save items. Check free disk space.
+Не удалось сохранить материал. Проверьте доступ к профилю.	Could not save item. Check profile access.
+Эта ссылка уже в списке	This link is already in the list
+Новая ссылка	New link
+Не удалось определить путь к файлу.	Could not determine the file path.
+Формат не поддерживается. Выберите видео, аудио, текст или субтитры.	Unsupported format. Select video, audio, text or subtitles.
+Не удалось прочитать файл.	Could not read file.
+Материал уже удалён.	Item already removed.
+Браузер	Browser
+со входом из {}	signed in via {}
+со входом из файла cookies	signed in with a cookies file
+без входа в аккаунт	signed out
+Без названия	Untitled
+В буфере нет ссылки на видео	No video link on the clipboard
+Форматы обновлены	Formats updated
+Перевод скопирован	Translation copied
+Текст скопирован	Text copied
+Для этого видео такой вариант недоступен	This option is unavailable for this video
+Параметры распознавания запомнены	Transcription settings saved
+Инструкция может быть до {} знаков	Instructions can be up to {} characters
+Сначала остановите задачу	Stop the task first
+Ссылка не сохранилась. Вставьте её ещё раз	Paste the link again to restore it
+Текст тоже включён: перевод делается по нему	Text enabled because translation needs a transcript
+Остальные этапы тоже выключены: им нужен файл	Other steps disabled because they need a file
+Перевод тоже выключен: ему нужен текст	Translation disabled because it needs text
+У этого видео нет субтитров	This video has no subtitles
+У этого видео нет обложки	This video has no thumbnail
+Не удалось сохранить настройки. Проверьте доступ к профилю.	Could not save settings. Check profile access.
+Видео без звука	Video only
+Аудио	Audio
+Документ с диска	Local document
+Готовый {}	Existing {}
+Не нужен, есть субтитры	Skipped, subtitles available
+Не нужен	Skipped
+Перевести текст	Translate text
+Сохранено {done} из {all}	Saved {done} of {all}
+Путь результата недоступен. Проверьте файл в папке.	Cannot access the result. Check the file in its folder.
+Не удалось открыть файл. Проверьте приложение по умолчанию.	Could not open file. Check the default app.
+Операция доступна в Windows.	Available on Windows.
+Файл изменился или недоступен. Проверьте его или выберите «Только из списка».	File changed or unavailable. Check it or choose “Remove from list only”.
+Не все файлы удалены. Закройте программы, где они открыты, и повторите.	Some files could not be deleted. Close apps using them and try again.
+Файлы удалены. Не удалось обновить список.	Files deleted. Could not refresh list.
+Материал исчезнет из списка через 6 секунд	This item will be removed from the list in 6 seconds
+Состав файлов изменился. Проверьте список ещё раз.	Files have changed. Check the list again.
+Удалено с компьютера	Deleted from computer
+Файл не найден. Возможно, его переместили.	File missing. It may have moved.
+Файл найден и проверен	File located and verified
+Файл сохранён	File saved
+Сначала скачайте файл	Download the file first
+Выберите файл в том же формате	Select a file in the same format
+Содержимое файла другое. Откройте его отдельно.	The file contents differ. Open it separately.
+Введите имя файла.	Enter a file name.
+Папка для сохранения недоступна. Выберите её в настройках.	Destination folder unavailable. Choose one in settings.
+знаков	characters
+знак	character
+знака	characters
+Подключение	Connecting
+Сборка файла	Merging file
+Проверка и сохранение	Verifying and saving
+Распознаётся	Transcribing
+Переводится	Translating
+Выберите папку для результата в настройках.	Select an output folder in settings.
+Папка «{}» недоступна. Выберите другую папку.	Folder “{}” unavailable. Choose another folder.
+Русский	Russian
+Английский	English
+Добавлено в очередь	Added to queue
+Выберите качество и звуковую дорожку.	Choose a quality and audio track.
+Сначала скачайте видео или аудио.	Download video or audio first.
+В файле нет выбранной звуковой дорожки.	The selected audio track is missing.
+Сначала получите текст: распознайте речь или скачайте субтитры.	Transcribe speech or download subtitles first.
+Остановлено.	Stopped.
+Название не перевелось, файл получит исходное имя	Could not translate the title. Keeping the original file name.
+Обработка файла	Processing file
+Не удалось завершить этап. Повторите попытку.	Step failed. Try again.
+Готово: {}	Completed: {}
+Ссылка не сохранилась. Вставьте её ещё раз.	Paste the link again to restore it.
+Файл не найден или недоступен. Укажите новое место через «Найти исходный файл».	File missing or inaccessible. Choose “Locate source file” to update the path.
+Укажите, с какого языка переводить.	Select a source language.
+Выберите другой язык перевода.	Choose a different target language.
+{} не подключён. Откройте настройки переводчика.	{} is disconnected. Open translator settings.
+Напишите инструкцию переводчику или выберите другой стиль.	Enter translation instructions or choose another style.
+Лучшее качество	Best quality
+{}, без звука	{}, no audio
+Скачать	Download
+Распознать	Transcribe
+на диске {}	{} on disk
+Язык интерфейса	Interface language
+Как в Windows	Windows default
+Не удалось сохранить язык интерфейса. Проверьте доступ к профилю.	Could not save interface language. Check profile access.
+Скачать и установить	Download and install
+Выбрать компоненты	Choose components
+Подготовить модель	Set up model
+Пакеты перевода и движок устанавливаются отдельно. Перед скачиванием вы увидите размер и условия.	Translation packages and the engine are optional. Review the size and terms before downloading.
+Скачать {}, включая движок {}. Свободное место для установки — {}.	Download {} including {} for the engine. Installation requires {} of free space.
+Скачать {}. Свободное место для установки — {}.	Download {}. Installation requires {} of free space.
+Argos 1.9, русский ↔ английский. Пакеты Argos и движок CTranslate2 загружаются из внешних источников. В данных обучения есть QED с ограничениями на использование. Перед применением проверьте условия пакетов.	Argos 1.9, Russian ↔ English. Argos packages and CTranslate2 come from external sources. Training data includes QED with usage restrictions. Review the package terms before use.
+Gemma 4 и движок llama.cpp с CUDA загружаются отдельно. Нужна совместимая видеокарта NVIDIA.	Gemma 4 and llama.cpp with CUDA are separate downloads. A compatible NVIDIA GPU is required.
+Скачать из интернета?	Download from the internet?
+OPvid · Открыть файл	OPvid · Open file
+OPvid · Выберите папку	OPvid · Choose folder
+OPvid · Файл cookies YouTube	OPvid · YouTube cookies file
+OPvid · Рабочая папка MCP	OPvid · MCP workspace
+Все поддерживаемые форматы	All supported formats
+Сохранить отчёт OPvid	Save OPvid report
+OPvid, консоль	OPvid console
+{} знаков	{} characters
+{} знака	{} characters
+{} знак	{} character
+{} (основная)	{} (main)
+{}, не установлена	{}, not installed

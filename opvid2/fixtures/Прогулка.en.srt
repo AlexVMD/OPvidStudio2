@@ -1,0 +1,8 @@
+1
+00:00:00,914 --> 00:00:03,717
+This morning we opened the window and heard the birds singing.
+
+2
+00:00:04,719 --> 00:00:07,980
+After breakfast we took the camera and went for a walk in the park.
+
