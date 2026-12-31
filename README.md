@@ -12,11 +12,13 @@ Windows 10/11 x64 · English and Russian · Rust + Iced · MIT
 
 ## Start where you are
 
-| You have | Open | What to do |
+![The Windows app with Paste link, Open file, Text and Translation controls](docs/media/studio-en.png)
+
+| You have | Start with | What to do |
 | --- | --- | --- |
-| A video link | **Download** | Paste the link, choose a resolution and audio tracks. Switch on transcription and translation for a single queue. |
-| A local video or audio recording | **Transcription** | Select the spoken language and a model. Save plain text or subtitles with timestamps. |
-| TXT, SRT or VTT | **Translation** | Choose a target language and translator. Reuse your own saved instructions. |
+| A video link | **Paste link** · Ctrl+V | Choose a resolution and audio tracks. Switch on **Text** and **Translation** for a single queue. |
+| A local video or audio recording | **Open file** · Ctrl+O | Enable **Text**. Select the spoken language and a model. Save plain text or subtitles with timestamps. |
+| TXT, SRT or VTT | **Open file** · Ctrl+O | Choose a target language and translator. Reuse your own saved instructions. |
 
 ### A subtitle, before and after
 
@@ -28,7 +30,7 @@ Windows 10/11 x64 · English and Russian · Rust + Iced · MIT
 
 1. Get **OPvid-Studio-2.0.6-Setup.exe** from [Releases](https://github.com/AlexVMD/OPvidStudio2/releases/latest). The installer is **unsigned**. Windows may show an unknown publisher. [Check the download](SECURITY.md) before opening it.
 2. Choose a writable folder with room for models. Setup needs internet access to fetch tools. Large models download separately. You do not need to install Python.
-3. For a quick test, save the [sample SRT](https://github.com/AlexVMD/OPvidStudio2/raw/main/opvid2/fixtures/Прогулка.en.srt), open **Translation**, select English → Russian and try local Argos. Allow the first model download, then compare the result with the example above. Wording can vary.
+3. For a quick test, save the [sample SRT](https://github.com/AlexVMD/OPvidStudio2/raw/main/opvid2/fixtures/Прогулка.en.srt), click **Open file**, choose the saved file, select English → Russian and try local Argos. Allow the first model download, then compare the result with the example above. Wording can vary.
 
 ## Pick the engine for each step
 
