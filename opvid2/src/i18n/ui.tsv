@@ -316,8 +316,10 @@ ChatGPT через Codex	ChatGPT via Codex
 OPvid закроется для установки. Ваши настройки сохранятся.	OPvid will close to install the update. Your settings will be kept.
 OPvid дождётся завершения задач и закроется для установки.	OPvid will wait for all tasks to finish before closing to install the update.
 Для установки OPvid закроется.	OPvid will close to install the update.
-Проверять при запуске	Check on startup
-Только проверка, без установки	Check only, no automatic installation
+Проверять обновления автоматически	Check for updates automatically
+При запуске и каждый час. Установка только с вашего согласия.	On startup and every hour. Installation requires your approval.
+Не удалось связаться с GitHub. Показаны сохранённые сведения об обновлениях.	Could not reach GitHub. Showing saved update information.
+Сведения из сохранённого каталога. Для загрузки нужен интернет.	Showing saved release information. Downloading requires an internet connection.
 Скачивание с сайтов	Website downloads
 Помогает читать страницы YouTube	Helps read YouTube pages
 FFmpeg и ffprobe	FFmpeg and ffprobe

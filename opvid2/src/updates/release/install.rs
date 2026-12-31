@@ -57,7 +57,7 @@ fn pending(folder: &Path, dir: &Path) -> Result<Release> {
     if raw != last {
         return Err(CHANGED);
     }
-    let (data, _) = validate(&raw, None, KEY)?;
+    let data = validate(&raw, None, KEY)?.data;
     if !runtime::newer(&data.version, BASE[0]) {
         return Err(CHANGED);
     }
@@ -253,7 +253,7 @@ pub(in crate::updates) fn startup(arg: Option<&OsStr>) {
         for f in ["Setup.exe", PENDING] {
             let _ = fs::remove_file(folder.join(f));
         }
-        let _ = fs::remove_file(dir.join("updates.cache"));
+        let _ = fs::remove_file(dir.join(COMPONENT_CHECK));
     }
     let mut child = Command::new(base.join("opvid2.exe"));
     child.current_dir(base);

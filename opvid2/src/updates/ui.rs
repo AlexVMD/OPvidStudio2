@@ -35,6 +35,7 @@ pub enum Decision {
 #[derive(Default)]
 pub(crate) struct Application {
     offer: Option<release::Offer>,
+    pub(super) deferred: Option<String>,
     skipped: bool,
     prepared: bool,
     pub phase: Phase,
@@ -43,6 +44,7 @@ pub(crate) struct Application {
 }
 
 pub(crate) struct Details<'a> {
+    pub offline: bool,
     pub version: &'a str,
     pub bytes: u64,
     pub notes: &'a str,
@@ -54,15 +56,17 @@ impl Application {
         *self = Self {
             offer,
             skipped,
+            deferred: self.deferred.take(),
             ..Self::default()
         };
-        if self.advertise() {
+        if self.advertise() && self.offer.as_ref().map(|o| &o.id) != self.deferred.as_ref() {
             self.phase = Phase::Review;
         }
     }
     pub fn details(&self) -> Option<Details<'_>> {
         let offer = self.offer.as_ref()?;
         Some(Details {
+            offline: offer.offline,
             version: &offer.version,
             bytes: offer.bytes,
             notes: if crate::i18n::english() {
@@ -192,6 +196,7 @@ impl App {
                 app.phase = Phase::Review;
             }
             Decision::Later if matches!(app.phase, Phase::Review | Phase::Confirm) => {
+                app.deferred = Some(offer.id.clone());
                 app.phase = Phase::Hidden;
             }
             Decision::Skip if app.phase == Phase::Review => {
@@ -320,6 +325,7 @@ mod tests {
 
     fn offer(reset: bool) -> release::Offer {
         release::Offer {
+            offline: false,
             version: "20.4.8".into(),
             id: "stable-20.4.8".into(),
             bytes: 45_000_000,
@@ -331,6 +337,49 @@ mod tests {
     }
     fn choose(app: &mut App, decision: Decision) {
         send(app, Message::Updates(Event::Release(decision)));
+    }
+
+    #[test]
+    fn later_silences_only_the_same_release_for_this_session() {
+        let temp = tempfile::tempdir().unwrap();
+        let mut app = open(temp.path());
+        app.updates.app.replace(Some(offer(false)), false);
+        choose(&mut app, Decision::Later);
+        app.updates.app.replace(Some(offer(false)), false);
+        assert!(!app.release_dialog() && app.updates.app.advertise());
+        let mut newer = offer(false);
+        newer.id = "stable-20.4.9".into();
+        newer.version = "20.4.9".into();
+        app.updates.app.replace(Some(newer), false);
+        assert!(app.release_dialog());
+        assert!(!temp.path().join(SKIP).exists());
+    }
+
+    #[test]
+    fn manual_check_can_reopen_a_deferred_offer_with_auto_off() {
+        let temp = tempfile::tempdir().unwrap();
+        let mut app = open(temp.path());
+        let mut screen = Screen::default();
+        let mut saved = offer(false);
+        saved.offline = true;
+        app.updates.app.replace(Some(saved), false);
+        assert!(screen.shows(&app, "Для загрузки нужен интернет"));
+        Language::English.activate();
+        assert!(screen.shows(&app, "Downloading requires an internet connection"));
+        Language::Russian.activate();
+        choose(&mut app, Decision::Later);
+        app.session.page = Page::Updates;
+        assert!(!app.updates.auto);
+        // Drop the task before polling it and supply a successful reply.
+        let _ = app.update_event(Event::Check);
+        let token = app.updates.token.clone().unwrap();
+        let report = Report {
+            release: Some(offer(false)),
+            ..Report::default()
+        };
+        let _ = app.update_event(Event::Done(token, Ok(Arc::new(report))));
+        assert!(app.release_dialog());
+        assert!(!screen.shows(&app, "Для загрузки нужен интернет"));
     }
 
     #[test]

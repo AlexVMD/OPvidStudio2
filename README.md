@@ -1,6 +1,6 @@
 <p align="right"><b>English</b> · <a href="README.ru.md">Русский</a></p>
 
-[![OPvid Studio 2 • Video downloader, speech transcription and translation](docs/media/poster.png)](https://github.com/AlexVMD/OPvidStudio2/releases/download/v2.0.9/OPvid-Studio-2-preview.mp4)
+[![OPvid Studio 2 • Video downloader, speech transcription and translation](docs/media/poster.png)](https://github.com/AlexVMD/OPvidStudio2/releases/download/v2.0.10/OPvid-Studio-2-preview.mp4)
 
 # OPvid Studio 2
 
@@ -8,7 +8,7 @@
 
 Looking for one quote in an hour-long interview in another language? Search the translated text, find the line and use its timestamp to cut the original footage. OPvid works from the audio even when the video has no captions.
 
-[**Download for Windows x64**](https://github.com/AlexVMD/OPvidStudio2/releases/download/v2.0.9/OPvid-Studio-2.0.9-Setup.exe) · [18-second preview](https://github.com/AlexVMD/OPvidStudio2/releases/download/v2.0.9/OPvid-Studio-2-preview.mp4) · [Latest release](https://github.com/AlexVMD/OPvidStudio2/releases/latest) · [SHA-256](https://github.com/AlexVMD/OPvidStudio2/releases/download/v2.0.9/OPvid-Studio-2.0.9-Setup.exe.sha256)
+[**Download for Windows x64**](https://github.com/AlexVMD/OPvidStudio2/releases/download/v2.0.10/OPvid-Studio-2.0.10-Setup.exe) · [18-second preview](https://github.com/AlexVMD/OPvidStudio2/releases/download/v2.0.10/OPvid-Studio-2-preview.mp4) · [Latest release](https://github.com/AlexVMD/OPvidStudio2/releases/latest) · [SHA-256](https://github.com/AlexVMD/OPvidStudio2/releases/download/v2.0.10/OPvid-Studio-2.0.10-Setup.exe.sha256)
 
 Windows 10/11 x64 · English and Russian · Rust + Iced · MIT
 
@@ -45,7 +45,7 @@ Install the optional MCP component, open **Settings → MCP** and choose folders
 
 ## First run
 
-1. Get **OPvid-Studio-2.0.9-Setup.exe** from [Releases](https://github.com/AlexVMD/OPvidStudio2/releases/latest). The installer is **unsigned**. Windows may show an unknown publisher. [Check the download](SECURITY.md) before opening it.
+1. Get **OPvid-Studio-2.0.10-Setup.exe** from [Releases](https://github.com/AlexVMD/OPvidStudio2/releases/latest). The installer is **unsigned**. Windows may show an unknown publisher. [Check the download](SECURITY.md) before opening it.
 2. Choose a writable folder with room for models. Setup needs internet access to fetch tools. Large models download separately. You do not need to install Python.
 3. For a quick test, save the [sample SRT](https://github.com/AlexVMD/OPvidStudio2/raw/main/opvid2/fixtures/Прогулка.en.srt), click **Open file**, choose the saved file, select English → Russian and try local Argos. Allow the first model download, then compare the result with the translated sample. Wording can vary.
 

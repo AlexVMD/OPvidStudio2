@@ -173,6 +173,44 @@ fn unpublished_channel_never_claims_all_versions_are_current() {
 }
 #[cfg(feature = "desktop")]
 #[test]
+fn periodic_check_respects_preferences_and_never_competes_with_an_install() {
+    use iced::futures::{StreamExt, executor::block_on, pin_mut};
+    let events = update_ticks(&Duration::from_millis(1));
+    pin_mut!(events);
+    for _ in 0..2 {
+        assert!(matches!(
+            block_on(events.next()),
+            Some(Message::Updates(Event::Hourly))
+        ));
+    }
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = crate::desktop::tests::open(dir.path());
+    assert!(!app.can_poll_updates());
+    let _ = app.update_event(Event::Hourly);
+    assert!(!app.updates.busy);
+    app.updates.auto = true;
+    assert!(app.can_poll_updates());
+    for phase in [
+        Phase::Review,
+        Phase::Confirm,
+        Phase::Queued,
+        Phase::Preparing,
+        Phase::Ready,
+    ] {
+        app.updates.app.phase = phase;
+        let _ = app.update_event(Event::Hourly);
+        assert!(!app.updates.busy);
+    }
+    app.updates.app.phase = Phase::Hidden;
+    let _ = app.update_event(Event::Hourly);
+    assert!(app.updates.busy && !app.can_poll_updates());
+    let token = app.updates.token.clone().unwrap();
+    let _ = app.update_event(Event::Hourly);
+    assert!(Arc::ptr_eq(&token, app.updates.token.as_ref().unwrap()));
+    app.updates.stop();
+}
+#[cfg(feature = "desktop")]
+#[test]
 fn updates_wait_for_running_work_and_do_not_start_for_nothing() {
     let dir = tempfile::tempdir().unwrap();
     let mut app = App {

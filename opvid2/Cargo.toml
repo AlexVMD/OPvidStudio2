@@ -1,6 +1,6 @@
 [package]
 name = "opvid2"
-version = "2.0.9"
+version = "2.0.10"
 default-run = "opvid2"
 edition = "2024"
 publish = false

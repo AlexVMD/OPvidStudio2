@@ -322,6 +322,7 @@ impl App {
             files,
             shortcuts,
             self.catalog_events(),
+            self.update_events(),
             if self.work.active.as_ref().is_some_and(|a| a.moving()) {
                 Subscription::run_with(0u8, ticks)
             } else {

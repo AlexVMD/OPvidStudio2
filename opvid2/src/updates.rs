@@ -15,7 +15,7 @@ mod tests;
 #[cfg(feature = "desktop")]
 use crate::{App, Message, Page, io_job};
 #[cfg(feature = "desktop")]
-use iced::Task;
+use iced::{Subscription, Task};
 use opvid2::export::Control;
 #[cfg(feature = "desktop")]
 use package::{BASE, IDS, Item, KEY, NAMES, URL};
@@ -76,6 +76,7 @@ pub struct Report {
 pub enum Event {
     Release(Decision),
     Auto(bool),
+    Hourly,
     Check,
     Install(Option<usize>),
     Rollback,
@@ -168,7 +169,13 @@ fn offers(root: &Path, token: &Control) -> Result<Vec<Item>> {
     package::catalog(&bytes, KEY)
 }
 #[cfg(feature = "desktop")]
-fn inventory(base: &Path, i: usize, checked: bool, token: &Control) -> (String, Option<Item>) {
+fn inventory(
+    base: &Path,
+    i: usize,
+    online: bool,
+    verify: bool,
+    token: &Control,
+) -> (String, Option<Item>) {
     let id = IDS[i];
     if external(id) {
         return ("Внешняя папка".into(), None);
@@ -182,9 +189,9 @@ fn inventory(base: &Path, i: usize, checked: bool, token: &Control) -> (String, 
             let item = package::builtin(id).expect("embedded download component");
             let exe = base.join("download").join(&item.package.files[0].name);
             if !exe.is_file() {
-                return ("Отсутствует".into(), checked.then_some(item));
+                return ("Отсутствует".into(), online.then_some(item));
             }
-            if !checked {
+            if !verify {
                 return ("Установлен".into(), None);
             }
             if store::verified_base(&exe, &item, token) {
@@ -252,18 +259,31 @@ fn inspect(online: bool, manual: bool, profile: &Path, token: &Control) -> Resul
     let mut candidates = vec![];
     let mut release = None;
     let mut unpublished = false;
+    let mut full_scan = online;
+    let mut record_scan = false;
     if online && configured {
         let result = if release::enabled() {
             release::inspect(profile, manual, token)
         } else {
-            offers(&root, token).map(|items| (None, items))
+            offers(&root, token).map(|items| release::Catalog {
+                app: None,
+                items,
+                offline: false,
+                check_components: true,
+            })
         };
         match result {
-            Ok((app, list)) => {
+            Ok(catalog) => {
                 if !runtime::issue() {
-                    release = app;
+                    release = catalog.app;
                 }
-                candidates = list;
+                if catalog.offline {
+                    error = true;
+                    note = "Не удалось связаться с GitHub. Показаны сохранённые сведения об обновлениях.".into();
+                }
+                full_scan = catalog.check_components;
+                record_scan = release::enabled() && full_scan && !error;
+                candidates = catalog.items;
             }
             Err(e) => {
                 unpublished = e == network::NOT_PUBLISHED;
@@ -291,11 +311,12 @@ fn inspect(online: bool, manual: bool, profile: &Path, token: &Control) -> Resul
     let mut rows = vec![];
     for (i, &id) in IDS.iter().enumerate() {
         check(token)?;
-        let (installed, built) = inventory(&base, i, online, token);
         let current = runtime::version(id).unwrap_or_else(|| BASE[i].into());
         let offer = candidates
             .iter()
             .find(|p| p.package.id == id && runtime::newer(&p.package.version, &current));
+        // A cached timestamp never authorizes replacing an unrecognized executable.
+        let (installed, built) = inventory(&base, i, online, full_scan || offer.is_some(), token);
         // Never opt users into optional engines, replace unknown builds, or
         // include a full-installer release in a batch of component updates.
         let optional = matches!(id, "cuda" | "llama" | "ct2") && installed == "Отсутствует";
@@ -349,6 +370,10 @@ fn inspect(online: bool, manual: bool, profile: &Path, token: &Control) -> Resul
         item: None,
     });
     let previous_error = release::previous_error(profile);
+    check(token)?;
+    if record_scan {
+        release::components_checked(profile);
+    }
     if let Some(previous) = previous_error {
         error = true;
         note = previous.to_owned();
@@ -368,7 +393,32 @@ fn inspect(online: bool, manual: bool, profile: &Path, token: &Control) -> Resul
 }
 
 #[cfg(feature = "desktop")]
+fn update_ticks(period: &Duration) -> impl iced::futures::Stream<Item = Message> + use<> {
+    iced::futures::stream::unfold(*period, |period| async move {
+        futures_timer::Delay::new(period).await;
+        Some((Message::Updates(Event::Hourly), period))
+    })
+}
+
+#[cfg(feature = "desktop")]
 impl App {
+    fn can_poll_updates(&self) -> bool {
+        let s = &self.updates;
+        s.auto
+            && !s.busy
+            && s.app.phase == Phase::Hidden
+            && s.app.closing.is_none()
+            && !runtime::issue()
+            && self.session.engine.profile.is_some()
+            && self.close_after_write.is_none()
+    }
+    pub(crate) fn update_events(&self) -> Subscription<Message> {
+        if self.can_poll_updates() {
+            Subscription::run_with(Duration::from_secs(3600), update_ticks)
+        } else {
+            Subscription::none()
+        }
+    }
     pub(crate) fn init_updates(&mut self) -> Task<Message> {
         let Some(db) = &self.session.engine.profile else {
             return Task::none();
@@ -415,8 +465,14 @@ impl App {
         let (tx, rx) = iced::futures::channel::mpsc::unbounded();
         let task = Task::perform(
             io_job(move || {
-                if matches!(action, None | Some(Event::Check)) {
-                    return inspect(online, action.is_some(), &profile, &token).map(Arc::new);
+                if matches!(action, None | Some(Event::Check | Event::Hourly)) {
+                    return inspect(
+                        online,
+                        matches!(action, Some(Event::Check)),
+                        &profile,
+                        &token,
+                    )
+                    .map(Arc::new);
                 }
                 let mut last = None;
                 let next = store::commit(
@@ -517,6 +573,11 @@ impl App {
                 }
             }
             Cancel if s.busy => s.stop(),
+            Hourly => {
+                if self.can_poll_updates() {
+                    return self.start_updates(Some(Hourly));
+                }
+            }
             _ if !on_page || self.close_after_write.is_some() => {}
             Auto(value) => {
                 if let Some(db) = &self.session.engine.profile {
@@ -530,6 +591,7 @@ impl App {
             }
             _ if s.busy || s.app.pending() => {}
             Check if self.session.engine.profile.is_some() => {
+                s.app.deferred = None;
                 return self.start_updates(Some(Check));
             }
             Install(i) if s.restart || s.selected(i).is_empty() => {}

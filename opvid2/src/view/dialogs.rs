@@ -386,6 +386,11 @@ fn release(app: &App) -> Option<El<'_>> {
         }
         actions.push(press("Отменить", Message::Updates(Update::Cancel)).into());
     } else {
+        if details.offline {
+            content.push(
+                hint("Сведения из сохранённого каталога. Для загрузки нужен интернет.").into(),
+            );
+        }
         if !confirm {
             content.push(bold("Что нового").into());
             // Signed release notes are already localized. Render plain text only.

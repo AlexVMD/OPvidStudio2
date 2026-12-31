@@ -18,10 +18,12 @@ pub(super) use install::{launch, previous_error, probe, startup};
 const IO: &str = "Не удалось сохранить обновление. Проверьте место и доступ к папке OPvid.";
 const CHANGED: &str = "Набор версий изменился. Повторите проверку.";
 const LAST: &str = "updates.release";
-const TTL: u64 = 4 * 3600;
+const COMPONENT_INTERVAL: u64 = 4 * 3600;
+const COMPONENT_CHECK: &str = "updates.cache";
 
 #[derive(Clone, Debug)]
 pub(super) struct Offer {
+    pub offline: bool,
     pub version: String,
     pub notes: String,
     pub notes_en: String,
@@ -97,20 +99,26 @@ fn parse(bytes: &[u8], key: Option<&str>) -> Result<Release> {
     }
     Ok(release)
 }
-fn validate(raw: &[u8], prior: Option<&[u8]>, key: Option<&str>) -> Result<(Release, Vec<Item>)> {
+struct Verified {
+    data: Release,
+    items: Vec<Item>,
+    components_changed: bool,
+}
+
+fn validate(raw: &[u8], prior: Option<&[u8]>, key: Option<&str>) -> Result<Verified> {
     let data = parse(raw, key)?;
     if data.expires <= package::now() {
         return Err("Срок действия каталога истёк. Повторите проверку.");
     }
-    if let Some(before) = prior {
+    let components_changed = if let Some(before) = prior.filter(|&v| v != raw) {
         let last = parse(before, key)?;
-        if data.sequence < last.sequence
-            || (last.sequence == data.sequence && before != raw)
-            || runtime::newer(&last.version, &data.version)
-        {
+        if data.sequence <= last.sequence || runtime::newer(&last.version, &data.version) {
             return Err(CHANGED);
         }
-    }
+        last.components != data.components
+    } else {
+        prior.is_none()
+    };
     if runtime::newer(&data.minimum, BASE[0]) {
         return Err("Установите новую версию OPvid вручную.");
     }
@@ -125,7 +133,11 @@ fn validate(raw: &[u8], prior: Option<&[u8]>, key: Option<&str>) -> Result<(Rele
     {
         return Err(BAD);
     }
-    Ok((data, items))
+    Ok(Verified {
+        data,
+        items,
+        components_changed,
+    })
 }
 fn prior(dir: &Path) -> Result<Option<Vec<u8>>> {
     let f = dir.join(LAST);
@@ -135,8 +147,9 @@ fn prior(dir: &Path) -> Result<Option<Vec<u8>>> {
         Ok(None)
     }
 }
-fn offer(data: Release) -> Option<Offer> {
+fn offer(data: Release, offline: bool) -> Option<Offer> {
     runtime::newer(&data.version, BASE[0]).then(|| Offer {
+        offline,
         id: format!("stable-{}", data.version),
         version: data.version,
         bytes: data.setup.size,
@@ -146,36 +159,65 @@ fn offer(data: Release) -> Option<Offer> {
         reset: data.reset,
     })
 }
-pub(super) fn inspect(
-    dir: &Path,
-    manual: bool,
-    token: &Control,
-) -> Result<(Option<Offer>, Vec<Item>)> {
-    let old = prior(dir)?;
-    let now = package::now();
-    let recent = store::read(&dir.join("updates.cache"))
+pub(super) struct Catalog {
+    pub app: Option<Offer>,
+    pub items: Vec<Item>,
+    pub offline: bool,
+    pub check_components: bool,
+}
+
+fn recent_components(dir: &Path, now: u64) -> bool {
+    store::read(&dir.join(COMPONENT_CHECK))
         .ok()
         .and_then(|b| String::from_utf8(b).ok())
         .and_then(|s| s.parse::<u64>().ok())
         .and_then(|v| now.checked_sub(v))
-        .is_some_and(|n| n < TTL);
-    if !manual
-        && recent
-        && let Some(bytes) = &old
-        && let Ok((data, items)) = validate(bytes, None, KEY)
-    {
-        return Ok((offer(data), items));
-    }
-    let raw = match URL {
-        Some("local-test") => store::read(&root().join("feed/opvid-stable.json"))?,
-        Some(url) if github(url) => network::catalog(url, token)?,
-        _ => return Err(BAD),
-    };
+        .is_some_and(|n| n < COMPONENT_INTERVAL)
+}
+
+pub(super) fn components_checked(dir: &Path) {
+    // Losing this hint costs another scan, not the application update.
+    let _ = store::atomic(dir, COMPONENT_CHECK, package::now().to_string().as_bytes());
+}
+
+fn refresh(
+    dir: &Path,
+    manual: bool,
+    token: &Control,
+    key: Option<&str>,
+    fetch: impl FnOnce() -> Result<Vec<u8>>,
+) -> Result<Catalog> {
     check(token)?;
-    let (data, items) = validate(&raw, old.as_deref(), KEY)?;
-    store::atomic(dir, LAST, &raw)?;
-    store::atomic(dir, "updates.cache", now.to_string().as_bytes())?;
-    Ok((offer(data), items))
+    let old = prior(dir)?;
+    // Always ask for the signed release, even seconds after the last launch.
+    let result = fetch();
+    check(token)?;
+    let (raw, offline) = match result.as_deref() {
+        Ok(bytes) => (bytes, false),
+        Err(&network::NETWORK) => (old.as_deref().ok_or(network::NETWORK)?, true),
+        Err(e) => return Err(e),
+    };
+    let verified = validate(raw, old.as_deref(), key)?;
+    let check_components =
+        manual || verified.components_changed || !recent_components(dir, package::now());
+    check(token)?;
+    if old.as_deref() != Some(raw) {
+        store::atomic(dir, LAST, raw)?;
+    }
+    Ok(Catalog {
+        app: offer(verified.data, offline),
+        items: verified.items,
+        offline,
+        check_components,
+    })
+}
+
+pub(super) fn inspect(dir: &Path, manual: bool, token: &Control) -> Result<Catalog> {
+    refresh(dir, manual, token, KEY, || match URL {
+        Some("local-test") => store::read(&root().join("feed/opvid-stable.json")),
+        Some(url) if github(url) => network::catalog(url, token),
+        _ => Err(BAD),
+    })
 }
 fn locked(root: &Path) -> Result<File> {
     if !root.exists() {
@@ -204,7 +246,7 @@ pub(super) fn prepare(
     let root = root();
     let _lock = locked(&root)?;
     let raw = prior(dir)?.ok_or(CHANGED)?;
-    let (data, _) = validate(&raw, None, KEY)?;
+    let data = validate(&raw, None, KEY)?.data;
     let asset = &data.setup;
     if data.version != offer.version
         || data.reset != offer.reset

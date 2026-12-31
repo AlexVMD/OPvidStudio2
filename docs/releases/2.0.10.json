@@ -1,0 +1,8 @@
+{
+  "version": "2.0.10",
+  "minimum": "2.0.5",
+  "sequence": 5,
+  "ru": "При включённой автопроверке OPvid ищет новую версию при каждом запуске и раз в час. Недавняя проверка компонентов больше не задерживает уведомления. «Позже» скрывает предложение до перезапуска или ручной проверки. Ваш профиль сохранится. Перед обновлением с 2.0.7 и ниже завершите переводы. Установщик без подписи Windows.",
+  "en": "With automatic checks enabled, OPvid checks for a new version at every launch and once an hour. Recent component checks no longer delay notifications. Later dismisses the offer until restart or a manual check. Your profile is kept. Finish translations before upgrading from 2.0.7 or earlier. Windows installer is unsigned.",
+  "reset": false
+}

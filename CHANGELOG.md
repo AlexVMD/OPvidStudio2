@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.10](https://github.com/AlexVMD/OPvidStudio2/releases/tag/v2.0.10) · Timely update notifications
+
+- With automatic checks on, OPvid checks GitHub at every launch and hourly while open. A recent component check no longer hides new app releases for up to four hours.
+- Full component scans run every four hours, when the list changes, or on a manual check. Offline results are clearly marked and require a valid signed catalog.
+- Choose **Later** to dismiss the same version until you restart or check manually. **Skip this version** remembers your choice across restarts.
+- If you are upgrading from 2.0.9 or earlier, use **Settings → Updates → Check now** to bypass the old cache. The update keeps your profile.
+
 ## [2.0.9](https://github.com/AlexVMD/OPvidStudio2/releases/tag/v2.0.9) · Previews and faster access to results
 
 - Use the broom beside the project menu to return to the start screen. Files, history and queued work are preserved.

@@ -448,8 +448,8 @@ pub fn updates(app: &App) -> Vec<El<'_>> {
         vec![
             item(name(title), Some(below.into()), end, split(app)),
             item(
-                name("Проверять при запуске"),
-                Some(hint("Только проверка, без установки").into()),
+                name("Проверять обновления автоматически"),
+                Some(hint("При запуске и каждый час. Установка только с вашего согласия.").into()),
                 vec![switch(u.auto, "", event(New::Auto(!u.auto)))],
                 false,
             ),

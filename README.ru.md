@@ -1,6 +1,6 @@
 <p align="right"><a href="README.md">English</a> · <b>Русский</b></p>
 
-[![OPvid Studio 2 • Скачивание видео, транскрибация и перевод](docs/media/poster.png)](https://github.com/AlexVMD/OPvidStudio2/releases/download/v2.0.9/OPvid-Studio-2-preview.mp4)
+[![OPvid Studio 2 • Скачивание видео, транскрибация и перевод](docs/media/poster.png)](https://github.com/AlexVMD/OPvidStudio2/releases/download/v2.0.10/OPvid-Studio-2-preview.mp4)
 
 # OPvid Studio 2
 
@@ -8,7 +8,7 @@
 
 Представьте часовое интервью на английском. Вам нужна одна цитата для монтажа. Откройте русский перевод, найдите нужную фразу и по временной метке вернитесь к оригиналу. OPvid распознаёт речь по звуку, даже если автор не добавил субтитры.
 
-[**Скачать для Windows x64**](https://github.com/AlexVMD/OPvidStudio2/releases/download/v2.0.9/OPvid-Studio-2.0.9-Setup.exe) · [Ролик на 18 секунд](https://github.com/AlexVMD/OPvidStudio2/releases/download/v2.0.9/OPvid-Studio-2-preview.mp4) · [Последний выпуск](https://github.com/AlexVMD/OPvidStudio2/releases/latest) · [SHA-256](https://github.com/AlexVMD/OPvidStudio2/releases/download/v2.0.9/OPvid-Studio-2.0.9-Setup.exe.sha256)
+[**Скачать для Windows x64**](https://github.com/AlexVMD/OPvidStudio2/releases/download/v2.0.10/OPvid-Studio-2.0.10-Setup.exe) · [Ролик на 18 секунд](https://github.com/AlexVMD/OPvidStudio2/releases/download/v2.0.10/OPvid-Studio-2-preview.mp4) · [Последний выпуск](https://github.com/AlexVMD/OPvidStudio2/releases/latest) · [SHA-256](https://github.com/AlexVMD/OPvidStudio2/releases/download/v2.0.10/OPvid-Studio-2.0.10-Setup.exe.sha256)
 
 Windows 10/11 x64 · Русский и английский интерфейс · Rust + Iced · MIT
 
@@ -45,7 +45,7 @@ Windows 10/11 x64 · Русский и английский интерфейс �
 
 ## Первый запуск
 
-1. Скачайте **OPvid-Studio-2.0.9-Setup.exe** из [раздела выпусков](https://github.com/AlexVMD/OPvidStudio2/releases/latest). Установщик **без цифровой подписи Windows**. Система может показать неизвестного издателя. Перед запуском [сверьте контрольную сумму](SECURITY.md).
+1. Скачайте **OPvid-Studio-2.0.10-Setup.exe** из [раздела выпусков](https://github.com/AlexVMD/OPvidStudio2/releases/latest). Установщик **без цифровой подписи Windows**. Система может показать неизвестного издателя. Перед запуском [сверьте контрольную сумму](SECURITY.md).
 2. Выберите папку с правом записи и запасом места под модели. При установке нужен интернет для загрузки компонентов. Тяжёлые модели загружаются отдельно. Устанавливать Python не нужно.
 3. Для пробы сохраните [пример SRT](https://github.com/AlexVMD/OPvidStudio2/raw/main/opvid2/fixtures/Прогулка.en.srt). Нажмите «Открыть файл», укажите сохранённый SRT и выберите английский → русский и локальный Argos. Дождитесь загрузки модели и сравните результат с примером перевода. Формулировки могут отличаться.
 

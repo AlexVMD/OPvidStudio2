@@ -30,21 +30,99 @@ fn raw(pair: &Ed25519KeyPair, r: &Value) -> Vec<u8> {
     .unwrap()
 }
 #[test]
+fn recent_component_scan_never_hides_a_new_app_release() {
+    let dir = tempfile::tempdir().unwrap();
+    let dir = dir.path();
+    let token = Control::default();
+    let (pair, key, mut r) = setup();
+    let key = Some(key.as_str());
+    r["version"] = json!(BASE[0]);
+    r["setup"]["name"] = json!(format!("OPvid-Studio-{}-Setup.exe", BASE[0]));
+    let first = refresh(dir, false, &token, key, || Ok(raw(&pair, &r))).unwrap();
+    assert!(first.app.is_none() && first.check_components);
+    let now = package::now();
+    let stamp = (now - 60).to_string();
+    store::atomic(dir, COMPONENT_CHECK, stamp.as_bytes()).unwrap();
+    r["version"] = json!("3.0.0");
+    r["setup"]["name"] = json!("OPvid-Studio-3.0.0-Setup.exe");
+    r["sequence"] = json!(21);
+    let next = refresh(dir, false, &token, key, || Ok(raw(&pair, &r))).unwrap();
+    assert_eq!(next.app.unwrap().version, "3.0.0");
+    assert!(!next.offline && !next.check_components);
+    assert_eq!(prior(dir).unwrap().unwrap(), raw(&pair, &r));
+    assert_eq!(
+        store::read(&dir.join(COMPONENT_CHECK)).unwrap(),
+        stamp.as_bytes()
+    );
+    let forced = refresh(dir, true, &token, key, || Ok(raw(&pair, &r))).unwrap();
+    assert!(forced.check_components);
+    assert!(recent_components(dir, now - 61 + COMPONENT_INTERVAL));
+    assert!(!recent_components(dir, now - 60 + COMPONENT_INTERVAL));
+    assert!(!recent_components(dir, now - 61));
+    r["sequence"] = json!(22);
+    let component = json!({"product":"opvid2-windows-x64","compat":1,"id":"yt",
+        "version":"9999.0.0","expires":now+1000,
+        "files":[{"name":package::required("yt")[0],"size":123,"sha256":"b".repeat(64)}]});
+    r["components"] = json!([serde_json::from_slice::<Signed>(&raw(&pair, &component)).unwrap()]);
+    let changed = refresh(dir, false, &token, key, || Ok(raw(&pair, &r))).unwrap();
+    assert!(changed.check_components);
+    assert_eq!(changed.items.len(), 1);
+}
+
+#[test]
+fn offline_fallback_requires_valid_unexpired_data_and_never_masks_bad_feeds() {
+    let dir = tempfile::tempdir().unwrap();
+    let dir = dir.path();
+    let token = Control::default();
+    let (pair, key, mut r) = setup();
+    let key = Some(key.as_str());
+    let offline = || refresh(dir, false, &token, key, || Err(network::NETWORK));
+    assert!(offline().is_err());
+    let good = raw(&pair, &r);
+    store::atomic(dir, LAST, &good).unwrap();
+    let cached = offline().unwrap();
+    assert!(cached.offline && cached.check_components);
+    assert_eq!(cached.app.unwrap().version, "3.0.0");
+    assert!(!dir.join(COMPONENT_CHECK).exists());
+    assert!(refresh(dir, false, &token, key, || Ok(vec![1])).is_err());
+    assert!(refresh(dir, false, &token, key, || Err(network::NOT_PUBLISHED)).is_err());
+    r["sequence"] = json!(19);
+    assert!(refresh(dir, false, &token, key, || Ok(raw(&pair, &r))).is_err());
+    assert_eq!(prior(dir).unwrap().unwrap(), good);
+    r["expires"] = json!(1);
+    store::atomic(dir, LAST, &raw(&pair, &r)).unwrap();
+    assert!(offline().is_err());
+    store::atomic(dir, LAST, b"invalid").unwrap();
+    assert!(offline().is_err());
+    store::atomic(dir, LAST, &good).unwrap();
+    assert!(
+        refresh(dir, false, &token, key, || {
+            token.cancel();
+            Err(network::NETWORK)
+        })
+        .is_err()
+    );
+}
+
+#[test]
 fn stable_channel_checks_publisher_and_consent() {
     let (pair, key, mut r) = setup();
     let before = raw(&pair, &r);
-    let (release, items) = validate(&before, None, Some(&key)).unwrap();
-    assert!(items.is_empty());
-    assert!(!offer(release).unwrap().reset);
+    let verified = validate(&before, None, Some(&key)).unwrap();
+    assert!(verified.items.is_empty());
+    assert!(!offer(verified.data, false).unwrap().reset);
     r["reset"] = json!(true);
     let same = raw(&pair, &r);
     assert!(validate(&same, Some(&before), Some(&key)).is_err());
     r["sequence"] = json!(21);
     let after = raw(&pair, &r);
     assert!(
-        offer(validate(&after, Some(&before), Some(&key)).unwrap().0)
-            .unwrap()
-            .reset
+        offer(
+            validate(&after, Some(&before), Some(&key)).unwrap().data,
+            false
+        )
+        .unwrap()
+        .reset
     );
     assert!(validate(&before, Some(&after), Some(&key)).is_err());
     assert!(validate(&after, None, Some(&setup().1)).is_err());

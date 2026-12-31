@@ -9,7 +9,7 @@ const MAX: usize = 2 * 1024 * 1024;
 const STOP: &str = "Проверка обновлений отменена.";
 const ADDRESS: &str = "Недопустимый адрес каталога обновлений.";
 pub(super) const NOT_PUBLISHED: &str = "Канал OPvid ещё не опубликован или временно недоступен.";
-const NETWORK: &str = "Не удалось получить сведения об обновлениях.";
+pub(super) const NETWORK: &str = "Не удалось получить сведения об обновлениях.";
 const SIZE: &str = "Размер ответа превышает 2 МиБ.";
 
 fn run<T>(
