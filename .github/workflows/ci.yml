@@ -1,0 +1,38 @@
+name: Windows checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: opvid2
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check source and component pins
+        run: |
+          cargo fmt --check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./scripts/check-components.ps1
+      - name: Test and lint desktop and headless configurations
+        run: |
+          $env:OPVID2_PROFILE_DIR = Join-Path $env:RUNNER_TEMP 'opvid-profile'
+          foreach ($mode in 'desktop','headless') {
+            $features = @()
+            if ($mode -eq 'headless') { $features += '--no-default-features' }
+            cargo test --locked @features
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            cargo clippy --locked --all-targets @features -- -D warnings
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }

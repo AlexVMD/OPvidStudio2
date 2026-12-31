@@ -1,0 +1,21 @@
+name: OPvid component audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check OPvid pins and upstream releases
+        shell: pwsh
+        run: ./opvid2/scripts/check-components.ps1 -Online

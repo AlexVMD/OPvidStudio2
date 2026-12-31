@@ -1,0 +1,8 @@
+{
+  "version": "2.0.6",
+  "minimum": "2.0.5",
+  "sequence": 1,
+  "ru": "Первый открытый выпуск OPvid Studio 2 для Windows. Обновление сохраняет профиль, настройки и установленные модели. Установщик без подписи Windows.",
+  "en": "First public release of OPvid Studio 2 for Windows. This update keeps your profile, settings and installed models. The Windows installer is unsigned.",
+  "reset": false
+}
