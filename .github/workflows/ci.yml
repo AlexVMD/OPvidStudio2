@@ -10,7 +10,17 @@ permissions:
 
 jobs:
   windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [desktop, headless]
+        task: [test, clippy]
+    name: Windows / ${{ matrix.mode }} / ${{ matrix.task }}
     runs-on: windows-2025
+    env:
+      RUSTUP_TOOLCHAIN: 1.94.0-x86_64-pc-windows-msvc
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
     timeout-minutes: 45
     defaults:
       run:
@@ -20,19 +30,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Install the release toolchain
+        run: rustup toolchain install $env:RUSTUP_TOOLCHAIN --profile minimal --component rustfmt,clippy
       - name: Check source and component pins
+        if: matrix.mode == 'desktop' && matrix.task == 'test'
         run: |
           cargo fmt --check
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./scripts/check-components.ps1
-      - name: Test and lint desktop and headless configurations
+      - name: Run Windows checks
+        env:
+          MODE: ${{ matrix.mode }}
+          TASK: ${{ matrix.task }}
         run: |
           $env:OPVID2_PROFILE_DIR = Join-Path $env:RUNNER_TEMP 'opvid-profile'
-          foreach ($mode in 'desktop','headless') {
-            $features = @()
-            if ($mode -eq 'headless') { $features += '--no-default-features' }
+          $features = @()
+          if ($env:MODE -eq 'headless') { $features += '--no-default-features' }
+          if ($env:TASK -eq 'test') {
             cargo test --locked @features
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          } else {
             cargo clippy --locked --all-targets @features -- -D warnings
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }

@@ -1,6 +1,6 @@
 # Building OPvid Studio 2
 
-Use 64-bit Windows 10 or 11, stable Rust with the `x86_64-pc-windows-msvc` toolchain, Visual Studio C++ build tools with a Windows SDK, and PowerShell 7.2 or later. The build compiles SQLite and embeds Windows resources. Keep `Cargo.lock` and the local crates in `vendor/`.
+Use 64-bit Windows 10 or 11, Rust 1.94.0 (the compiler and Clippy version used for release 2.0.6) with the `x86_64-pc-windows-msvc` toolchain, Visual Studio C++ build tools with a Windows SDK, and PowerShell 7.2 or later. The build compiles SQLite and embeds Windows resources. Keep `Cargo.lock` and the local crates in `vendor/`.
 
 ## Build and test
 
@@ -8,6 +8,8 @@ Start in the repository root. Close any programs running from the target directo
 
 ```powershell
 Set-Location opvid2
+rustup toolchain install 1.94.0-x86_64-pc-windows-msvc --profile minimal --component rustfmt,clippy
+$env:RUSTUP_TOOLCHAIN = '1.94.0-x86_64-pc-windows-msvc'
 cargo test --locked
 cargo build --locked --release --bin opvid2
 cargo build --locked --release --no-default-features --bin opvid2-mcp
