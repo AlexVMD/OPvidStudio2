@@ -315,18 +315,21 @@ fn a_failed_or_stopped_translation_continues_from_the_ready_blocks() {
     page(&mut app, Page::Task);
     let source = root.join("long.en.srt");
     let cue = |i: usize, text: &str| {
-        format!("{i}\r\n00:00:{i:02},000 --> 00:00:{i:02},900\r\n{text}\r\n\r\n")
+        let (minute, sec) = (i / 60, i % 60);
+        format!(
+            "{i}\r\n00:{minute:02}:{sec:02},000 --> 00:{minute:02}:{sec:02},900\r\n{text}\r\n\r\n"
+        )
     };
     fs::write(
         &source,
-        (1..42).map(|i| cue(i, "Good morning")).collect::<String>(),
+        (1..102).map(|i| cue(i, "Good morning")).collect::<String>(),
     )
     .unwrap();
     work(&mut app, Work::Dropped(source));
     work(&mut app, Work::TranslateTitle(true));
     let id = app.work.selected.unwrap();
-    // The first block of forty phrases is answered, then the server disappears.
-    let items: Vec<_> = (1..41)
+    // The first block of one hundred phrases is answered, then the server disappears.
+    let items: Vec<_> = (1..101)
         .map(|i| json!({"id":i,"text":"Доброе утро"}))
         .collect();
     let content = json!({ "items": items }).to_string();
@@ -345,7 +348,7 @@ fn a_failed_or_stopped_translation_continues_from_the_ready_blocks() {
             rows.iter().filter(|r| r.translated.is_some()).count(),
         )
     };
-    assert_eq!(ready(&app), (41, 40));
+    assert_eq!(ready(&app), (101, 100));
     // A stop leaves the material ready to continue, also after a restart.
     let _plan = app.update(Message::Work(Work::Launch));
     let token = app.work.active.as_ref().unwrap().token.clone();
@@ -358,7 +361,7 @@ fn a_failed_or_stopped_translation_continues_from_the_ready_blocks() {
     work(&mut app, Work::Select(id));
     let m = app.work.current().unwrap();
     assert_eq!(m.state(Stage::Translation, None), State::Pause);
-    assert_eq!(ready(&app), (41, 40));
+    assert_eq!(ready(&app), (101, 100));
     let mut screen = Screen::default();
     assert!(matches!(
         screen.press(&app, "Начать заново").as_slice(),
@@ -371,7 +374,7 @@ fn a_failed_or_stopped_translation_continues_from_the_ready_blocks() {
     let (_, body) = w.join().unwrap();
     assert!(!body.to_string().contains("\\\"id\\\":2"));
     let text = fs::read_to_string(translated(&app)).unwrap();
-    assert_eq!(text.matches("Доброе утро").count(), 40);
+    assert_eq!(text.matches("Доброе утро").count(), 100);
     assert_eq!(text.matches("Последняя фраза").count(), 1);
     assert_eq!(app.work.current().unwrap().saved, None);
 }

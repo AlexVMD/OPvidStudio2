@@ -1,6 +1,6 @@
 # Building OPvid Studio 2
 
-Use 64-bit Windows 10 or 11, Rust 1.94.0 (the compiler and Clippy version used for releases 2.0.6 and 2.0.7) with the `x86_64-pc-windows-msvc` toolchain, Visual Studio C++ build tools with a Windows SDK, and PowerShell 7.2 or later. The build compiles SQLite and embeds Windows resources. Keep `Cargo.lock` and the local crates in `vendor/`.
+Use 64-bit Windows 10 or 11, Rust 1.94.0 (the compiler and Clippy version used for releases 2.0.6 through 2.0.8) with the `x86_64-pc-windows-msvc` toolchain, Visual Studio C++ build tools with a Windows SDK, and PowerShell 7.2 or later. The build compiles SQLite and embeds Windows resources. Keep `Cargo.lock` and the local crates in `vendor/`.
 
 ## Build and test
 
@@ -23,6 +23,19 @@ $env:OPVID2_PROFILE_DIR = Join-Path $PWD 'target\test-profile'
 ```
 
 Use the same absolute directory for an [MCP client](MCP.md) that should share this profile. The override changes the profile location only. Models and runtime tools normally live beside the executable.
+
+## Optional live translation benchmark
+
+This uses the signed-in ChatGPT account and consumes its allowance. Use only public English test data you intend to send to Codex. Choose an available model that supports low effort. Run from `opvid2` with the same model and files in both checkouts, giving each run a fresh output path.
+
+```powershell
+cargo run --locked --no-default-features --example translation_bench -- --send-public-text MODEL sample.txt result.txt
+cargo run --locked --no-default-features --example translation_bench -- --send-public-text MODEL sample.srt result.srt
+```
+
+The example translates into Russian in accurate mode, with no custom prompt or title request. Timing covers the translation engine including CLI calls, checkpoint writes and document assembly. It excludes compilation, input loading and output export. Use matching references and inspect subtitle meaning and timing at block boundaries. Report run-to-run variation when comparing speed.
+
+The desktop and MCP worker use the same planner. The maximum is 12,000 Unicode characters and 150 parts for recent full-size GPT models, 8,000 and 100 for the intermediate tier, and 3,000 and 40 for local or unrecognized models. These counts cover translatable text. Context, instructions and JSON are extra. Checkpoints from the old two-fragment context format are kept separate. Finish pending translations in the prior build before switching if you want to reuse that work.
 
 ## Media tools for development
 

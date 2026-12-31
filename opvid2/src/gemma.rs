@@ -343,7 +343,7 @@ impl Server {
         let body = json!({
             "model": self.alias, "temperature":0, "max_tokens":4096,
             "messages":[{"role":"user","content":prompt}],
-            "response_format":{"type":"json_schema","json_schema":{"name":"translation","strict":true,"schema":crate::translate::schema()}}
+            "response_format":{"type":"json_schema","json_schema":{"name":"translation","strict":true,"schema":crate::translate::schema_for(prompt)}}
         });
         let req = self
             .client

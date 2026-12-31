@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.8](https://github.com/AlexVMD/OPvidStudio2/releases/tag/v2.0.8) · Translation in context
+
+- Desktop and MCP now use the same model-aware planner. It prefers paragraphs, pauses and complete sentences, with up to 12,000 characters and 150 fragments per request on supported models.
+- Generative translators receive the preceding translation, upcoming source text and relevant terms from the same document. Subtitle instructions keep meaning aligned with each cue.
+- Resuming a new translation restores its glossary. **Finish translations started in earlier versions before updating.** Older checkpoints cannot be resumed in 2.0.8. Completed files and profile settings are preserved.
+- Added an opt-in benchmark for public English texts through Codex.
+
 ## [2.0.7](https://github.com/AlexVMD/OPvidStudio2/releases/tag/v2.0.7) · Video sources and MCP
 
 - Added VK Video and Rutube to the start screen. [Ten sources](docs/SOURCES.md) were tested with the standalone MCP server.

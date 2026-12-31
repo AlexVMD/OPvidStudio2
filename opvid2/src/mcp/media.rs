@@ -175,7 +175,7 @@ fn local_translator(args: &Value, from: &str, to: &str) -> Result<Config> {
 
 // Count the complete decoded snapshot used by the worker, including markup,
 // instead of a preview, a file size, or a second read of a mutable pathname.
-fn cloud_budget(doc: &Document, limit: u32) -> Result<()> {
+fn cloud_budget(doc: &Document, limit: u32, config: &Config) -> Result<()> {
     const OVER: &str = "Превышен лимит символов или запросов облачного перевода.";
     if !(1..=50000).contains(&limit) {
         return Err(DENIED);
@@ -191,7 +191,12 @@ fn cloud_budget(doc: &Document, limit: u32) -> Result<()> {
     {
         return Err(OVER);
     }
-    if Plan::new(doc).map_err(|_| DOCUMENT)?.blocks.len() > 64 {
+    if Plan::with_limits(doc, crate::translate::limits(config))
+        .map_err(|_| DOCUMENT)?
+        .blocks
+        .len()
+        > 64
+    {
         return Err(OVER);
     }
     Ok(())
@@ -324,10 +329,11 @@ fn document(
         if job.language == job.target {
             return Err("Выберите разные языки.");
         }
+        let translator = auth.translator(args, job.language, job.target)?;
         if cloud {
-            cloud_budget(doc, g.max_chars)?;
+            cloud_budget(doc, g.max_chars, &translator)?;
         }
-        job.translation = Some(auth.translator(args, job.language, job.target)?);
+        job.translation = Some(translator);
     }
     Ok(job)
 }
@@ -679,17 +685,24 @@ mod tests {
     #[test]
     fn cloud_limits_apply_to_full_unicode_source_including_metadata() {
         let doc = Document::parse("Я🌍".into(), Format::Text).unwrap();
-        assert!(cloud_budget(&doc, 2).is_ok());
-        assert!(cloud_budget(&doc, 1).is_err());
-        assert!(cloud_budget(&doc, 50001).is_err());
+        assert!(cloud_budget(&doc, 2, &Config::default()).is_ok());
+        assert!(cloud_budget(&doc, 1, &Config::default()).is_err());
+        assert!(cloud_budget(&doc, 50001, &Config::default()).is_err());
         let srt = Document::parse(
             "1\n00:00:00,000 --> 00:00:01,000\nHello\n".into(),
             Format::Srt,
         )
         .unwrap();
-        assert!(cloud_budget(&srt, 5).is_err());
+        assert!(cloud_budget(&srt, 5, &Config::default()).is_err());
         let fragmented = Document::parse("a\n".repeat(2561), Format::Text).unwrap();
-        assert!(cloud_budget(&fragmented, 50000).is_err());
+        assert!(cloud_budget(&fragmented, 50000, &Config::default()).is_err());
+        let large = Config {
+            model: "gpt-6.2-sol".into(),
+            ..Config::default()
+        };
+        assert!(cloud_budget(&fragmented, 50000, &large).is_ok());
+        let excessive = Document::parse("a\n".repeat(64 * 150 + 1), Format::Text).unwrap();
+        assert!(cloud_budget(&excessive, 50000, &large).is_err());
     }
 
     #[test]

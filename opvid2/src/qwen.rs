@@ -393,7 +393,7 @@ fn invoke(work: &Path, op: Operation<'_>, token: &Control, seconds: u64) -> Resu
                     "json",
                     "--json-schema",
                 ])
-                .arg(crate::translate::schema().to_string())
+                .arg(crate::translate::schema_for(prompt).to_string())
                 .arg("--system-prompt")
                 .arg(SYSTEM)
                 .stdin(Stdio::piped());

@@ -119,7 +119,7 @@ fn next(
                 let crate::engine::Input::Document(doc) = &child.input else {
                     return Err(DENIED);
                 };
-                cloud_budget(doc, auth.limit)?;
+                cloud_budget(doc, auth.limit, cfg)?;
             }
             if ws.folder_for(dest)?.output(basename(dest)?)? != *dest {
                 return Err(INVALID);

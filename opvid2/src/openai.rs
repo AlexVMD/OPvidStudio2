@@ -426,7 +426,7 @@ impl Client {
             .unwrap_or_else(|| default_schema(self.service, model));
         body["response_format"] = if strict {
             json!({"type":"json_schema","json_schema":{
-                "name":"translation","strict":true,"schema":crate::translate::schema()
+                "name":"translation","strict":true,"schema":crate::translate::schema_for(prompt)
             }})
         } else {
             json!({"type":"json_object"})

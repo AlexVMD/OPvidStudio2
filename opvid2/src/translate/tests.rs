@@ -1,5 +1,6 @@
 //! Synthetic translation tests plus explicit offline model checks.
 use super::*;
+mod packets;
 use opvid2::document::Format;
 use std::cell::RefCell;
 use tempfile::tempdir;
@@ -51,7 +52,7 @@ fn instruction_only_reaches_the_selected_style_across_supported_providers() {
             let request = Request::new(&snapshot, text).unwrap();
             assert_eq!(request.custom.is_empty(), style != STYLES[3]);
             for fragment in ["One", "Two"] {
-                let prompt = request.prompt(&[fragment.to_owned()], &[]);
+                let prompt = request.prompt(&[fragment.to_owned()], &Context::default());
                 assert_eq!(prompt.contains(text), style == STYLES[3]);
             }
         }
@@ -154,8 +155,20 @@ fn reconnect_resumes_at_missing_block_with_cached_context_and_original_vtt_layou
             let first = &input["items"][0]["text"];
             let context = &input["previous_translation_for_context_only"];
             match first.as_str().unwrap() {
-                "Line 41" => assert_eq!(context, &json!(["А Line 39", "А Line 40"])),
-                "Line 81" => assert_eq!(context, &json!(["Б Line 79", "Б Line 80"])),
+                "Line 41" => {
+                    assert_eq!(context.as_array().unwrap().len(), 40);
+                    assert_eq!(context[0], "А Line 1");
+                    assert_eq!(context[39], "А Line 40");
+                    assert_eq!(input["next_source_for_context_only"], json!(["Line 81"]));
+                }
+                "Line 81" => {
+                    let tail = context.as_array().unwrap();
+                    assert_eq!(
+                        &tail[tail.len() - 2..],
+                        &[json!("Б Line 79"), json!("Б Line 80")]
+                    );
+                    assert_eq!(input["next_source_for_context_only"], json!([]));
+                }
                 _ => panic!("repeated or out of order block: {first}"),
             }
             attempts.push(first.clone());
@@ -419,8 +432,14 @@ fn broken_middle_checkpoint_invalidates_later_context() {
             sent.push(input["items"][0]["text"].clone());
             if sent.len() == 2 {
                 assert_eq!(
-                    input["previous_translation_for_context_only"],
-                    json!(["Новый Line 79", "Новый Line 80"])
+                    input["previous_translation_for_context_only"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .rev()
+                        .take(2)
+                        .collect::<Vec<_>>(),
+                    vec![&json!("Новый Line 80"), &json!("Новый Line 79")]
                 );
                 return Err("Обрыв после повторной записи среднего блока");
             }
@@ -441,8 +460,14 @@ fn broken_middle_checkpoint_invalidates_later_context() {
             let input = data(prompt);
             sent.push(input["items"][0]["text"].clone());
             assert_eq!(
-                input["previous_translation_for_context_only"],
-                json!(["Новый Line 79", "Новый Line 80"])
+                input["previous_translation_for_context_only"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .rev()
+                    .take(2)
+                    .collect::<Vec<_>>(),
+                vec![&json!("Новый Line 80"), &json!("Новый Line 79")]
             );
             Ok(reply(&input, "Финал"))
         },
@@ -548,7 +573,7 @@ fn codex_effort_change_isolates_resume_while_auto_keeps_its_cache() {
 fn gateway_and_key_revision_isolate_even_identical_models_and_inputs() {
     use crate::provider::{Provider, Service};
     let root = tempdir().unwrap();
-    let doc = lines(41);
+    let doc = lines(101);
     let mut req = request();
     req.config.model = "openai/gpt-4.1".into();
     for (service, id) in [
@@ -627,7 +652,7 @@ fn measure_gemma(kind: crate::Local) {
             ..request()
         };
         let block = source.map(str::to_owned);
-        let prompt = req.prompt(&block, &[]);
+        let prompt = req.prompt(&block, &Context::default());
         let token = Control::default();
         let start = Instant::now();
         let mut server = crate::gemma::Server::start(kind, &token).unwrap();

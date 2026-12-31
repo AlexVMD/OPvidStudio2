@@ -6,6 +6,27 @@ use std::ops::Range;
 const MAX_CHARS: usize = 3_000;
 const MAX_PARTS: usize = 40;
 
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) struct Limits {
+    pub chars: usize,
+    pub parts: usize,
+}
+
+impl Limits {
+    pub const COMPACT: Self = Self {
+        chars: MAX_CHARS,
+        parts: MAX_PARTS,
+    };
+    pub const STANDARD: Self = Self {
+        chars: 8_000,
+        parts: 100,
+    };
+    pub const LARGE: Self = Self {
+        chars: 12_000,
+        parts: 150,
+    };
+}
+
 #[derive(Debug)]
 pub struct Plan {
     pub blocks: Vec<Vec<String>>,
@@ -16,27 +37,37 @@ pub struct Plan {
 
 impl Plan {
     pub fn new(doc: &Document) -> Result<Self, String> {
+        Self::with_limits(doc, Limits::COMPACT)
+    }
+
+    pub(crate) fn with_limits(doc: &Document, limits: Limits) -> Result<Self, String> {
         let mut plan = Self {
             blocks: Vec::new(),
             ranges: Vec::new(),
             source: doc.format(),
             fingerprint: doc.fingerprint(),
         };
-        let mut used = 0;
+        let mut parts = Vec::new();
         if doc.source == Format::Text {
-            plan.collect(&doc.original, 0, &mut used);
+            plan.collect(&doc.original, 0, limits, &mut parts);
         } else {
             for cue in &doc.cues {
-                plan.collect(&doc.original[cue.body.clone()], cue.body.start, &mut used);
+                plan.collect(
+                    &doc.original[cue.body.clone()],
+                    cue.body.start,
+                    limits,
+                    &mut parts,
+                );
             }
         }
-        if plan.blocks.is_empty() {
+        if parts.is_empty() {
             return Err("В документе нет текста для перевода.".into());
         }
+        plan.blocks = group(doc, &plan.ranges, parts, limits);
         Ok(plan)
     }
 
-    fn collect(&mut self, text: &str, offset: usize, used: &mut usize) {
+    fn collect(&mut self, text: &str, offset: usize, limits: Limits, parts: &mut Vec<String>) {
         let mut begin = 0;
         let mut at = 0;
         while at < text.len() {
@@ -46,33 +77,23 @@ impl Plan {
                 at += tail.chars().next().unwrap().len_utf8();
                 continue;
             }
-            self.add(&text[begin..at], offset + begin, used);
+            self.add(&text[begin..at], offset + begin, limits, parts);
             at += skip;
             begin = at;
         }
-        self.add(&text[begin..], offset + begin, used);
+        self.add(&text[begin..], offset + begin, limits, parts);
     }
 
-    fn add(&mut self, mut text: &str, mut offset: usize, used: &mut usize) {
+    fn add(&mut self, mut text: &str, mut offset: usize, limits: Limits, parts: &mut Vec<String>) {
         while !text.is_empty() {
-            let end = split_at(text);
+            let end = split_at(text, limits.chars);
             let chunk = &text[..end];
             let trimmed = chunk.trim_start();
             let part = trimmed.trim_end();
             if part.chars().any(char::is_alphanumeric) {
-                let size = part.chars().count();
-                if self
-                    .blocks
-                    .last()
-                    .is_none_or(|block| block.len() == MAX_PARTS || *used + size > MAX_CHARS)
-                {
-                    self.blocks.push(Vec::new());
-                    *used = 0;
-                }
                 let start = offset + (chunk.len() - trimmed.len());
                 self.ranges.push(start..start + part.len());
-                self.blocks.last_mut().unwrap().push(part.to_owned());
-                *used += size;
+                parts.push(part.to_owned());
             }
             text = &text[end..];
             offset += end;
@@ -181,29 +202,140 @@ pub fn validate(original: &[String], translated: &[String]) -> Result<(), String
     Ok(())
 }
 
-// Keep the last sentence boundary, otherwise a space, before the hard limit.
-// A single unbroken token is cut only at a UTF-8 character boundary.
-fn split_at(text: &str) -> usize {
+// Pack consecutive units without moving a single range, cue or markup tag.
+// Near capacity prefer a paragraph or a pause, then a complete sentence.
+// A short last block never forces an extra request just to improve a boundary.
+fn group(
+    doc: &Document,
+    ranges: &[Range<usize>],
+    parts: Vec<String>,
+    limits: Limits,
+) -> Vec<Vec<String>> {
+    let sizes: Vec<_> = parts.iter().map(|s| s.chars().count()).collect();
+    // For each suffix, taking the longest possible prefix minimizes the number
+    // of requests. Compute these costs in one backward sliding-window pass.
+    let mut cost = vec![0usize; sizes.len() + 1];
+    let (mut right, mut used) = (sizes.len(), 0);
+    for i in (0..sizes.len()).rev() {
+        used += sizes[i];
+        while right - i > limits.parts || used > limits.chars {
+            right -= 1;
+            used -= sizes[right];
+        }
+        cost[i] = 1 + cost[right];
+    }
+    let mut cuts = Vec::new();
+    let mut first = 0;
+    while first < parts.len() {
+        let mut end = first;
+        let mut used = 0;
+        let mut best = (0, first);
+        while end < parts.len() && end - first < limits.parts && used + sizes[end] <= limits.chars {
+            used += sizes[end];
+            end += 1;
+            if end == parts.len()
+                || cost[end] + 1 != cost[first]
+                || ((end - first) * 4 < limits.parts * 3 && used * 4 < limits.chars * 3)
+            {
+                continue;
+            }
+            let left = ranges[end - 1].end;
+            let right = ranges[end].start;
+            let paragraph = if doc.source == Format::Text {
+                doc.original[left..right].matches('\n').take(2).count() == 2
+            } else {
+                let next = doc.cues.partition_point(|c| c.body.start <= right);
+                next >= 2
+                    && doc.cues[next - 2].body.end <= right
+                    && doc.cues[next - 1].body.start >= left
+                    && doc.cues[next - 1]
+                        .start
+                        .saturating_sub(doc.cues[next - 2].end)
+                        >= 1200
+            };
+            let rank = if paragraph {
+                3
+            } else if sentence_end(&parts[end - 1]) {
+                2
+            } else if parts[end - 1].ends_with([';', ':', '；', '：']) {
+                1
+            } else {
+                0
+            };
+            best = best.max((rank, end));
+        }
+        if end < parts.len() && best.0 > 0 {
+            end = best.1;
+        }
+        cuts.push(end - first);
+        first = end;
+    }
+    let mut parts = parts.into_iter();
+    cuts.into_iter()
+        .map(|count| parts.by_ref().take(count).collect())
+        .collect()
+}
+
+fn sentence_end(s: &str) -> bool {
+    let s = s.trim_end_matches(['"', '\'', '»', '”', '’', ')', ']', '」', '』']);
+    if s.ends_with(['!', '?', '…', '。', '！', '？']) {
+        return true;
+    }
+    let Some(prefix) = s.strip_suffix('.') else {
+        return false;
+    };
+    let last = prefix.split_whitespace().next_back().unwrap_or_default();
+    if last.chars().count() == 1 && last.starts_with(char::is_uppercase) {
+        return false;
+    }
+    !matches!(
+        last.to_lowercase().as_str(),
+        "mr" | "mrs"
+            | "ms"
+            | "dr"
+            | "prof"
+            | "sr"
+            | "jr"
+            | "st"
+            | "e.g"
+            | "i.e"
+            | "т.е"
+            | "т.д"
+            | "г"
+            | "ул"
+            | "им"
+            | "рис"
+            | "см"
+    )
+}
+
+// Keep a sentence intact if possible, then fall back to a clause, a word
+// boundary and, for one unbroken string, a Unicode scalar boundary.
+fn split_at(text: &str, limit: usize) -> usize {
     let mut sentence = 0;
+    let mut clause = 0;
     let mut space = 0;
-    let mut terminal = false;
     for (count, (i, ch)) in text.char_indices().enumerate() {
-        if count == MAX_CHARS {
+        if ch == ' ' {
+            space = i;
+            if sentence_end(&text[..i]) {
+                sentence = i;
+            }
+            if count > limit / 2 && text[..i].ends_with([';', ':', ',']) {
+                clause = i;
+            }
+        }
+        if count == limit {
             return if sentence > 0 {
                 sentence
+            } else if clause > 0 {
+                clause
             } else if space > 0 {
                 space
             } else {
                 i
             };
         }
-        if ch == ' ' {
-            space = i + 1;
-            if terminal {
-                sentence = space;
-            }
-        }
-        terminal = matches!(ch, '.' | '!' | '?' | '…');
         if matches!(ch, '。' | '！' | '？') {
             sentence = i + ch.len_utf8();
         }

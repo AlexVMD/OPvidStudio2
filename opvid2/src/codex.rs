@@ -471,7 +471,7 @@ impl Client {
             return Err("Выберите модель в настройках Codex.");
         }
         self.check(token)?;
-        let schema = crate::translate::schema();
+        let schema = crate::translate::schema_for(prompt);
         fs::write(self.work.path().join("response.json"), schema.to_string())
             .map_err(|_| CLI_ERROR)?;
         let setting = effort.override_arg();
