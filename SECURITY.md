@@ -7,7 +7,7 @@ Get the EXE and its matching `.sha256` file from the [official release](https://
 Скачайте установщик и файл с расширением `.sha256` со страницы выпуска. Запустите команду в PowerShell в папке загрузки и сравните все 64 символа с опубликованной суммой.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\OPvid-Studio-2.0.6-Setup.exe
+Get-FileHash -Algorithm SHA256 .\OPvid-Studio-2.0.7-Setup.exe
 ```
 
 The entire hash must match. A matching checksum detects corruption or substitution relative to that reference. The in-app updater also checks the [signed release manifest](docs/UPDATES.md). If a hash differs or antivirus reports a detection, stop and report it. Keep Windows protections enabled.

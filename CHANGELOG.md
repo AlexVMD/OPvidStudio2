@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.7](https://github.com/AlexVMD/OPvidStudio2/releases/tag/v2.0.7) · Video sources and MCP
+
+- Added VK Video and Rutube to the start screen. [Ten sources](docs/SOURCES.md) were tested with the standalone MCP server.
+- Extended MCP inspection, download and pipelines to nine more sources. YouTube access remains limited to YouTube.
+- Fixed TikTok audio selection and resolution verification for vertical renditions. Other platforms no longer direct a login problem to YouTube settings.
+- Updated the zip dependency to 9.10.1 for component and model archives. No profile reset is required.
+
 ## [2.0.6](https://github.com/AlexVMD/OPvidStudio2/releases/tag/v2.0.6) · First public release
 
 - Download video and selected audio tracks, or start from local video, audio, text and subtitles.

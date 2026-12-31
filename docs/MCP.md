@@ -1,5 +1,9 @@
 # Connecting an MCP client
 
+[Русская инструкция](MCP.ru.md) · [Supported video links](SOURCES.md)
+
+After setup you can close the desktop app. Your client launches the separate server on demand. The agent can chain several operations for one source with `run_pipeline` and repeat the call for each link in a list.
+
 OPvid runs a local Model Context Protocol server over standard input and output. Your client starts `opvid2-mcp.exe` with no arguments. There is no HTTP endpoint or port to configure. Use a trusted client under the same Windows account as OPvid.
 
 ## First connection
@@ -29,10 +33,18 @@ Grants apply to **all clients using that profile**. The server checks permission
 | --- | --- |
 | Inspect a local source | Choose the current OPvid working folders or one dedicated folder, then grant inspection. Use a base filename such as `lecture.wav`. Nested paths, links and overwriting existing results are rejected. |
 | Process files | Enable conversion, transcription, translation or export individually. Grant result reading separately to expose text excerpts. A change to OPvid's working folders requires reviewing folder access again. |
-| Download from YouTube | Enable downloads and network access. URL inspection also requires inspection. Using saved YouTube access requires OPvid folders and a separate grant. |
+| Download a public video | Enable downloads and network access. Use a [direct HTTPS link](SOURCES.md) to one video. Outside YouTube, omit query strings and fragments. YouTube credentials are never applied to those sites. URL inspection also requires inspection. Using saved YouTube access requires OPvid folders and a separate grant. |
 | Translate online | Enable translation, network and cloud access, then set a character limit from 1 to 50,000. A cloud request must specify `"translator": "profile"` and `"cloud": true`. Provider charges may apply. Using the saved translation instruction requires OPvid folders and its own grant. |
 | Manage models | Enable model access. Remote catalogs and installation each require their own grant and network access. Argos and Gemma require user agreement before `install_model` with `agree: true`. Removal needs permission and `confirm: true`. |
 | Read or change preferences | Settings access exposes a limited set of processing defaults. Changes require a second grant. Diagnostics separately enables `check_components`. |
+
+## Try the server without a model
+
+With inspection and export enabled, save [the sample](https://github.com/AlexVMD/OPvidStudio2/raw/main/opvid2/fixtures/Прогулка.en.srt) as `walk.srt` directly in the approved folder, outside your OPvid profile. Close the desktop app and ask your agent to do the following.
+
+> Inspect walk.srt with OPvid, export a plain transcript to walk.txt, wait for completion and tell me the output filename.
+
+The client can use `inspect_source`, `export`, `wait_job` and `list_artifacts`. Use a fresh output name when repeating the test.
 
 ## Example workflow
 
