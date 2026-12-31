@@ -30,43 +30,43 @@ pub fn room(app: &App) -> f32 {
         area(app) - 52. - 44.
     }
 }
-fn sites<'a>() -> El<'a> {
-    let brands: [(&str, Option<&'static [u8]>); 5] = [
+fn sites<'a>(width: f32) -> El<'a> {
+    const BRANDS: [(&str, &[u8]); 6] = [
+        ("YouTube", include_bytes!("../../assets/studio/youtube.svg")),
         (
-            "YouTube",
-            Some(include_bytes!("../../assets/studio/youtube.svg")),
+            "VK Видео",
+            include_bytes!("../../assets/studio/vk-video.svg"),
         ),
-        (
-            "TikTok",
-            Some(include_bytes!("../../assets/studio/tiktok.svg")),
-        ),
+        ("Rutube", include_bytes!("../../assets/studio/rutube.svg")),
+        ("TikTok", include_bytes!("../../assets/studio/tiktok.svg")),
         (
             "Instagram",
-            Some(include_bytes!("../../assets/studio/instagram.svg")),
+            include_bytes!("../../assets/studio/instagram.svg"),
         ),
-        ("X", Some(include_bytes!("../../assets/studio/x.svg"))),
-        ("TMZ", None),
+        ("X", include_bytes!("../../assets/studio/x.svg")),
     ];
-    let all = brands
-        .into_iter()
-        .map(|(name, bytes)| {
-            let mut one = Row::new().spacing(8).align_y(Center);
-            if let Some(bytes) = bytes {
-                one = one.push(
-                    svg(svg::Handle::from_memory(bytes))
-                        .width(18)
-                        .height(18)
-                        .style(|_, _| svg::Style { color: Some(MUTE) }),
-                );
-            }
-            one.push(t(name).color(MUTE)).into()
-        })
-        .collect();
-    Row::from_vec(all)
-        .spacing(22)
+    // Wrap as two centered groups, keeping each icon and its label together.
+    let columns = if width < 580. { 3 } else { 6 };
+    let rows = BRANDS.chunks(columns).map(|group| {
+        Row::with_children(group.iter().map(|&(name, bytes)| {
+            row![
+                svg(svg::Handle::from_memory(bytes))
+                    .width(18)
+                    .height(18)
+                    .style(|_, _| svg::Style { color: Some(MUTE) }),
+                t(name).color(MUTE)
+            ]
+            .spacing(7)
+            .align_y(Center)
+            .into()
+        }))
+        .spacing(20)
         .align_y(Center)
-        .wrap()
-        .vertical_spacing(8)
+        .into()
+    });
+    Column::with_children(rows)
+        .spacing(10)
+        .align_x(Center)
         .into()
 }
 fn empty(app: &App) -> El<'_> {
@@ -133,7 +133,7 @@ fn empty(app: &App) -> El<'_> {
                 .big()
                 .into(),
         ]),
-        sites()
+        sites(room(app))
     ]
     .spacing(if small { 12 } else { 18 })
     .align_x(Center);

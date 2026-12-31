@@ -235,6 +235,22 @@ pub(super) fn needs_account(message: &str) -> bool {
     matches!(message, LOGIN | PRIVATE | MEMBER | AGE)
 }
 
+const PUBLIC_ONLY: &str =
+    "Площадка ограничила доступ. Для этого сайта нужна ссылка на ролик, доступный без входа.";
+const UNAVAILABLE: &str = "Ролик недоступен. Проверьте ссылку или доступ к видео.";
+
+pub(super) fn source_error(link: &Link, message: &'static str) -> &'static str {
+    if !link.youtube
+        && (needs_account(message)
+            || unavailable(message)
+            || matches!(message, SESSION_EXPIRED | CHALLENGE))
+    {
+        PUBLIC_ONLY
+    } else {
+        message
+    }
+}
+
 pub(super) fn diagnostic(raw: &[u8], default: &'static str) -> &'static str {
     let s = String::from_utf8_lossy(raw).to_lowercase();
     let has = |terms: &[&str]| terms.iter().any(|t| s.contains(t));
@@ -280,8 +296,14 @@ pub(super) fn diagnostic(raw: &[u8], default: &'static str) -> &'static str {
     .any(|x| s.contains(x))
     {
         LOGIN
-    } else if s.contains("video is unavailable") || s.contains("video unavailable") {
-        "Ролик недоступен. Проверьте ссылку или доступ к видео."
+    } else if has(&[
+        "video is unavailable",
+        "video unavailable",
+        "http error 404",
+        "video has been deleted",
+        "broadcast is no longer available",
+    ]) {
+        UNAVAILABLE
     } else if s.contains("timed out")
         || s.contains("unable to download")
         || s.contains("connection refused")
@@ -440,7 +462,7 @@ pub(super) fn inspect(link: Link, access: Access, token: &Control) -> Result<Cat
         let data = run(cmd, token, 100, INVALID, &|_| {})?;
         Catalog::parse(link.clone(), a.clone(), &data)
     };
-    inspect_with(link.youtube, access, token, attempt)
+    inspect_with(link.youtube, access, token, attempt).map_err(|error| source_error(&link, error))
 }
 
 fn inspect_with(

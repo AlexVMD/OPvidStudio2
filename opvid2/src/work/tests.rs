@@ -829,6 +829,63 @@ fn the_keyboard_follows_the_main_button_of_a_finished_material() {
 }
 
 #[test]
+fn video_site_names_respect_domain_boundaries() {
+    let site = |s: &str| event::site(&Link::parse(s).unwrap());
+    for (host, expected) in [
+        ("vkvideo.ru", "VK Видео"),
+        ("vk.com", "VK Видео"),
+        ("rutube.ru", "Rutube"),
+        ("ok.ru", "ОК"),
+        ("odnoklassniki.ru", "ОК"),
+        ("facebook.com", "Facebook"),
+        ("fb.watch", "Facebook"),
+        ("twitch.tv", "Twitch"),
+        ("dailymotion.com", "Dailymotion"),
+        ("dai.ly", "Dailymotion"),
+        ("vimeo.com", "Vimeo"),
+        ("reddit.com", "Reddit"),
+        ("redd.it", "Reddit"),
+        ("tmz.com", "TMZ"),
+    ] {
+        assert_eq!(site(&format!("https://{host}/video")), expected);
+        assert_eq!(site(&format!("https://m.{host}/video")), expected);
+        assert_eq!(site(&format!("https://not{host}/video")), "Сайт");
+        assert_eq!(site(&format!("https://{host}.example/video")), "Сайт");
+        assert_eq!(site(&format!("https://example.org/{host}/video")), "Сайт");
+    }
+    assert_eq!(site("https://VKVIDEO.RU./video-1_2"), "VK Видео");
+}
+
+#[test]
+fn landing_sites_fit_in_one_or_two_rows_in_both_languages() {
+    use crate::i18n::Language;
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = open(dir.path());
+    let mut screen = Screen::default();
+    for (language, label) in [
+        (Language::Russian, "VK Видео"),
+        (Language::English, "VK Video"),
+    ] {
+        language.activate();
+        for (width, rows) in [(460., 2), (1520., 1)] {
+            app.viewport = iced::Size::new(width, 820.);
+            let labels = screen.texts(&app);
+            let mut levels = Vec::new();
+            for name in ["YouTube", label, "Rutube", "Instagram", "TikTok", "X"] {
+                let (_, bounds) = labels.iter().find(|(text, _)| text == name).expect(name);
+                assert!(bounds.x >= 0. && bounds.x + bounds.width <= width);
+                levels.push(bounds.y.round() as i32);
+            }
+            levels.sort_unstable();
+            levels.dedup();
+            assert_eq!(levels.len(), rows);
+            assert!(!screen.shows(&app, "TMZ"));
+        }
+    }
+    Language::Russian.activate();
+}
+
+#[test]
 fn addresses_and_names_are_cleaned() {
     let site = |s: &str| event::site(&Link::parse(s).unwrap());
     assert_eq!(site("https://vm.tiktok.com/abc"), "TikTok");

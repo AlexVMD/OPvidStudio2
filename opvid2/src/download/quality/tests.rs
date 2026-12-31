@@ -7,6 +7,34 @@ fn choose(formats: Value) -> Selection {
 }
 
 #[test]
+fn tiktok_keeps_the_published_mix_and_verifies_the_encoded_dimensions() {
+    let mut data = json!({"id":"clip","extractor_key":"TikTok","formats":[
+        {"format_id":"audio","vcodec":"none","acodec":"aac","ext":"m4a"},
+        {"format_id":"h264_540p_800567-1","width":576,"height":1024,"vcodec":"h264","acodec":"aac","ext":"mp4"}
+    ]});
+    let catalog = Catalog::fixture(data.to_string().as_bytes());
+    let mut selection = Selection::recommended(catalog);
+    let request = selection.request().unwrap();
+    let stream = request.video().unwrap();
+    assert_eq!(request.audio(), std::slice::from_ref(stream));
+    assert_eq!(stream.to_string(), "540p");
+    assert!(stream.matches(&data["formats"][1]));
+    assert!(stream.matches_dimensions(&json!({"width":540,"height":960})));
+    assert!(stream.matches_dimensions(&json!({"width":576,"height":1024})));
+    assert!(!stream.matches_dimensions(&json!({"width":540,"height":720})));
+    assert!(!stream.matches_dimensions(&json!({"width":360,"height":960})));
+    selection.choose(OUTPUTS[2]).unwrap();
+    assert_eq!(selection.request().unwrap().audio()[0].id(), stream.id());
+    data["extractor_key"] = json!("Other");
+    let ordinary = Catalog::fixture(data.to_string().as_bytes());
+    assert_eq!(ordinary.audio.len(), 1);
+    assert!(!ordinary.video[0].matches_dimensions(&json!({"width":540,"height":960})));
+    data["extractor_key"] = json!("TikTok");
+    data["formats"][1]["acodec"] = json!("none");
+    assert_eq!(Catalog::fixture(data.to_string().as_bytes()).audio.len(), 1);
+}
+
+#[test]
 fn one_recommendation_per_resolution_keeps_real_ids_for_transfer() {
     let mut sel = choose(json!([
         {"format_id":"399","height":1080,"vcodec":"av01.0","acodec":"none","ext":"mp4"},

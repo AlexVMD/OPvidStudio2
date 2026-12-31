@@ -6,6 +6,13 @@ fn names(names: &[&str]) -> Value {
 fn string(max: usize) -> Value {
     json!({"type":"string","minLength":1,"maxLength":max})
 }
+fn permalink() -> Value {
+    let mut url = string(1024);
+    url["description"] = json!(
+        "Один ролик по HTTPS. YouTube watch, live, shorts или youtu.be. Для других сайтов укажите прямой публичный адрес без параметров и фрагмента. Поддерживаются vk.com и vkvideo.ru /video-123_456 или /clip-123_456, Instagram /reel/ID или /p/ID, TikTok /@name/video/ID, X и Twitter /name/status/ID, Rutube и OK /video/ID, Facebook /name/videos/ID, clips.twitch.tv/ID и Twitch /name/clip/ID, Dailymotion /video/ID."
+    );
+    url
+}
 fn array(item: Value) -> Value {
     json!({"type":"array","items":item})
 }
@@ -31,7 +38,7 @@ fn inspection() -> Value {
     );
     schema(
         json!({
-            "kind":names(&["text","subtitles","audio","video","youtube"]),
+            "kind":names(&["text","subtitles","audio","video","youtube","vk","instagram","tiktok","x","rutube","ok","facebook","twitch","dailymotion"]),
             "bytes":number,"duration_ms":number,"cues":number,"tracks":array(track),
             "video":array(stream.clone()),"audio":array(stream),"captions":array(sub),
             "cover":{"type":"boolean"},"default_video_extension":names(&["mp4","mkv"])
@@ -40,7 +47,7 @@ fn inspection() -> Value {
     )
 }
 fn download(p: &mut Value, pipeline: bool) {
-    p["url"] = string(1024);
+    p["url"] = permalink();
     p["video_id"] = string(96);
     p["audio_id"] = string(96);
     p["kind"] = if pipeline {
@@ -74,12 +81,12 @@ pub(super) fn list(g: &Grants) -> Vec<Spec> {
     if g.inspect {
         let mut props = json!({"input":file,"charset":names(&source::CHARSETS)});
         if g.network {
-            props["url"] = string(1024);
+            props["url"] = permalink();
         }
         let required: &[&str] = if g.network { &[] } else { &["input"] };
         specs.push(Spec::new(
             "inspect_source",
-            "Метаданные файла input или ссылки url на видео YouTube. Укажите один источник. Индекс аудиопотока локального файла передаётся в stream.",
+            "Метаданные одного файла input или прямой HTTPS-ссылки url на ролик YouTube, VK Видео, Instagram, TikTok, X (Twitter), Rutube, ОК, Facebook, Twitch Clips или Dailymotion. Кроме YouTube поддерживаются только публичные записи без параметров ссылки. Индекс аудиопотока локального файла передаётся в stream.",
             schema(props,required),
             inspection(),
             true,
@@ -106,7 +113,7 @@ pub(super) fn list(g: &Grants) -> Vec<Spec> {
         download(&mut p, false);
         add(
             "download",
-            "Скачать видео YouTube по HTTPS. Доступ из профиля используется только с разрешения владельца. Укажите kind и имя output с расширением. По умолчанию используйте default_video_extension из inspect_source. Для видео с аудио MP4 по умолчанию сохраняет совместимое видео, выбирает AAC и преобразует другой звук в AAC. Для исходных потоков используйте MKV, если они требуют этого контейнера. Для встроенного звука audio_id совпадает с video_id.",
+            "Скачать по прямой HTTPS-ссылке один ролик с площадки, поддерживаемой inspect_source. Доступ из профиля только для YouTube с разрешения владельца. Для остальных сайтов нужен публичный ролик без параметров ссылки. Укажите kind и имя output с расширением. По умолчанию используйте default_video_extension из inspect_source. Для видео с аудио MP4 по умолчанию сохраняет совместимое видео, выбирает AAC и преобразует другой звук в AAC. Для исходных потоков используйте MKV, если они требуют этого контейнера. Для встроенного звука audio_id совпадает с video_id.",
             p,
             &["url", "output"],
         );
@@ -187,7 +194,7 @@ pub(super) fn list(g: &Grants) -> Vec<Spec> {
             };
             add(
                 "run_pipeline",
-                "Для input сохраните расшифровку в output и укажите target для перевода. Для url сохраните загрузку в output, при необходимости задайте container, затем получите расшифровку (по умолчанию SRT) и при заданном target перевод. Для настроек OPvid укажите translator=profile, для облака также cloud=true.",
+                "Для input сохраните расшифровку в output и укажите target для перевода. Для прямой HTTPS-ссылки url из inspect_source сохраните загрузку в output, при необходимости задайте container, затем получите расшифровку (по умолчанию SRT) и при заданном target перевод. Для настроек OPvid укажите translator=profile, для облака также cloud=true.",
                 p,
                 required,
             );

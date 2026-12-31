@@ -1,5 +1,6 @@
 //! Media tools use one idle queue and the same engine as the desktop. A tool
 //! response contains safe metadata or artifact basenames, never media contents.
+mod remote;
 mod run;
 mod specs;
 use crate::mcp::jobs::Tracker;
@@ -31,7 +32,7 @@ const FAILED: &str = "Не удалось выполнить этап. Пров�
 const DOCUMENT: &str = "Не удалось прочитать документ. Проверьте формат и кодировку.";
 
 pub(super) fn canonical_url(url: &str) -> Result<String> {
-    youtube::canonical(url)
+    remote::canonical(url)
 }
 
 pub(super) fn specs(g: &Grants) -> Vec<Spec> {
@@ -117,7 +118,7 @@ fn inspect(
     token: &Control,
 ) -> Result<Value> {
     if args.get("url").is_some() {
-        return youtube::inspect(args, g, prefs, token);
+        return remote::inspect(args, g, prefs, token);
     }
     let src = source::open(ws.input(text(args, "input")?)?)?;
     if src.kind.is_document() {
@@ -557,7 +558,7 @@ pub(super) fn call(
             q.enqueue_file(job, None, "", false).map_err(|_| DOCUMENT)?
         }
         "download" if g.network && g.download => {
-            let req = youtube::request(args, g, &output, false, prefs, &token)?;
+            let req = remote::request(args, g, &output, false, prefs, &token)?;
             q.enqueue_download(req, output, None).map_err(|_| FAILED)?
         }
         "convert" if g.convert => {
@@ -576,7 +577,7 @@ pub(super) fn call(
             }
             let mut recipe = recognition(args, g, prefs, &output, remote, pipeline, &auth)?;
             if remote {
-                let req = youtube::request(args, g, &output, true, prefs, &token)?;
+                let req = remote::request(args, g, &output, true, prefs, &token)?;
                 q.enqueue_download(req, output, recipe.remaining())
                     .map_err(|_| FAILED)?
             } else {

@@ -153,6 +153,7 @@ pub struct Stream {
     lang: String,
     note: String,
     height: u64,
+    encoded_size: Option<(u64, u64)>,
     video: bool,
     audio: bool,
     ext: String,
@@ -196,11 +197,43 @@ impl Stream {
             lang: field(v, "language"),
             note: field(v, "format_note"),
             height: v["height"].as_u64().unwrap_or(0),
+            encoded_size: None,
             metrics: quality::Metrics::parse(v),
             bytes: ["filesize", "filesize_approx"]
                 .iter()
                 .find_map(|key| v[*key].as_u64().filter(|size| *size > 0)),
         })
+    }
+    // TikTok sometimes reports the source canvas (576x1024) for a 540p
+    // rendition. Keep the original metadata for yt-dlp's before_dl check.
+    fn tiktok_size(&mut self, format: &Value) {
+        let Some(width) = format["width"].as_u64().filter(|w| (1..=16384).contains(w)) else {
+            return;
+        };
+        let height = self.height;
+        if !(1..=16384).contains(&height) {
+            return;
+        }
+        let Some(short) = self
+            .id
+            .split('_')
+            .nth(1)
+            .and_then(|s| s.strip_suffix('p'))
+            .and_then(|s| s.parse::<u64>().ok())
+            .filter(|s| (144..width.min(height)).contains(s))
+        else {
+            return;
+        };
+        let scale = |n| (n * short + width.min(height) / 2) / width.min(height);
+        self.encoded_size = Some((scale(width), scale(height)));
+        self.metrics.resolution = short;
+    }
+    fn matches_dimensions(&self, stream: &Value) -> bool {
+        self.height == 0
+            || stream["height"] == self.height
+            || self
+                .encoded_size
+                .is_some_and(|(w, h)| stream["width"] == w && stream["height"] == h)
     }
     fn matches(&self, v: &Value) -> bool {
         self.id == v["format_id"]
@@ -308,13 +341,14 @@ impl Catalog {
         let mut video = vec![];
         let mut audio = vec![];
         let mut seen = std::collections::HashSet::new();
-        for item in v["formats"]
-            .as_array()
-            .ok_or(INVALID)?
-            .iter()
-            .rev()
-            .filter_map(Stream::parse)
-        {
+        let tiktok = v["extractor_key"] == "TikTok";
+        for raw in v["formats"].as_array().ok_or(INVALID)?.iter().rev() {
+            let Some(mut item) = Stream::parse(raw) else {
+                continue;
+            };
+            if tiktok && item.video {
+                item.tiktok_size(raw);
+            }
             if !seen.insert(item.id.clone()) {
                 return Err(INVALID);
             }
@@ -323,6 +357,11 @@ impl Catalog {
             } else {
                 audio.push(item)
             }
+        }
+        // TikTok's standalone "audio" is the original sound asset. It can
+        // have a different edit, duration and voiceover than the posted video.
+        if tiktok && video.iter().any(|v| v.audio) {
+            audio.retain(|a| a.id != "audio");
         }
         let mut subs = vec![];
         for (key, auto) in [("subtitles", false), ("automatic_captions", true)] {
@@ -437,9 +476,9 @@ impl Request {
             .unwrap_or(ids);
         let mut label = format!("{}  ·  {}", self.kind, self.ext.to_uppercase());
         if let Some(v) = &self.video
-            && v.height > 0
+            && v.metrics.resolution > 0
         {
-            label.push_str(&format!("  ·  {}p", v.height));
+            label.push_str(&format!("  ·  {}p", v.metrics.resolution));
         }
         if !tag.is_empty() {
             label.push_str("  ·  ");

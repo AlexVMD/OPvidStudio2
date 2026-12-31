@@ -181,9 +181,22 @@ fn several_links_are_split_but_addresses_inside_parameters_stay_whole() {
     );
 }
 pub(crate) fn site(link: &Link) -> &'static str {
-    let host = link.host();
+    let host = link.host().trim_end_matches('.');
     [
         ("youtube.com", "YouTube"),
+        ("vkvideo.ru", "VK Видео"),
+        ("vk.com", "VK Видео"),
+        ("rutube.ru", "Rutube"),
+        ("ok.ru", "ОК"),
+        ("odnoklassniki.ru", "ОК"),
+        ("facebook.com", "Facebook"),
+        ("fb.watch", "Facebook"),
+        ("twitch.tv", "Twitch"),
+        ("dailymotion.com", "Dailymotion"),
+        ("dai.ly", "Dailymotion"),
+        ("vimeo.com", "Vimeo"),
+        ("reddit.com", "Reddit"),
+        ("redd.it", "Reddit"),
         ("tiktok.com", "TikTok"),
         ("instagram.com", "Instagram"),
         ("tmz.com", "TMZ"),
@@ -191,7 +204,10 @@ pub(crate) fn site(link: &Link) -> &'static str {
         ("twitter.com", "X"),
     ]
     .into_iter()
-    .find(|(domain, _)| host == *domain || host.ends_with(&format!(".{domain}")))
+    .find(|(domain, _)| {
+        host.strip_suffix(*domain)
+            .is_some_and(|prefix| prefix.is_empty() || prefix.ends_with('.'))
+    })
     .map_or("Сайт", |(_, name)| name)
 }
 

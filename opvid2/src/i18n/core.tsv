@@ -311,6 +311,7 @@ FFmpeg не смог собрать выбранные потоки. Прове�
 Источник не вернул доступных потоков. Проверьте ссылку и доступ.	The source returned no streams. Check the link and your access.
 Загрузка отменена.	Download canceled.
 Источник требует входа. Проверьте доступ к YouTube в настройках.	The source requires sign-in. Check YouTube access in Settings.
+Площадка ограничила доступ. Для этого сайта нужна ссылка на ролик, доступный без входа.	This site restricted access. Use a link to a video that can be played without signing in.
 автоматические	auto-generated
 авторские	creator-provided
 Нужна ссылка на одну завершённую запись.	Enter a link to a single completed recording.

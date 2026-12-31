@@ -114,6 +114,7 @@ impl Request {
     fn fetch(&self, dir: &Path, token: &Control, progress: &impl Fn(usize)) -> Result<PathBuf> {
         self.fetch_with(dir, token, |folder, access| {
             self.fetch_once(folder, access, token, progress)
+                .map_err(|error| runner::source_error(&self.catalog.link, error))
         })
     }
     fn fetch_with(
@@ -294,7 +295,7 @@ impl Request {
             "-protocol_whitelist",
             "file",
             "-show_entries",
-            "stream=codec_type,codec_name,height:stream_tags=language",
+            "stream=codec_type,codec_name,width,height:stream_tags=language",
             "-of",
             "json",
             "-i",
@@ -322,8 +323,7 @@ impl Request {
             return Err(VERIFY);
         }
         if let Some(expected) = &self.video
-            && expected.height != 0
-            && video[0]["height"] != expected.height
+            && !expected.matches_dimensions(&video[0])
         {
             return Err(VERIFY);
         }

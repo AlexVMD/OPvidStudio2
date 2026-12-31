@@ -1,4 +1,27 @@
 use super::*;
+#[test]
+fn external_sites_never_prompt_for_youtube_credentials() {
+    let yt = Link::parse("https://youtu.be/jNQXAC9IVRw").unwrap();
+    let site = Link::parse("https://vimeo.com/1234").unwrap();
+    for msg in [
+        LOGIN,
+        PRIVATE,
+        AGE,
+        MEMBER,
+        CHALLENGE,
+        SESSION_EXPIRED,
+        PROFILE,
+    ] {
+        assert_eq!(source_error(&yt, msg), msg);
+        assert_eq!(source_error(&site, msg), PUBLIC_ONLY);
+        assert!(!needs_account(source_error(&site, msg)));
+    }
+    assert_eq!(source_error(&site, REGION), REGION);
+    assert_eq!(
+        diagnostic(b"Unable to download webpage: HTTP Error 404", INVALID),
+        UNAVAILABLE
+    );
+}
 fn chrome() -> Access {
     Access {
         mode: MODES[2],

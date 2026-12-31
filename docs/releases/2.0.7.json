@@ -1,0 +1,8 @@
+{
+  "version": "2.0.7",
+  "minimum": "2.0.5",
+  "sequence": 2,
+  "ru": "VK Видео и Rutube на главном экране. Исправлено скачивание TikTok со звуком. MCP теперь работает с прямыми ссылками десяти площадок. Профиль сохраняется. Установщик без подписи Windows.",
+  "en": "VK Video and Rutube on the home screen. Fixed TikTok downloads with audio. MCP now accepts direct links from ten platforms. Your profile is preserved. Windows installer is unsigned.",
+  "reset": false
+}

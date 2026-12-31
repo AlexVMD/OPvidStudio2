@@ -112,18 +112,22 @@ fn logo<'a>() -> El<'a> {
 fn bar(app: &App) -> El<'_> {
     let small = narrow(app.viewport);
     let tight = app.viewport.width <= 560.;
+    let placeholder = if app.viewport.width < 680. {
+        "YouTube, VK Видео"
+    } else if app.viewport.width < 910. {
+        "Ссылка YouTube, VK Видео или Rutube"
+    } else {
+        "Ссылка YouTube, VK Видео, Rutube, TikTok, Instagram или X"
+    };
     let field = container(
         row![
             icon(Icon::Link, INK),
-            entry(
-                "Ссылка YouTube, TikTok, Instagram, TMZ или X",
-                &app.work.url
-            )
-            .id(URL)
-            .padding([9, 0])
-            .style(|_, _| plain_input(INK))
-            .on_input(|v| go(Do::Url(v)))
-            .on_submit(go(Do::Submit)),
+            entry(placeholder, &app.work.url)
+                .id(URL)
+                .padding([9, 0])
+                .style(|_, _| plain_input(INK))
+                .on_input(|v| go(Do::Url(v)))
+                .on_submit(go(Do::Submit)),
             (!app.work.url.is_empty()).then(|| glyph(
                 Icon::Close,
                 "Очистить поле",
@@ -205,9 +209,9 @@ fn bar(app: &App) -> El<'_> {
     ]
     .spacing(12)
     .align_y(Center);
-    // The field takes a half of the free space.
-    if !tight {
-        line = line.push(space().width(Fill));
+    // Leave the link field all the available room on smaller windows.
+    if app.viewport.width > 1180. {
+        line = line.push(space().width(app.viewport.width - 1180.));
     }
     boxed(
         line.push(
