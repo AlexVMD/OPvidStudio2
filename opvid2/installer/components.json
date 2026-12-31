@@ -3,8 +3,8 @@
   "platform": "windows-x86_64",
   "cargo": {
     "source": "Cargo.lock",
-    "publishedPackages": 461,
-    "packagesSha256": "7af3c27bed0a4b68d4baf0c041bd35e7e57287d00b1420fb3492d294aac173a9"
+    "publishedPackages": 463,
+    "packagesSha256": "856a6fedb67d06fc87cb75543a98ed2f7f268f39ad9e75d2ba3a4fedc85b1d97"
   },
   "fileSpecsSha256": "76eea0fef9c1d58c36de09005b818e07551e1820206929a0e2b79defa20950d7",
   "downloads": [

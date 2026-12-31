@@ -25,7 +25,7 @@ tinyasr = { path = "vendor/tinyasr" }
 flate2 = "1.2"
 ring = "0.17.14"
 semver = "1.0"
-zip = { version = "4.6", default-features = false, features = ["deflate-flate2"] }
+zip = { version = "9.0.5", default-features = false, features = ["deflate-flate2"] }
 getrandom = "0.3"
 sentencepiece-rs = "0.2.2"
 futures-timer = { version = "3", optional = true }
