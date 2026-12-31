@@ -323,7 +323,7 @@ impl Request {
             return Err(VERIFY);
         }
         if let Some(expected) = &self.video
-            && !expected.matches_dimensions(&video[0])
+            && !expected.matches_dimensions(video[0])
         {
             return Err(VERIFY);
         }
