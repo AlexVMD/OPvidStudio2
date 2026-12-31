@@ -325,7 +325,7 @@ fn menu<'a>(m: &'a Material) -> El<'a> {
         ));
         all.push(item(
             Icon::Again,
-            "Скачать в другом виде",
+            "Скачать в другом формате",
             INK,
             Some(go(Do::Redo(Stage::Video))),
         ));
@@ -440,11 +440,23 @@ fn caption<'a>(app: &'a App, m: &'a Material) -> El<'a> {
         .spacing(5)
         .width(Fill),
     )
-    .push(drop::drop(
-        glyph(Icon::More, "Ещё", false, Look::Raise, go(Do::Menu)),
-        app.work.menu.then(|| menu(m)),
-        go(Do::Menu),
-    ))
+    .push(
+        row![
+            drop::drop(
+                glyph(Icon::More, "Ещё", false, Look::Raise, go(Do::Menu)),
+                app.work.menu.then(|| menu(m)),
+                go(Do::Menu),
+            ),
+            glyph(
+                Icon::Broom,
+                "На главный экран. Материал останется в истории",
+                false,
+                Look::Raise,
+                go(Do::Home),
+            )
+        ]
+        .spacing(8),
+    )
     .into()
 }
 /// "Скачать, распознать и перевести".
@@ -485,16 +497,79 @@ pub fn chain_label(m: &Material, active: Option<&crate::work::Active>) -> Option
     let start = chars.next()?.to_uppercase();
     Some(start.chain(chars).collect())
 }
+/// One group for the three files, independent of the currently open clip.
+fn results<'a>(app: &App, m: &Material, status: El<'a>, next: Option<El<'a>>) -> El<'a> {
+    use crate::source::Kind as File;
+    let width = area(app);
+    let compact = width < 640.;
+    let heading = row![icon(Icon::Folder, ORANGE), t("Показать в папке").font(SEMI)]
+        .spacing(8)
+        .align_y(Center);
+    let mut group = Row::new().spacing(3);
+    for stage in STAGES {
+        let path = m.result_path(stage);
+        let (name, glyph) = match (stage, path.and_then(File::of)) {
+            (Stage::Video, Some(File::Audio)) => ("Аудио", Icon::Audio),
+            (Stage::Video, _) if m.kind == Kind::Link && m.output() == 4 => {
+                ("Обложка", Icon::Image)
+            }
+            (Stage::Video, _) => ("Видео", Icon::Video),
+            (Stage::Text, _) if m.made[1].is_some() => ("Транскрибация", Icon::Text),
+            (Stage::Text, Some(File::Subtitles)) => ("Субтитры", Icon::Cc),
+            (Stage::Text, Some(File::Text)) => ("Текст", Icon::Text),
+            (Stage::Text, _) => ("Транскрибация", Icon::Text),
+            (Stage::Translation, _) => ("Перевод", Icon::Lang),
+        };
+        let radius = match stage {
+            Stage::Video => iced::border::left(10),
+            Stage::Text => 0.into(),
+            Stage::Translation => iced::border::right(10),
+        };
+        let ink = if path.is_some() { INK } else { EDGE };
+        let content = row![
+            (!compact).then(|| icon(glyph, ink)),
+            t(name).font(SEMI).color(ink)
+        ]
+        .spacing(7)
+        .align_y(Center);
+        group = group.push(
+            surface(
+                container(content).center_y(Fill),
+                Some(if path.is_some() { RAISE } else { PANEL }),
+                HOVER,
+                radius,
+                path.map(|p| go(Do::Reveal(p.to_owned()))),
+            )
+            .height(if compact { 36 } else { 44 })
+            .padding([0, 13]),
+        );
+    }
+    if tiny(app) {
+        let top = if let Some(next) = next {
+            column![row![status, next].spacing(8).align_y(Center), heading].spacing(8)
+        } else {
+            column![row![status, heading].spacing(8).align_y(Center)]
+        };
+        return top.push(group).spacing(8).into();
+    }
+    let files = row![heading, group].spacing(12).align_y(Center);
+    let single_row_width = if next.is_some() { 980. } else { 790. };
+    if width < single_row_width {
+        column![row![status, next].spacing(8).align_y(Center), files]
+            .spacing(8)
+            .into()
+    } else {
+        row![status, files, next].spacing(16).align_y(Center).into()
+    }
+}
+
 fn action<'a>(app: &'a App, m: &'a Material) -> Option<El<'a>> {
     if m.checking.is_some() && !app.work.queue.contains(&m.id) {
         return None;
     }
     let active = app.work.active.as_ref();
     let state = |s| m.state(s, active);
-    let show = |path: &std::path::Path, main: bool| {
-        let b = press("Показать в папке", go(Do::Reveal(path.to_owned()))).icon(Icon::Folder);
-        El::from(if main { b.main() } else { b.big() })
-    };
+    let mut show_results = false;
     let mut showing_filename = false;
     let (title, below, buttons): (String, String, Vec<El<'a>>) =
         if let Some(a) = app.work.running(m.id) {
@@ -611,13 +686,12 @@ fn action<'a>(app: &'a App, m: &'a Material) -> Option<El<'a>> {
                 vec![],
             )
         } else {
-            let path = m.main_path();
             let text = state(Stage::Text);
             let translate = state(Stage::Translation) == State::Off && m.text_path().is_some();
             let recognise = text == State::Off;
+            show_results = m.made.iter().any(Option::is_some) || !(translate || recognise);
             let mut buttons = Vec::new();
             if translate {
-                buttons.extend(path.map(|p| show(p, false)));
                 buttons.push(
                     press("Перевести", go(Do::Add(Stage::Translation)))
                         .icon(Icon::Lang)
@@ -631,14 +705,6 @@ fn action<'a>(app: &'a App, m: &'a Material) -> Option<El<'a>> {
                         .main()
                         .into(),
                 );
-            } else if let Some(path) = path {
-                buttons.push(
-                    press("Открыть файл", go(Do::Open(path.to_owned())))
-                        .icon(Icon::Open)
-                        .big()
-                        .into(),
-                );
-                buttons.push(show(path, true));
             }
             (
                 "Готово".into(),
@@ -660,8 +726,11 @@ fn action<'a>(app: &'a App, m: &'a Material) -> Option<El<'a>> {
         line(title)
     };
     let sum = column![title.font(BOLD), line(below).size(SMALL).color(MUTE)].width(Fill);
+    let has_actions = !buttons.is_empty();
     let actions = Row::from_vec(buttons).spacing(14).align_y(Center);
-    let content: El<'a> = if tiny(app) {
+    let content: El<'a> = if show_results {
+        results(app, m, sum.into(), has_actions.then(|| actions.into()))
+    } else if tiny(app) {
         column![sum, actions.wrap().vertical_spacing(8)]
             .spacing(8)
             .into()

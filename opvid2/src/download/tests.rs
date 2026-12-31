@@ -106,6 +106,50 @@ fn access_choice_is_saved_at_once_and_can_be_undone() {
     assert!(app.session.before.is_none());
 }
 #[test]
+#[ignore = "Локальный HTTP, тестовые медиа, FFmpeg и yt-dlp."]
+fn one_click_thumbnail() {
+    let server = server::Server::start();
+    let temp = tempfile::tempdir().unwrap();
+    let folder = temp.path().join("Клипы");
+    fs::create_dir(&folder).unwrap();
+    let mut app = open(temp.path());
+    app.session.prefs.folders[1] = Some(temp.path().to_owned());
+    run(&mut app, Message::Work(Work::Url(server.url("page.html"))));
+    run(&mut app, Message::Work(Work::Submit));
+    let id = app.work.selected.unwrap();
+    run(
+        &mut app,
+        Message::Work(Work::FolderPicked(id, Some(folder.clone()))),
+    );
+    run(&mut app, Message::Work(Work::Launch));
+    let video = app.work.current().unwrap();
+    let file = video.made[0]
+        .as_ref()
+        .unwrap_or_else(|| panic!("{:?}", video.faults))
+        .path
+        .clone();
+    let original = fs::read(&file).unwrap();
+    assert_eq!(file.parent(), Some(folder.as_path()));
+    let mut screen = crate::desktop::tests::Screen::default();
+    for stale in [false, true] {
+        app.work.current_mut().unwrap().picks.stale = stale;
+        let message = screen.press(&app, "Скачать обложку").pop().unwrap();
+        run(&mut app, message);
+        assert_eq!(app.work.selected, Some(id));
+        let cover = &app.work.items[0];
+        assert_ne!(cover.id, id);
+        let result = cover.made[0]
+            .as_ref()
+            .unwrap_or_else(|| panic!("{:?}", cover.faults));
+        assert_eq!(result.path.parent(), Some(folder.as_path()));
+        assert_eq!(result.path.extension().unwrap(), "jpg");
+        assert_eq!(image::image_dimensions(&result.path).unwrap(), (640, 360));
+        assert_eq!(fs::read(&file).unwrap(), original);
+    }
+    assert_eq!(app.work.items.len(), 3);
+}
+
+#[test]
 #[ignore = "Локальный HTTP, тестовые медиа, FFmpeg и автономный yt-dlp."]
 fn local_download() {
     use crate::profile::Status;

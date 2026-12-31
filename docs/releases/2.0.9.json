@@ -1,0 +1,8 @@
+{
+  "version": "2.0.9",
+  "minimum": "2.0.5",
+  "sequence": 4,
+  "ru": "Миниатюры локальных видео, быстрый доступ к результатам и обложкам, редактор инструкции с изменяемой высотой. Профиль сохранится. До обновления с 2.0.7 и ниже завершите переводы. Установщик без подписи Windows.",
+  "en": "Local video previews, quick access to results and thumbnails, and a resizable instruction editor. Your profile is kept. Finish translations before upgrading from 2.0.7 or earlier. Windows installer is unsigned.",
+  "reset": false
+}

@@ -6,6 +6,7 @@ The desktop and MCP server share a per-user profile in `%LOCALAPPDATA%\OPvid Stu
 
 - SQLite databases hold preferences, source and destination paths, job history and MCP jobs. Translation checkpoints can contain translated text and original terms paired with their translations. They are scoped to a single document and its settings. The profile also contains authorization settings, model catalogs and update metadata.
 - Saved API keys, the Qwen session and the custom translation instruction use Windows DPAPI under your Windows account. The profile as a whole is **not encrypted**. Treat database files, checkpoints and separate Codex sign-in files as sensitive.
+- OPvid uses local FFmpeg to create a small first-frame preview of each local video. The preview is stored in the history database and can remain there after the original video is moved or deleted.
 - Media, transcripts and translations go to your selected folders. Downloaded models, runtime components and staged updates normally live under the application directory.
 
 A profile override does not make credentials portable across Windows accounts. Keep profiles out of shared folders and public bug reports. A separate profile does not isolate processes running as the same Windows user.

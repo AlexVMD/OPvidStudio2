@@ -620,6 +620,8 @@ impl App {
         } else {
             let said = if watching {
                 Task::none()
+            } else if self.work.get(id).is_some_and(|m| m.output() == 4) {
+                self.say("Обложка сохранена")
             } else {
                 let title = self.work.get(id).map(|m| m.title.clone());
                 self.say(format!("Готово: {}", title.unwrap_or_default()))
@@ -658,7 +660,17 @@ impl App {
             }
         }
         self.keep(active.material);
-        Task::batch([self.pump(), self.read_text(true)])
+        let notice = if self.work.selected != Some(active.material)
+            && self
+                .work
+                .get(active.material)
+                .is_some_and(|m| m.output() == 4)
+        {
+            self.say("Не удалось скачать обложку")
+        } else {
+            Task::none()
+        };
+        Task::batch([notice, self.pump(), self.read_text(true)])
     }
     /// Look the link up again. Existing choices are applied to the new list.
     pub(crate) fn inspect(&mut self, id: i64, anonymous: bool) -> Task<Message> {

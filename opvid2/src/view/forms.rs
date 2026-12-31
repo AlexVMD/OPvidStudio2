@@ -9,7 +9,8 @@ use crate::{
     work::{Kind, Material},
 };
 use iced::widget::column;
-use iced::widget::text_editor;
+use iced::widget::{canvas, text_editor};
+use iced::{Point, Rectangle, mouse};
 
 const LEAST: f32 = 200.;
 const GAP: f32 = 16.;
@@ -214,7 +215,105 @@ pub fn style<'a>(config: &Config, message: fn(&'static str) -> Message) -> El<'a
         )
     }
 }
+/// Dragging the corner changes only the height. The panel owns the width.
+struct Grip(f32);
+
+impl canvas::Program<Message> for Grip {
+    type State = Option<f32>;
+
+    fn update(
+        &self,
+        held: &mut Self::State,
+        event: &iced::Event,
+        bounds: Rectangle,
+        cursor: mouse::Cursor,
+    ) -> Option<canvas::Action<Message>> {
+        use iced::Event::{Mouse, Window};
+        use mouse::{Button::Left, Event::*};
+        match event {
+            Mouse(ButtonPressed(Left)) => {
+                *held = Some(cursor.position_over(bounds)?.y - self.0);
+            }
+            Mouse(CursorMoved { .. }) => {
+                let height = cursor.position()?.y - (*held)?;
+                return Some(
+                    canvas::Action::publish(go(Do::ResizeInstruction(height))).and_capture(),
+                );
+            }
+            Mouse(ButtonReleased(Left)) | Window(iced::window::Event::Unfocused) => {
+                held.take()?;
+            }
+            _ => return None,
+        }
+        Some(canvas::Action::request_redraw().and_capture())
+    }
+
+    fn mouse_interaction(
+        &self,
+        held: &Self::State,
+        bounds: Rectangle,
+        cursor: mouse::Cursor,
+    ) -> mouse::Interaction {
+        if held.is_some() || cursor.is_over(bounds) {
+            mouse::Interaction::ResizingVertically
+        } else {
+            mouse::Interaction::None
+        }
+    }
+
+    fn draw(
+        &self,
+        held: &Self::State,
+        renderer: &iced::Renderer,
+        _: &Theme,
+        bounds: Rectangle,
+        cursor: mouse::Cursor,
+    ) -> Vec<canvas::Geometry> {
+        let mut frame = canvas::Frame::new(renderer, bounds.size());
+        let color = if held.is_some() || cursor.is_over(bounds) {
+            ORANGE
+        } else {
+            MUTE
+        };
+        for length in [5., 10., 15.] {
+            frame.stroke(
+                &canvas::Path::line(Point::new(19. - length, 19.), Point::new(19., 19. - length)),
+                canvas::Stroke::default().with_width(1.6).with_color(color),
+            );
+        }
+        vec![frame.into_geometry()]
+    }
+}
+
 pub fn instruction(app: &App) -> El<'_> {
+    let height = app
+        .work
+        .instruction_height
+        .min((app.viewport.height - 160.).max(crate::work::MIN_INSTRUCTION_HEIGHT));
+    let editor = text_editor(&app.work.instruction)
+        .placeholder(crate::i18n::literal(
+            "Например: переводи разговорно, названия мест не переводи",
+        ))
+        .on_action(|a| go(Do::Instruction(a)))
+        .size(BODY)
+        .line_height(LH)
+        .font(UI)
+        .height(height)
+        .padding(Padding::from([9, 12]).right(26))
+        .style(|_, s| {
+            let edge = match s {
+                text_editor::Status::Focused { .. } => ORANGE,
+                text_editor::Status::Hovered => MUTE,
+                _ => EDGE,
+            };
+            text_editor::Style {
+                background: BG.into(),
+                border: round(edge, 1., 6.),
+                placeholder: MUTE,
+                value: INK,
+                selection: SELECTION,
+            }
+        });
     let limit = crate::vault::instruction::LIMIT;
     let error = app.session.instruction_error();
     let text = app.custom.trim();
@@ -238,30 +337,12 @@ pub fn instruction(app: &App) -> El<'_> {
                 String::new()
             }
         )),
-        text_editor(&app.work.instruction)
-            .placeholder(crate::i18n::literal(
-                "Например: переводи разговорно, названия мест не переводи"
-            ))
-            .on_action(|a| go(Do::Instruction(a)))
-            .size(BODY)
-            .line_height(LH)
-            .font(UI)
-            .height(92)
-            .padding([9, 12])
-            .style(|_, s| {
-                let edge = match s {
-                    text_editor::Status::Focused { .. } => ORANGE,
-                    text_editor::Status::Hovered => MUTE,
-                    _ => EDGE,
-                };
-                text_editor::Style {
-                    background: BG.into(),
-                    border: round(edge, 1., 6.),
-                    placeholder: MUTE,
-                    value: INK,
-                    selection: SELECTION,
-                }
-            }),
+        stack![
+            editor,
+            container(canvas(Grip(height)).width(24).height(24))
+                .align_right(Fill)
+                .align_bottom(Fill)
+        ],
         ends(
             status,
             press(

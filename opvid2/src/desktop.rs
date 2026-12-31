@@ -591,7 +591,7 @@ impl App {
         let updates = self.init_updates();
         let mut args = std::env::args_os().skip(1);
         let start = self.start(args.next(), args.next());
-        Task::batch([start, updates, console])
+        Task::batch([start, updates, console, self.history_previews(0)])
     }
     /// Command line of shortcuts and tests.
     fn start(

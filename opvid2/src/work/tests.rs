@@ -83,7 +83,7 @@ fn finished(app: &mut App, job: i64, path: &Path) {
     fs::write(path, b"result").unwrap();
     let db = app.session.engine.profile.clone().unwrap();
     let hash = crate::profile::file_hash(path).unwrap();
-    db.mark(job, Status::Done, Some(hash)).unwrap();
+    db.mark(job, Status::Publishing, Some(hash)).unwrap();
     let _next = app.update(Message::Saved(job, Ok(path.to_owned())));
 }
 
@@ -319,6 +319,89 @@ fn complete(app: &mut App, dir: &Path) -> (i64, [PathBuf; 3]) {
     (id, files)
 }
 #[test]
+fn result_buttons_reveal_three_distinct_files_in_one_row() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = open(dir.path());
+    folders(&mut app, dir.path());
+    let (_, paths) = complete(&mut app, dir.path());
+    let mut screen = Screen::default();
+    use crate::i18n::Language;
+    for (language, labels) in [
+        (Language::Russian, ["Видео", "Транскрибация", "Перевод"]),
+        (Language::English, ["Video", "Transcription", "Translation"]),
+    ] {
+        run(&mut app, Message::Language(language));
+        for width in [420., 760., 860., 1001., 1180., 1520.] {
+            app.viewport = iced::Size::new(width, 700.);
+            let texts = screen.texts(&app);
+            let mut right = 0.;
+            let mut y = None;
+            for (label, path) in labels.iter().zip(&paths) {
+                let (_, rect) = texts.iter().rev().find(|(s, _)| s == label).unwrap();
+                assert!(
+                    rect.x >= right && rect.x + rect.width <= width,
+                    "{width} {label}"
+                );
+                right = rect.x + rect.width;
+                let at = rect.center();
+                assert_eq!(*y.get_or_insert(at.y), at.y);
+                let messages = screen.click(&app, at.x, at.y);
+                assert!(
+                    matches!(messages.as_slice(), [Message::Work(E::Reveal(p))] if p == path),
+                    "{width} {label} {messages:?}"
+                );
+            }
+        }
+    }
+    run(&mut app, Message::Language(Language::Russian));
+}
+
+#[test]
+fn unfinished_translation_cannot_reveal_the_video_and_can_still_be_started() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = open(dir.path());
+    folders(&mut app, dir.path());
+    let (id, paths) = complete(&mut app, dir.path());
+    let m = app.work.get_mut(id).unwrap();
+    m.made[2] = None;
+    m.want[2] = false;
+    let mut screen = Screen::default();
+    for width in [420., 1000., 1520.] {
+        app.viewport = iced::Size::new(width, 700.);
+        let texts = screen.texts(&app);
+        let click_last = |screen: &mut Screen, label| {
+            let (_, rect) = texts.iter().rev().find(|(s, _)| s == label).unwrap();
+            screen.click(&app, rect.center().x, rect.center().y)
+        };
+        assert!(click_last(&mut screen, "Перевод").is_empty());
+        assert!(matches!(
+            click_last(&mut screen, "Транскрибация").as_slice(),
+            [Message::Work(E::Reveal(p))] if p == &paths[1]
+        ));
+        assert!(matches!(
+            click_last(&mut screen, "Перевести").as_slice(),
+            [Message::Work(E::Add(Stage::Translation))]
+        ));
+    }
+}
+
+#[test]
+fn result_paths_distinguish_local_audio_and_documents_from_video() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = open(dir.path());
+    let id = text_file(&mut app, dir.path(), "walk.srt");
+    let m = app.work.get(id).unwrap();
+    assert!(m.result_path(Stage::Video).is_none());
+    assert_eq!(m.result_path(Stage::Text), m.source.as_deref());
+    assert!(m.result_path(Stage::Translation).is_none());
+    let path = dir.path().join("voice.wav");
+    let _opening = app.update(Message::Work(E::Dropped(path.clone())));
+    let m = app.work.current().unwrap();
+    assert_eq!(m.result_path(Stage::Video), Some(path.as_path()));
+    assert!(m.result_path(Stage::Text).is_none());
+}
+
+#[test]
 fn the_bin_clears_the_computer_from_the_whole_material() {
     let dir = tempfile::tempdir().unwrap();
     let mut app = open(dir.path());
@@ -517,6 +600,131 @@ fn the_list_beside_the_material_stays_as_it_was_left() {
     act(&mut app, E::FocusSearch);
     assert!(list(screen, &app));
 }
+#[test]
+#[ignore = "Локальный тестовый видеоролик и FFmpeg."]
+fn local_video_preview_is_cached_and_old_history_is_backfilled() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("Первый кадр.mp4");
+    let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("target/qa06/media");
+    fs::copy(fixture.join("clip.part.01.mp4"), &path).unwrap();
+    let mut app = open(dir.path());
+    run(&mut app, Message::Work(E::Dropped(path.clone())));
+    let m = app.work.current().unwrap();
+    assert!(m.cover.is_some() && m.faults[0].is_none());
+    let id = m.id;
+    let db = app.session.engine.profile.clone().unwrap();
+    let jpeg = db.materials().unwrap().remove(0).cover.unwrap();
+    let picture = image::load_from_memory(&jpeg).unwrap().to_rgb8();
+    assert_eq!(picture.dimensions(), (320, 180));
+    let first = image::open(fixture.join("cover.jpg"))
+        .unwrap()
+        .thumbnail(320, 180)
+        .to_rgb8();
+    let error = picture
+        .iter()
+        .zip(first.iter())
+        .map(|(a, b)| u64::from(a.abs_diff(*b)))
+        .sum::<u64>()
+        / picture.len() as u64;
+    assert!(error < 12, "first frame changed: {error}");
+    drop(db);
+    drop(app);
+    let app = open(dir.path());
+    assert!(app.work.get(id).unwrap().cover.is_some());
+    app.session
+        .engine
+        .profile
+        .as_ref()
+        .unwrap()
+        .save_cover(id, &[])
+        .unwrap();
+    drop(app);
+    let mut app = open(dir.path());
+    assert!(app.work.get(id).unwrap().cover.is_none());
+    let backfill = app.history_previews(0);
+    Desk::default().drive(&mut app, backfill);
+    assert!(app.work.get(id).unwrap().cover.is_some());
+    assert!(app.work.selected.is_none());
+    assert_eq!(
+        fs::read(path).unwrap(),
+        fs::read(fixture.join("clip.part.01.mp4")).unwrap()
+    );
+}
+
+#[test]
+fn broom_returns_home_and_the_finished_material_reopens_from_history() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = open(dir.path());
+    folders(&mut app, dir.path());
+    let id = link(&mut app);
+    let path = dir.path().join("clip.mp4");
+    let job = downloading(&mut app, id, &path);
+    finished(&mut app, job, &path);
+    let mut screen = Screen::default();
+    app.viewport = iced::Size::new(1236., 904.);
+    app.work.panel = false;
+    // The two adjacent 36px buttons in the caption, with an 8px gap.
+    let x = app.viewport.width - 26. - 18.;
+    let y = 64. + 20. + 42.;
+    assert!(app.session.engine.warning.is_none());
+    let menu = screen.click(&app, x - 44., y);
+    assert!(matches!(menu.as_slice(), [Message::Work(E::Menu)]));
+    let messages = screen.click(&app, x, y);
+    assert!(matches!(messages.as_slice(), [Message::Work(E::Home)]));
+    for message in messages {
+        run(&mut app, message);
+    }
+    assert!(screen.shows(&app, "Вставить ссылку"));
+    assert!(app.work.selected.is_none() && !app.work.panel);
+    assert!(app.work.url.is_empty() && app.work.added.is_empty());
+    act(&mut app, E::Panel);
+    screen.act(&mut app, "Утро: часть 1");
+    assert_eq!(app.work.selected, Some(id));
+    drop(app);
+    let app = open(dir.path());
+    let result = app.work.get(id).unwrap().made[0].as_ref().unwrap();
+    assert_eq!(result.job, job);
+    assert_eq!(result.path, path);
+    assert_eq!(fs::read(&path).unwrap(), b"result");
+}
+
+#[test]
+fn returning_home_keeps_the_queue_running_without_reopening_materials() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = open(dir.path());
+    folders(&mut app, dir.path());
+    let first = link(&mut app);
+    let path = dir.path().join("first.mp4");
+    let job = downloading(&mut app, first, &path);
+    let second = link(&mut app);
+    act(&mut app, E::Launch);
+    act(&mut app, E::Select(first));
+    act(&mut app, E::Home);
+    assert!(!app.work.running(first).unwrap().token.cancelled());
+    assert_eq!(app.work.queue, [second]);
+    finished(&mut app, job, &path);
+    assert!(app.work.selected.is_none());
+    assert!(app.work.running(second).is_some());
+}
+
+#[test]
+fn home_releases_the_open_text_but_keeps_a_new_link_draft() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = open(dir.path());
+    let id = text_file(&mut app, dir.path(), "walk.srt");
+    run(&mut app, Message::Work(E::Clip(Stage::Text)));
+    let text = app.work.reader.text(false);
+    assert!(!text.is_empty());
+    let draft = "https://example.org/next";
+    act(&mut app, E::Url(draft.into()));
+    act(&mut app, E::Home);
+    assert!(app.work.reader.all.is_empty());
+    assert_eq!(app.work.url, draft);
+    run(&mut app, Message::Work(E::Select(id)));
+    run(&mut app, Message::Work(E::Clip(Stage::Text)));
+    assert_eq!(app.work.reader.text(false), text);
+}
+
 #[test]
 fn the_link_stays_in_the_field_and_is_not_added_twice() {
     let dir = tempfile::tempdir().unwrap();
@@ -754,6 +962,28 @@ fn the_list_filters_searches_and_shows_more() {
     assert_eq!(day("2026-03-08 10:00:00"), "8 марта");
     assert_eq!(day("2025-03-08 10:00:00"), "8 марта 2025");
     assert_eq!(day("плохая запись"), "Раньше");
+}
+
+#[test]
+fn quick_cover_never_falls_back_to_video_when_refreshing_history() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = open(dir.path());
+    let original = link(&mut app);
+    app.work.current_mut().unwrap().picks.stale = true;
+    act(&mut app, E::Quick(4));
+    let id = app.work.items[0].id;
+    let token = app.work.items[0].checking.clone().unwrap();
+    assert_eq!(app.work.queue, [id]);
+    act(&mut app, E::Quick(4));
+    assert_eq!(app.work.items.len(), 2);
+    act(&mut app, E::Checked(id, token, Ok(catalog())));
+    assert_eq!(app.work.selected, Some(original));
+    assert!(app.work.active.is_none() && app.work.queue.is_empty());
+    assert_eq!(app.work.get(id).unwrap().output(), 4);
+    assert_eq!(
+        app.work.get(id).unwrap().faults[0].as_deref(),
+        Some("У этого видео нет обложки")
+    );
 }
 
 #[test]

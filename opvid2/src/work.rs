@@ -307,6 +307,16 @@ impl Material {
             Kind::Doc => None,
         }
     }
+    /// A document belongs in the text slot even when downloaded directly.
+    pub fn result_path(&self, stage: Stage) -> Option<&Path> {
+        match stage {
+            Stage::Video => self
+                .media_path()
+                .filter(|p| !FileKind::of(p).is_some_and(FileKind::is_document)),
+            Stage::Text => self.text_path(),
+            Stage::Translation => self.made[2].as_ref().map(|m| m.path.as_path()),
+        }
+    }
     /// Plain text has no time marks, so only plain text can be made from it.
     pub fn formats(&self) -> &'static [Format] {
         let plain = match self.text_path() {
@@ -539,6 +549,7 @@ pub struct Work {
     /// Being moved to the recycle bin right now.
     pub leaving: Vec<Material>,
     pub instruction: iced::widget::text_editor::Content,
+    pub instruction_height: f32,
     pub dragging: bool,
     /// Programs and models for recognition on this computer.
     pub installed: speech::Installed,
@@ -574,6 +585,7 @@ impl Default for Work {
             asked: None,
             leaving: Vec::new(),
             instruction: Default::default(),
+            instruction_height: MIN_INSTRUCTION_HEIGHT,
             dragging: false,
             installed: speech::Installed::default(),
             reader: Reader::default(),
@@ -582,6 +594,7 @@ impl Default for Work {
     }
 }
 pub const PAGE: usize = 25;
+pub const MIN_INSTRUCTION_HEIGHT: f32 = 92.;
 impl Work {
     /// "Suggest a name" is asking the translator right now.
     pub fn naming(&self) -> bool {

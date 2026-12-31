@@ -386,20 +386,16 @@ impl Engine {
                     return;
                 }
 
-                let clip_mask = match physical_bounds.is_within(&clip_bounds) {
-                    true => None,
-                    false => {
-                        adjust_clip_mask(clip_mask, clip_bounds);
-                        Some(clip_mask as &_)
-                    }
-                };
-
+                // The editor bounds describe its viewport, not the ink of
+                // partially visible lines. Never paint outside the area that
+                // will be invalidated on the next scroll.
+                adjust_clip_mask(clip_mask, clip_bounds);
                 self.text_pipeline.draw_editor(
                     editor,
                     *position,
                     *color,
                     pixels,
-                    clip_mask,
+                    Some(clip_mask),
                     transformation,
                 );
             }

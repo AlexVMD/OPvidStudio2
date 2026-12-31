@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.9](https://github.com/AlexVMD/OPvidStudio2/releases/tag/v2.0.9) · Previews and faster access to results
+
+- Use the broom beside the project menu to return to the start screen. Files, history and queued work are preserved.
+- Reveal the video, transcript or translation directly in Explorer. The file panel has compact open and folder icons, a clearer format selector and one-click thumbnail downloads.
+- Local videos show their first frame in the project and history. OPvid creates missing previews in the background.
+- Drag the bottom-right corner to resize the translation instruction in the project or settings. Scrolling no longer leaves overlapping lines at the edges.
+- The settings menu now names the MCP server explicitly. Its permissions are unchanged.
+
 ## [2.0.8](https://github.com/AlexVMD/OPvidStudio2/releases/tag/v2.0.8) · Translation in context
 
 - Desktop and MCP now use the same model-aware planner. It prefers paragraphs, pauses and complete sentences, with up to 12,000 characters and 150 fragments per request on supported models.

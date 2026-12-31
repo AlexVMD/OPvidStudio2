@@ -24,6 +24,13 @@ pub struct Reader {
     shown: usize,
 }
 impl Reader {
+    pub(super) fn clear(&mut self) {
+        // Ignore any pending read of the previous material.
+        *self = Self {
+            serial: self.serial + 1,
+            ..Default::default()
+        };
+    }
     pub fn rest(&self) -> usize {
         self.all.len() - self.rows.len()
     }
@@ -84,10 +91,7 @@ impl App {
             return Task::none();
         };
         let Some(path) = m.text_path().map(Path::to_owned) else {
-            self.work.reader = Reader {
-                serial: self.work.reader.serial + 1,
-                ..Default::default()
-            };
+            self.work.reader.clear();
             return Task::none();
         };
         let translated = m.made[2].as_ref().filter(|_| two).map(|m| m.path.clone());

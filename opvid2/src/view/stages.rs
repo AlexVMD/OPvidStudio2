@@ -23,12 +23,20 @@ pub fn panel<'a>(app: &'a App, m: &'a Material) -> Vec<El<'a>> {
 /// Two buttons for a file on the disk.
 fn file<'a>(path: &std::path::Path) -> Vec<El<'a>> {
     vec![
-        press("Открыть", go(Do::Open(path.to_owned())))
-            .icon(Icon::Open)
-            .into(),
-        press("Показать в папке", go(Do::Reveal(path.to_owned())))
-            .icon(Icon::Folder)
-            .into(),
+        glyph(
+            Icon::Open,
+            "Открыть",
+            false,
+            Look::Raise,
+            go(Do::Open(path.to_owned())),
+        ),
+        glyph(
+            Icon::Folder,
+            "Показать в папке",
+            false,
+            Look::Raise,
+            go(Do::Reveal(path.to_owned())),
+        ),
     ]
 }
 fn fault<'a>(app: &App, m: &Material, reason: &str) -> Vec<El<'a>> {
@@ -203,10 +211,17 @@ fn video<'a>(app: &'a App, m: &'a Material) -> Vec<El<'a>> {
         let mut actions = file(&made.path);
         if m.link.is_some() {
             actions.push(
-                press("Скачать в другом виде", go(Do::Redo(Stage::Video)))
+                press("Скачать в другом формате", go(Do::Redo(Stage::Video)))
                     .icon(Icon::Gear)
                     .into(),
             );
+            if m.output() != 4 {
+                actions.push(
+                    press("Скачать обложку", go(Do::Quick(4)))
+                        .icon(Icon::Image)
+                        .into(),
+                );
+            }
         }
         return vec![ends(
             column![raw_line(name).font(BOLD), kit::path(Icon::Folder, dir)],

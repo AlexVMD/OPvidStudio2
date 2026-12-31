@@ -54,6 +54,110 @@ const PAGES: [Page; 12] = [
     Page::Mcp,
 ];
 #[test]
+fn instruction_scroll_keeps_both_margins_clear() {
+    use iced::{mouse::Cursor, widget::text_editor};
+    use iced_runtime::{
+        UserInterface,
+        core::renderer::{Headless, Style},
+    };
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = profile(dir.path());
+    app.work.instruction = text_editor::Content::with_text(
+        &"Длинная инструкция для проверки прокрутки. ДдЦц Уру \n".repeat(45),
+    );
+    let mut renderer = iced::Renderer::new(FONT, iced::Pixels(16.));
+    let mut cache = Default::default();
+    let width = 640;
+    for (height, scale) in [(92., 1.), (213., 1.25), (147., 1.5)] {
+        app.work.instruction_height = height;
+        let top = ((SMALL * LH + 6.) * scale).round() as usize;
+        let bottom = top + (height * scale).round() as usize;
+        for lines in [0, 1, 9, 100, -1, -8, -100] {
+            if lines != 0 {
+                app.work
+                    .instruction
+                    .perform(text_editor::Action::Scroll { lines });
+            }
+            let mut ui = UserInterface::build(
+                forms::instruction(&app),
+                Size::new(width as f32, 320.),
+                cache,
+                &mut renderer,
+            );
+            ui.draw(
+                &mut renderer,
+                &Theme::Dark,
+                &Style::default(),
+                Cursor::Unavailable,
+            );
+            let stride = (width as f32 * scale) as usize;
+            let pixels =
+                renderer.screenshot(Size::new(stride as u32, (320. * scale) as u32), scale, BG);
+            let bright =
+                |y: usize| (20..stride - 48).any(|x| pixels[(y * stride + x) * 4 + 1] > 170);
+            assert!((top + 12..bottom - 12).any(bright));
+            let leaked = (top + 2..top + 8)
+                .chain(bottom - 8..bottom - 2)
+                .filter(|y| bright(*y))
+                .collect::<Vec<_>>();
+            assert!(
+                leaked.is_empty(),
+                "scroll {lines}: text in padding at {leaked:?}"
+            );
+            cache = ui.into_cache();
+        }
+    }
+}
+
+#[test]
+fn instruction_corner_resizes_in_the_material_and_settings() {
+    use iced::{
+        Event::Mouse,
+        Point,
+        mouse::{Button::Left, Event::*},
+    };
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = profile(dir.path());
+    app.viewport = Size::new(1420., 1650.);
+    app.session.prefs.selected = Choice::Codex;
+    app.session.prefs.codex.style = STYLES[3];
+    let path = dir.path().join("note.txt");
+    fs::write(&path, "Hello").unwrap();
+    run(&mut app, Message::Work(Do::Dropped(path)));
+    run(&mut app, Message::Work(Do::Clip(Stage::Translation)));
+    run(&mut app, Message::Work(Do::Style(STYLES[3])));
+    let mut screen = Screen::default();
+    for (page, delta) in [(Page::Task, 148.), (Page::Codex, -52.)] {
+        app.session.page = page;
+        let delete = |screen: &mut Screen, app: &App| {
+            screen
+                .texts(app)
+                .into_iter()
+                .find(|(text, _)| text == "Удалить инструкцию")
+                .unwrap_or_else(|| panic!("{page:?} {:?}", screen.texts(app)))
+                .1
+        };
+        let before = delete(&mut screen, &app);
+        let start = Point::new(before.x + before.width + 2., before.center().y - 36.);
+        let end = Point::new(start.x, start.y + delta);
+        for (at, event) in [
+            (start, ButtonPressed(Left)),
+            (end, CursorMoved { position: end }),
+            (end, ButtonReleased(Left)),
+        ] {
+            for msg in screen.events(&app, Some(at), &[Mouse(event)]) {
+                let _ = send(&mut app, msg);
+            }
+        }
+        let after = delete(&mut screen, &app);
+        assert!(
+            (after.y - before.y - delta).abs() < 1.,
+            "{page:?} {before:?} {after:?}"
+        );
+    }
+}
+
+#[test]
 fn settings_fit_every_window() {
     let dir = tempfile::tempdir().unwrap();
     let mut app = profile(dir.path());

@@ -17,7 +17,7 @@ const NAV: [(&str, Icon, Page); 9] = [
     ("Модели", Icon::Chip, Page::Models),
     ("Обновления", Icon::Again, Page::Updates),
     ("Журнал и проверка", Icon::Pulse, Page::Diagnostics),
-    ("Внешние программы", Icon::Plug, Page::Mcp),
+    ("MCP сервер", Icon::Plug, Page::Mcp),
 ];
 fn same(a: Page, b: Page) -> bool {
     a == b || a.translation() && b.translation()
@@ -61,7 +61,7 @@ fn nav(app: &App) -> El<'_> {
             all.push(
                 container(
                     hint(if i == 0 {
-                        "Работа"
+                        "Настройки"
                     } else {
                         "Система"
                     })

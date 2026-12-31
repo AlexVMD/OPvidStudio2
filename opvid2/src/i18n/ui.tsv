@@ -100,8 +100,7 @@ VK Видео	VK Video
 Модели	Models
 Обновления	Updates
 Журнал и проверка	Logs and diagnostics
-Внешние программы	External apps
-Работа	Workflow
+MCP сервер	MCP server
 Система	System
 Сохранено	Saved
 Отменить	Cancel
@@ -156,6 +155,7 @@ VK Видео	VK Video
 Папка для текстов	Transcript folder
 Открыть	Open
 Показать в папке	Show in folder
+Транскрибация	Transcription
 YouTube просит войти в аккаунт	YouTube requires sign-in
 Без входа это видео не отдаёт форматы. OPvid может взять вход из браузера, пароль ему не нужен.	Sign in to see available formats. OPvid can use your browser session without your password.
 Взять вход из {browser}	Use {browser} session
@@ -175,7 +175,7 @@ YouTube просит войти в аккаунт	YouTube requires sign-in
 Отменить проверку	Cancel check
 Файл остаётся на своём месте, OPvid его не меняет.	Your file stays where it is. OPvid leaves it unchanged.
 Параметры зафиксированы на время загрузки: {}	Settings locked during download: {}
-Скачать в другом виде	Download another format
+Скачать в другом формате	Download in another format
 Скачивание выключено	Download is off
 Включите его переключателем на вкладке «Видео».	Turn it on in the Video tab.
 Видео со звуком	Video with audio
@@ -473,12 +473,17 @@ MP4, звук, обложка	MP4, audio, thumbnail
 Следом	Next
 Проверить форматы снова	Check formats again
 Скачать обложку	Download thumbnail
+Скачиваю обложку…	Downloading thumbnail…
+Обложка уже в работе	Thumbnail download already in progress
+Обложка сохранена	Thumbnail saved
+Не удалось скачать обложку	Could not download thumbnail
 Скачать субтитры	Download subtitles
 Убрать из списка	Remove from list
 . Скачивание 	. Download 
 Сначала OPvid пробует открытый доступ	OPvid tries public access first
 К списку материалов	Back to items
 Ещё	More
+На главный экран. Материал останется в истории	Back to home. This item will stay in your history.
 Скачать, распознать и перевести	Download, transcribe and translate
 скачать	download
 скачать аудио	download audio

@@ -40,6 +40,7 @@ pub(crate) enum Event {
     // The open material
     Clip(Stage),
     Menu,
+    Home,
     Read(u64, Result<Arc<Pages>, String>),
     Counted(i64, Stage, i64, Option<usize>),
     MoreText,
@@ -72,6 +73,7 @@ pub(crate) enum Event {
     Format(Format),
     Charset(&'static str),
     Instruction(text_editor::Action),
+    ResizeInstruction(f32),
     // Running
     Launch,
     Stop,
@@ -355,6 +357,19 @@ impl App {
             Err(e) => self.say(e),
         }
     }
+    /// Backfill a page of older local videos one at a time, without hashing them.
+    pub(crate) fn history_previews(&self, offset: usize) -> Task<Message> {
+        self.work
+            .filtered()
+            .into_iter()
+            .skip(offset)
+            .take(PAGE)
+            .filter(|m| m.checking.is_none())
+            .fold(Task::none(), |tasks, m| {
+                tasks.chain(m.local_preview(Arc::default()))
+            })
+    }
+
     /// Read the user's file in the background: streams, length and hash.
     pub(crate) fn open_source(&mut self, id: i64) -> Task<Message> {
         let Some(m) = self.work.get_mut(id) else {
@@ -369,7 +384,8 @@ impl App {
         m.faults[0] = None;
         self.session.inspections += 1;
         let done = token.clone();
-        Task::perform(
+        let preview = m.local_preview(token.clone());
+        let inspect = Task::perform(
             crate::desktop::probe_job(move || {
                 let file = source::open(path)?;
                 if doc {
@@ -390,10 +406,14 @@ impl App {
                     r.and_then(|v| v).map_err(String::from),
                 ))
             },
-        )
+        );
+        Task::batch([inspect, preview])
     }
     fn show_work(&mut self) {
         self.work.menu = false;
+        self.work.remembered = false;
+        self.work.processing = false;
+        self.work.multi = false;
         self.work.list = false;
         self.work.dialog = None;
         if self.session.page != Page::Task {
@@ -421,8 +441,6 @@ impl App {
             && self.work.running(id).is_none();
         self.work.selected = Some(id);
         self.work.clip = clip;
-        self.work.remembered = false;
-        self.work.processing = false;
         self.show_work();
         let check = if refresh {
             self.inspect(id, false)
@@ -622,6 +640,12 @@ impl App {
                 };
                 m.checking = None;
                 let ready = m.made[0].is_some();
+                let cover = !ready && m.output() == 4;
+                // A refreshed catalog must never substitute a video for a thumbnail.
+                let result = match result {
+                    Ok(info) if cover && !info.cover => Err("У этого видео нет обложки"),
+                    other => other,
+                };
                 let task = match result {
                     Ok(info) => {
                         let read = self.catalog(id, info);
@@ -646,7 +670,11 @@ impl App {
                         }
                         self.work.queue.retain(|q| *q != id);
                         self.keep(id);
-                        Task::none()
+                        if cover && self.work.selected != Some(id) {
+                            self.say(e)
+                        } else {
+                            Task::none()
+                        }
                     }
                 };
                 return Task::batch([task, self.pump()]);
@@ -671,7 +699,11 @@ impl App {
                 self.work.filter = f;
                 self.work.visible = PAGE;
             }
-            E::More => self.work.visible += PAGE,
+            E::More => {
+                let offset = self.work.visible;
+                self.work.visible += PAGE;
+                return self.history_previews(offset);
+            }
             E::List => self.work.list = !self.work.list,
             E::Panel => {
                 let away = self.session.page != Page::Task;
@@ -706,6 +738,21 @@ impl App {
                 return self.read_text(false);
             }
             E::Menu => self.work.menu = !self.work.menu,
+            E::Home => {
+                self.flush_instruction();
+                self.work.selected = None;
+                self.work.clip = Stage::Video;
+                self.work.reader.clear();
+                // Keep any new, unsubmitted input in the link field.
+                if links(&self.work.url)
+                    .iter()
+                    .all(|url| self.work.added.iter().any(|(added, _)| added == url))
+                {
+                    self.work.url.clear();
+                    self.work.added.clear();
+                }
+                self.show_work();
+            }
             E::Read(serial, result) => {
                 self.text_read(serial, result);
                 // Results of earlier versions come without the size of the text.
@@ -890,6 +937,12 @@ impl App {
             E::TranslateTitle(v) => return self.translation_change(|m| m.translate_title = v),
             E::Format(v) => return self.translation_change(|m| m.format = v),
             E::Charset(v) => return self.translation_change(|m| m.charset = v),
+            E::ResizeInstruction(height) => {
+                self.work.instruction_height = height.round().clamp(
+                    MIN_INSTRUCTION_HEIGHT,
+                    (self.viewport.height - 160.).max(MIN_INSTRUCTION_HEIGHT),
+                );
+            }
             E::Instruction(action) => {
                 let edited = action.is_edit();
                 let limit = crate::vault::instruction::LIMIT;
@@ -1126,7 +1179,25 @@ impl App {
         let Some(link) = m.link.clone() else {
             return self.say("Ссылка не сохранилась. Вставьте её ещё раз");
         };
+        let cover = kind == 4;
+        if cover
+            && self.work.items.iter().any(|item| {
+                item.link == m.link
+                    && item.output() == 4
+                    && (item.checking.is_some()
+                        || self.work.running(item.id).is_some()
+                        || self.work.queue.contains(&item.id))
+            })
+        {
+            return self.say("Обложка уже в работе");
+        }
         let mut new = Material::new(Kind::Link, &self.session.prefs);
+        if cover {
+            new.folder = m.made[0]
+                .as_ref()
+                .and_then(|file| file.path.parent().map(Path::to_owned))
+                .or_else(|| m.folder.clone());
+        }
         new.title = m.title.clone();
         new.name = m.name.clone();
         new.author = m.author.clone();
@@ -1151,6 +1222,16 @@ impl App {
             new.follow_output();
         }
         match self.add(new) {
+            Ok(id) if cover => {
+                let start = self.launch(id);
+                if self.work.running(id).is_some()
+                    || self.work.get(id).is_some_and(|m| m.checking.is_some())
+                {
+                    Task::batch([start, self.say("Скачиваю обложку…")])
+                } else {
+                    start
+                }
+            }
             Ok(id) => self.select(id),
             Err(e) => self.say(e),
         }
@@ -1183,7 +1264,7 @@ impl App {
             Event::Add(Stage::Translation)
         } else if off(Stage::Text) {
             Event::Add(Stage::Text)
-        } else if let Some(path) = m.main_path() {
+        } else if let Some(path) = m.result_path(self.work.clip).or_else(|| m.main_path()) {
             Event::Reveal(path.to_owned())
         } else {
             return Task::none();
@@ -1232,6 +1313,21 @@ impl App {
     }
 }
 impl Material {
+    fn local_preview(&self, token: Arc<Control>) -> Task<Message> {
+        let Some(path) = self.source.as_ref().filter(|p| {
+            self.kind == Kind::Media
+                && self.cover.is_none()
+                && source::Kind::of(p) == Some(source::Kind::Video)
+        }) else {
+            return Task::none();
+        };
+        let path = path.clone();
+        let id = self.id;
+        Task::perform(
+            crate::desktop::probe_job(move || speech::first_frame(&path, &token)),
+            move |r| Message::Work(Event::Cover(id, r.ok().flatten().map(Arc::new))),
+        )
+    }
     fn waits(&self, token: &Arc<Control>) -> bool {
         self.checking
             .as_ref()

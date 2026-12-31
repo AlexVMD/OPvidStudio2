@@ -14,7 +14,12 @@ $root=(Resolve-Path "$PSScriptRoot/..").Path
 $runtimePath=(Resolve-Path -LiteralPath $Runtime).Path
 $outPath=[IO.Path]::GetFullPath($Output,$PWD.Path)
 if (Test-Path -LiteralPath $outPath){throw 'Choose a new release directory.'}
-if (Get-Process opvid2,opvid2-mcp -ErrorAction SilentlyContinue){throw 'Close OPvid and its MCP server first.'}
+# Installed copies use their own binaries. Only build inputs and outputs need to be idle.
+$busy = Get-Process -Name opvid2,opvid2-mcp -ErrorAction SilentlyContinue | Where-Object {
+    !$_.Path -or $_.Path.StartsWith("$root\",[StringComparison]::OrdinalIgnoreCase) -or
+        $_.Path.StartsWith("$runtimePath\",[StringComparison]::OrdinalIgnoreCase)
+}
+if ($busy){throw 'Close OPvid processes running from the checkout or runtime directory first.'}
 $sign=@{}
 if($Public){
     if($env:OPVID2_UPDATE_KEY -or $env:OPVID2_UPDATE_URL){throw 'A public build must use the stable channel and public key in the reviewed sources.'}

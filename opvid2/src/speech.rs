@@ -317,6 +317,26 @@ pub(crate) fn open_locked(file: &Source) -> Result<File> {
     Ok(f)
 }
 
+/// A small JPEG on stdout. Use the first real video stream, not attached artwork.
+#[cfg(feature = "desktop")]
+pub(crate) fn first_frame(path: &Path, token: &Control) -> Option<Vec<u8>> {
+    if !path.is_absolute() || !path.is_file() || Kind::of(path) != Some(Kind::Video) {
+        return None;
+    }
+    let mut cmd = command(&utility("ffmpeg.exe")?);
+    cmd.args(["-nostdin", "-v", "error", "-protocol_whitelist", "file",
+              "-threads", "2", "-i"])
+        .arg(path)
+        .args([
+            "-map", "0:V:0", "-frames:v", "1", "-an", "-sn", "-dn",
+            "-vf", "scale=320:180:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=320:180:(ow-iw)/2:(oh-ih)/2:color=0x1d1b1a,setsar=1",
+            "-threads", "1", "-c:v", "mjpeg", "-q:v", "3", "-f", "image2pipe", "pipe:1",
+        ]);
+    run(cmd, token, 8, INVALID, |_| {})
+        .ok()
+        .filter(|bytes| !bytes.is_empty() && bytes.len() <= 512 * 1024)
+}
+
 pub fn inspect(file: &Source, token: &Control) -> Result<Media> {
     let mut locked = open_locked(file)?;
     let mut cmd = command(

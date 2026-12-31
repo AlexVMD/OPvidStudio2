@@ -8,7 +8,7 @@ Component versions are pinned separately. A newer upstream version requires revi
 
 ## Publisher checklist
 
-1. Update the package version, lockfile and installer version together. Add bilingual [release metadata](releases/2.0.8.json). Increment the sequence, specify the oldest supported client and set the reset flag only when required. Review the migration and recovery plan before a breaking change.
+1. Update the package version, lockfile and installer version together. Add bilingual [release metadata](releases/2.0.9.json). Increment the sequence, specify the oldest supported client and set the reset flag only when required. Review the migration and recovery plan before a breaking change.
 2. Use a clean Windows checkout, a trusted runtime and the [build prerequisites](BUILD.md). From `opvid2`, run the commands below with a new output path. Review upstream changes, the staged manifest, licenses and test logs.
 3. Test the actual setup on clean Windows and over the previous release. Include custom folders, MCP, uninstall, user file preservation, signatures and privacy checks. Keep release credentials off CI.
 4. Prepare the signed catalog on the publisher machine. The signing key stays outside the checkout. Forks must use their own channel and keys. Do not upload a private key or publish a development channel.
@@ -18,7 +18,7 @@ Component versions are pinned separately. A newer upstream version requires revi
 cargo fetch --locked
 .\scripts\new-release.ps1 -Public -Runtime .\target\runtime -Output .\target\delivery
 # After verification, use the correct version and a fresh output directory
-.\scripts\new-update.ps1 -UnsignedWindows -Installer .\target\delivery\OPvid-Studio-2.0.8-Setup.exe -Notes ..\docs\releases\2.0.8.json -Output .\target\assets
+.\scripts\new-update.ps1 -UnsignedWindows -Installer .\target\delivery\OPvid-Studio-2.0.9-Setup.exe -Notes ..\docs\releases\2.0.9.json -Output .\target\assets
 ```
 
 **Catalog lifetime is 30 days.** Before expiry publish a newer signed release or refresh the signed catalog with a higher sequence and the same verified installer. The latest release must always include the catalog, the matching installer and its checksum. A stale or missing catalog can interrupt in-app delivery. Manual downloads remain available in [Releases](https://github.com/AlexVMD/OPvidStudio2/releases).
